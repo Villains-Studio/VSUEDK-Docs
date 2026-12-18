@@ -5,7 +5,7 @@ import Link from '@docusaurus/Link';
 const sections = [
   ['01', 'Getting started', 'Enable the right plugins for your Unreal project and establish a clean baseline.', '/docs/'],
   ['02', 'Plugin directory', 'Browse framework components by domain, including the bundled third-party SDK.', '/docs/plugins/'],
-  ['03', 'Practical guides', 'Start with object pooling and a real two-client positional voice checklist.', '/docs/guides/'],
+  ['03', 'Versions & compatibility', 'Pick the documentation baseline that matches your Unreal project.', '/docs/versions/'],
 ];
 
 export default function Home() {
@@ -15,7 +15,7 @@ export default function Home() {
         <section className="portalHero">
           <div className="portalEyebrow">Unreal Engine framework</div>
           <h1><span>VSUEDK</span>{' '}<span>Documentation</span></h1>
-          <p>Set up the framework, find the right plugin, and follow practical examples for Unreal Engine.</p>
+          <p>The Villain Studio Unreal Engine Development Kit: setup instructions, plugin references, and practical examples.</p>
           <div className="portalLinks">
             <Link className="button button--primary button--lg" to="/docs/">Get started</Link>
             <Link className="button button--outline button--primary button--lg" to="/docs/plugins/">Browse plugins</Link>

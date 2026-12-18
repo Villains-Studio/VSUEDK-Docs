@@ -1,3 +1,5 @@
+import BlueprintGraph from "@site/src/components/BlueprintGraph";
+
 # Multiplayer Voice Chat
 
 Multiplayer Voice Chat uses Vivox for session-scoped voice. Its Blueprint helpers let your UI request joins, connect audio, query connection state and choose how a client transmits. The bundled Vivox SDK is described in the [Vivox Core reference](./vivox-core.md).
@@ -11,7 +13,23 @@ Multiplayer Voice Chat uses Vivox for session-scoped voice. Its Blueprint helper
 
 ## Example: check devices, then test proximity
 
-Use **Echo** on one client to confirm the input and output device, then leave that channel. Use the same **NonPositional** channel on two clients with a valid session to confirm the transport. For **Positional**, attach **VivoxVOIP** to your local voice source, enable its position updates and run the [two-client positional checklist](../../guides/positional-voice.md). Keep your own speech listener vs. speaker offsets if needed; start at their defaults during the first test.
+Use **Echo** on one client to confirm the input and output device, then leave that channel. Use the same **NonPositional** channel on two clients with a valid session to confirm the transport. For **Positional**, attach **VivoxVOIP** to your local voice source, enable its position updates and run the two-client positional checklist below. Keep your own speech listener vs. speaker offsets if needed; start at their defaults during the first test.
+
+## Blueprint
+
+<BlueprintGraph
+  title="Request a positional channel and check audio readiness"
+  nodes={[
+    {name: "Join Proximity", kind: "event", outputs: [["Exec", "Custom Event, after Vivox login", "exec"]]},
+    {name: "Request Join Channel", link: "Exec", inputs: [["Channel Name", "Use the same name on both clients"], ["Type", "Positional"], ["Connect Audio", "True", "bool"], ["Switch Transmission", "True", "bool"]]},
+    {name: "Is Connected to Audio", kind: "pure", link: "Check later", inputs: [["Channel Name", "Same channel name"], ["Type", "Positional"]], outputs: [["Return Value", "Use as a Branch condition", "bool"]], note: "The join is asynchronous; calling this immediately is not a completion signal."},
+  ]}
+  caption="The VivoxVOIP component handles position updates on the locally controlled actor. The two-client proximity test still measures whether voice actually attenuates."
+/>
+
+## Test with two clients
+
+Start with both players near each other; speak in both directions. Move one player away and listen for attenuation, then move them back to confirm recovery. Test a respawn or possession change as a separate case. Compare against **NonPositional** with the same microphone and output setup.
 
 ## Verify and troubleshoot
 
@@ -19,5 +37,3 @@ Use **Echo** on one client to confirm the input and output device, then leave th
 - **Positional join fails:** verify the token service targets the exact channel identifier produced for the positional channel, including its 3D properties. Diagnose by result/status and do not log bearer tokens or signing material.
 - **Joined but proximity is wrong:** confirm only the relevant local voice source contributes position, both actors share the same coordinate basis, and the selected audio route is the positional channel. Verify near/far/return behavior with two clients after every positional change. A pass in Echo does not validate attenuation or panning.
 - **Speech stops after leaving or travelling:** check session teardown behavior and whether your new level or possession reattaches the intended position source. Rejoin explicitly if your game does not use automatic join.
-
-[See the visual Blueprint example and two-client checklist](../../guides/positional-voice.md).

@@ -16,5 +16,4 @@ This is a public documentation preview for the **Unreal Engine 5.7 baseline**, n
 4. Start with a clean test map and the smallest working configuration before integrating it into a production level.
 
 - [Plugin directory](./plugins/index.md)
-- [Practical guides](./guides/index.md)
 - [Documentation versions](./versions.md)

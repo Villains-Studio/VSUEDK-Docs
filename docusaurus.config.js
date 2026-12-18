@@ -11,6 +11,13 @@ module.exports = {
   onBrokenLinks: 'throw',
   markdown: { hooks: { onBrokenMarkdownLinks: 'throw' } },
   i18n: { defaultLocale: 'en', locales: ['en'] },
+  plugins: [['@docusaurus/plugin-client-redirects', {
+    redirects: ['','/next'].flatMap(version => [
+      { from: `/docs${version}/guides`, to: `/docs${version}/plugins/` },
+      { from: `/docs${version}/guides/object-pool`, to: `/docs${version}/plugins/common/object-pool/` },
+      { from: `/docs${version}/guides/positional-voice`, to: `/docs${version}/plugins/integrations/multiplayer-voice-chat/` },
+    ]),
+  }]],
   presets: [['classic', {
     docs: {
       sidebarPath: './sidebars.js',
