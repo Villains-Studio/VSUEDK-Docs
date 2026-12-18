@@ -1,0 +1,34 @@
+import React from 'react';
+import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
+
+const sections = [
+  ['01', 'Getting started', 'Enable the right plugins for your Unreal project and establish a clean baseline.', '/docs/'],
+  ['02', 'Plugin directory', 'Browse framework components by domain, including the bundled third-party SDK.', '/docs/plugins/'],
+  ['03', 'Practical guides', 'Start with object pooling and a real two-client positional voice checklist.', '/docs/guides/'],
+];
+
+export default function Home() {
+  return (
+    <Layout title="Unreal Engine Framework Documentation" description="Documentation, plugin directory, and integration examples for VSUEDK.">
+      <main className="portal">
+        <section className="portalHero">
+          <div className="portalEyebrow">Villains Studio · Developer documentation</div>
+          <h1>Build with <span>VSUEDK.</span></h1>
+          <p>Guides, plugin references, and integration examples for the Villains Studio Unreal Engine Development Kit.</p>
+          <div className="portalLinks">
+            <Link className="button button--primary button--lg" to="/docs/">Get started</Link>
+            <Link className="button button--outline button--primary button--lg" to="/docs/plugins/">Browse plugins</Link>
+          </div>
+        </section>
+        <section className="portalGrid" aria-label="Explore the documentation">
+          {sections.map(([n, title, text, to]) => (
+            <Link className="portalCard" key={n} to={to}>
+              <span className="portalNumber">{n}</span><h2>{title}</h2><p>{text}</p>
+            </Link>
+          ))}
+        </section>
+      </main>
+    </Layout>
+  );
+}
