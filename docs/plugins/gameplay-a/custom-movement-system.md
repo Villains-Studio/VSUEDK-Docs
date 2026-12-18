@@ -39,3 +39,48 @@ Approach the rail from both directions, check entry and exit, then compare a coy
 ## Troubleshooting
 
 Do not install this as a second generic component and expect it to drive the character. Check spline and overlap before changing attraction. Validate listen-server and remote-client behavior independently before claiming multiplayer prediction.
+
+## Classes and settings
+
+### AGvCharacter
+
+Use this as the parent class of the Pawn Blueprint that should wall-run, grind and coyote-jump. It replaces the character's original movement default subobject with `UGvCharacterMovementComponent`; do not add a second movement component to a stock Character. It exposes its cached custom movement after Begin Play and extends the standard jump eligibility check. Keep regular Jump/Stop Jumping bindings so the movement component can handle the current mode.
+
+### UGvCharacterMovementComponent
+
+Set these defaults on the movement component under your Gv Character Blueprint. Start at the native defaults and vary one control at a time. Speeds are in Unreal distance units per second; distance measurements use Unreal units.
+
+- **WallRunning:** **Can Wall Run** is on. Minimum horizontal speed **200**, maximum **800**, and maximum vertical speed magnitude **200**. Both the approach speed and the speed projected along the wall are checked. **Wall Run Pull Away Angle** is **75°**. **Wall Attraction Force** is **200** and **Minimum Height** is **50** beyond the relevant capsule clearance check. **Wall Detection Channel** is **Visibility**; the floor clearance also checks using the **BlockAll** profile. Set collision responses on the prototype wall before tuning speed.
+- **WallRunning transition settings:** **Max Wall Run Duration** is **0**, which does not impose a time cap; positive values impose one. **Wall Jump Off Normal Force** and **Wall Jump Off Vertical Force** are **300** each. The two optional gravity-scale curves can adjust gravity by tangent acceleration and elapsed wall-run time respectively; use one at a time first to understand its effect.
+- **RailGrinding:** **Can Rail Grind** is on, **Max Rail Grind Speed** defaults to **1,000**, **Rail Attraction Force** to **1,500**, and **Distance Offset** to **0**. Tune attraction if the pawn reaches the rail too slowly. If it traverses in the wrong direction, inspect approach movement and spline direction before adding extra forces. The entry selects a nearby point and the rail physics then drives movement along the spline; a true result from **Try Rail Grind** does not mean the actor already reached its rail approach point.
+- **CoyoteJump:** **Coyote Jump Enabled** is off. **Coyote Time** defaults to **0.2 seconds** after leaving the ledge; the check also requires downward velocity.
+
+### AGrindableRail
+
+Place this Actor to build a grindable route using its root Spline. Assign a static **Rail Mesh** if you want generated mesh segments and automatic collision entry. **Stretch Mesh** is off by default; enabling it stretches one segment between spline points. **Mesh Relative Offset** defaults to zero. **Grind on Collision** defaults on and binds overlap entry to the generated meshes. Disable it if your own interaction should call **Try Rail Grind**; provide the actual Spline Component as the argument. Generated segments are rebuilt during construction, so configure the actor and source mesh rather than editing individual generated pieces.
+
+### Module and movement modes
+
+`FCustomMovementSystemModule` is Unreal module registration, not a component you create. The `ECustomMovementMode` entries distinguish Wall Run and Rail Grind under Unreal's **Custom** movement mode; project animations should use the supplied queries rather than relying on numeric enum values.
+
+## Blueprint and C++ calls
+
+**Blueprint:** Wall-run entry is attempted automatically before movement while falling. Use **Is Wall Running** before evaluating **Is Wall Running Right** to choose an animation. Bind **Wall Run Started/Ended** and **Rail Grind Started/Ended** for presentation. For a manually triggered rail, call **Try Rail Grind** (Spline Component input, bool accepted output); handle false for an invalid spline, a disabled feature or an already active grind. **Is Rail Grinding** reports the custom movement mode, and **Can Coyote Jump** reports present grace eligibility rather than triggering a jump.
+
+**C++:** Depend on the runtime `CustomMovementSystem` module, then use the character's existing movement subobject. Example for a project-owned traversal interaction:
+
+```cpp
+#include "Components/GvCharacterMovementComponent.h"
+
+bool TryStartTrainingRail(ACharacter* Character, USplineComponent* RailSpline)
+{
+    if (!IsValid(Character) || !IsValid(RailSpline))
+    {
+        return false;
+    }
+    auto* Movement = Cast<UGvCharacterMovementComponent>(Character->GetCharacterMovement());
+    return IsValid(Movement) && Movement->TryRailGrind(RailSpline);
+}
+```
+
+The example is a call adapter, not an RPC. Call it in the appropriate authoritative/predicted flow for your project and validate movement, correction and animation independently in a two-client test.
