@@ -29,3 +29,26 @@ Use the authoritative inventory for networked items and replicate through your o
 ### Test a grid change
 
 In a disposable slot, record a rotated multi-cell item near the edge. Restart with the same grid and compare its rotation and exact coordinates. Then shrink the grid and repeat against a copy. The Tetris adapter requests the saved placement via `TryMoveItem`; it cannot guarantee recovery if cells no longer fit or overlap. Treat missing definitions and impossible placements as migration cases, not as evidence that the slot has been merged successfully.
+
+## Settings and compatibility
+
+The bridge has no independent Project Settings page. Configure **Save Class** and regular/shared behavior placement on the owning **Saver**. **Item to Save Data Map** is an editable default on the inventory save-data class; register additional mappings in the documented hooks. The base adapter registers a generic item mapping, while the Tetris adapter adds its grid-item mapping. Use the most specific mapping when persisting custom runtime fields.
+
+The plugin ships compatibility redirects for the renamed inventory save behavior, saved quantity and equipment-slot properties, and post-load event. Leave these rules enabled when opening older content. They do not migrate item-definition IDs, grid layouts or arbitrary project schemas.
+
+## Blueprint usage
+
+- In a custom inventory save-data Blueprint, implement **Register Items**. Feed **Register Item Save Data** a concrete inventory item subclass and a matching item save-data subclass. The node has no result pin; check that each subtype actually uses the matching saved class in a round-trip test.
+- Override the **SaveItem**, **PostSaveItem**, **LoadItem** and **PostLoadItem** events only when custom behavior needs their timing. Each receives the runtime item and its save-data object. In a load event, write to the newly created item; never keep a reference to the original instance after the inventory is rebuilt.
+- In an item save-data subclass, **Post Load Object Data** is a native event for work that needs the remade item to be ready. Implement it only if necessary, with the loaded object as input. Do not treat the return as a transaction-wide rollback signal: later hooks still matter, and each placement must be verified.
+
+## C++ classes and extension points
+
+- **UInventorySaveBehaviour** is the Saver-facing adapter. Add it to the relevant Saver and select the save-data class. It resolves the inventory on the owner and hands the framework's save/load calls to that class. It is not a component you attach separately or construct per item.
+- **UInventoryBaseSaveData** owns the inventory snapshot and mapping. A custom C++ integration initializes it with **Init** and a valid behavior before saving or loading an inventory. Prefer the standard behavior, which performs this setup. Extend **RegisterItemsNative** and call the parent registration if you want to retain its fallback. **CreateItemSaveData** chooses a matching class, returning no object if the item is invalid or unmapped. Save/load operate on an inventory object and return false for an invalid target; success can still leave individual entries missing.
+- **UItemBaseSaveData** stores item-definition GUID, quantity and equipment-slot index. The bridge creates one record per item. Override the object-data hooks for additional SaveGame fields and a post-load hook only when the item must already be inserted or equipped.
+- **UTetrisInventorySaveData** registers the Tetris mapping and applies rotation and saved grid coordinates in its post-load handling. Select it for a Tetris inventory; a generic class is not a substitute if exact placement matters.
+- **UTetrisItemSaveData** adds rotation and slot position to the base item record. Use a descendant if a custom Tetris item has more state, so the grid adapter can still read its placement fields.
+- **FInventorySaveBridgeModule** registers the Unreal module and logging; it is engine-owned and is not a gameplay entry point.
+
+As a custom-item check, give a flashlight a runtime charge value different from the asset default. Save via the custom mapped item class, restart, and verify both charge and grid rotation. Then repeat with a missing mapping to confirm your test actually detects lost subtype data.
