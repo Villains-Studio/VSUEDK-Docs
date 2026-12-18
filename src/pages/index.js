@@ -13,7 +13,7 @@ export default function Home() {
     <Layout description="Documentation, plugin directory, and integration examples for VSUEDK.">
       <main className="portal">
         <section className="portalHero">
-          <div className="portalEyebrow">Villains Studio · Developer documentation</div>
+          <div className="portalEyebrow">Unreal Engine framework</div>
           <h1><span>VSUEDK</span>{' '}<span>Documentation</span></h1>
           <p>Set up the framework, find the right plugin, and follow practical examples for Unreal Engine.</p>
           <div className="portalLinks">
