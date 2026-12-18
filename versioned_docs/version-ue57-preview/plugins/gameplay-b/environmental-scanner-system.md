@@ -3,6 +3,7 @@ title: Environmental Scanner System
 ---
 
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/environmental-scanner-system.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -12,7 +13,9 @@ import blueprintNodes from "@site/src/data/blueprints/environmental-scanner-syst
 
 Integrate the bundled Blueprint scanner effect and its material parameters in a map.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

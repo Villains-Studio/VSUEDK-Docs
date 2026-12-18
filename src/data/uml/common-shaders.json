@@ -24,7 +24,8 @@
       "id": "highlight",
       "name": "AC_Highlitgher",
       "kind": "Blueprint asset",
-      "role": "Highlight-folder asset; graph not verified."
+      "role": "Highlight-folder asset; graph not verified.",
+      "category": "component"
     },
     {
       "id": "psx",
@@ -82,5 +83,13 @@
       "mpc",
       "owns"
     ]
+  ],
+  "memberCoverage": "Blueprint asset declarations and engine/vendor internals are not expanded here.",
+  "designerTypes": [
+    {
+      "name": "AC_Highlitgher",
+      "category": "component",
+      "role": "Highlight-folder asset; graph not verified."
+    }
   ]
 }

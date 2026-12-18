@@ -1,1 +1,88 @@
-{"kind":"asset","caption":"Asset relationships are verified from serialized Unreal references. Exact pins and widget refresh wiring still need Editor verification.","items":[{"id":"widget","name":"WBP_InputActionBasedImage","kind":"UMG widget","role":"Renders an input-action glyph."},{"id":"lib","name":"BFL_InputGlyphUtility","kind":"Blueprint library","role":"Contains action, key and keybind lookup symbols."},{"id":"mouse","name":"DT_KeyboardMouseInputGlyphs","kind":"Data Table","role":"Keyboard and mouse lookup data."},{"id":"pad","name":"DT_GamepadInputGlyphs","kind":"Data Table","role":"Gamepad lookup data."},{"id":"arr","name":"BP_GlyphsArray","kind":"Blueprint helper","role":"Holds glyph records."},{"id":"glyph","name":"S_Glyph","kind":"Blueprint struct","role":"Brush data referenced by the widgets."}],"edges":[["widget","references lookup library","lib","uses"],["widget","references glyph helper","arr","uses"],["lib","references lookup table","mouse","uses"],["lib","references lookup table","pad","uses"],["lib","references glyph helper","arr","uses"],["arr","references glyph record type","glyph","uses"],["widget","references glyph data type","glyph","uses"]]}
+{
+  "kind": "asset",
+  "caption": "Asset relationships are verified from serialized Unreal references. Exact pins and widget refresh wiring still need Editor verification.",
+  "items": [
+    {
+      "id": "widget",
+      "name": "WBP_InputActionBasedImage",
+      "kind": "UMG widget",
+      "role": "Renders an input-action glyph."
+    },
+    {
+      "id": "lib",
+      "name": "BFL_InputGlyphUtility",
+      "kind": "Blueprint library",
+      "role": "Contains action, key and keybind lookup symbols."
+    },
+    {
+      "id": "mouse",
+      "name": "DT_KeyboardMouseInputGlyphs",
+      "kind": "Data Table",
+      "role": "Keyboard and mouse lookup data."
+    },
+    {
+      "id": "pad",
+      "name": "DT_GamepadInputGlyphs",
+      "kind": "Data Table",
+      "role": "Gamepad lookup data."
+    },
+    {
+      "id": "arr",
+      "name": "BP_GlyphsArray",
+      "kind": "Blueprint helper",
+      "role": "Holds glyph records."
+    },
+    {
+      "id": "glyph",
+      "name": "S_Glyph",
+      "kind": "Blueprint struct",
+      "role": "Brush data referenced by the widgets."
+    }
+  ],
+  "edges": [
+    [
+      "widget",
+      "references lookup library",
+      "lib",
+      "uses"
+    ],
+    [
+      "widget",
+      "references glyph helper",
+      "arr",
+      "uses"
+    ],
+    [
+      "lib",
+      "references lookup table",
+      "mouse",
+      "uses"
+    ],
+    [
+      "lib",
+      "references lookup table",
+      "pad",
+      "uses"
+    ],
+    [
+      "lib",
+      "references glyph helper",
+      "arr",
+      "uses"
+    ],
+    [
+      "arr",
+      "references glyph record type",
+      "glyph",
+      "uses"
+    ],
+    [
+      "widget",
+      "references glyph data type",
+      "glyph",
+      "uses"
+    ]
+  ],
+  "memberCoverage": "Blueprint asset declarations and engine/vendor internals are not expanded here.",
+  "designerTypes": []
+}

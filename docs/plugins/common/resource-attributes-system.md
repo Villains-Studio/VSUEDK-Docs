@@ -3,6 +3,7 @@ title: Resource Attributes System
 ---
 
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/resource-attributes-system.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -12,7 +13,9 @@ import blueprintNodes from "@site/src/data/blueprints/resource-attributes-system
 
 Use a **Resource Attributes Manager** component to host named, bounded resources such as stamina or battery charge. A resource data asset defines its defaults and optional regeneration or decrease behavior. Each runtime attribute holds its current state.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

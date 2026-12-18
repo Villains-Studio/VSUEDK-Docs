@@ -6,43 +6,579 @@
       "id": "cfg",
       "name": "UCSSSettings",
       "kind": "Config object",
-      "role": "Project definitions for option tags, limits and presets."
+      "role": "Project definitions for option tags, limits and presets.",
+      "members": [
+        {
+          "name": "bAutoDetectResolution",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultResolution",
+          "type": "FIntPoint",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultFrameRateLimit",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultVSync",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CustomSettingsMap",
+          "type": "TMap<FGameplayTag, FCustomOptionData>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bUsePresets",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultPreset",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PresetSettingsMap",
+          "type": "TMap<FGameplayTag, FPresetOptionsData>",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "runtime",
       "name": "UCustomGameUserSettings",
       "kind": "Unreal user settings",
-      "role": "Runtime preference values, presets and application events."
+      "role": "Runtime preference values, presets and application events.",
+      "members": [
+        {
+          "name": "OnCustomOptionChanged",
+          "type": "FOnCustomOptionChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnQualityLevelChanged",
+          "type": "FOnQualityLevelChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPresetChanged",
+          "type": "FOnPresetChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnDisablePreset",
+          "type": "FOnDisablePreset",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCustomSettingsApplied",
+          "type": "FOnCustomSettingsApplied",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResetAllToDefaults",
+          "type": "FOnCustomSettingsResetToDefaults",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResetVideoToDefaults",
+          "type": "FOnCustomSettingsResetToCurrent",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResetCustomOptionsToDefaults",
+          "type": "FOnCustomSettingsResetToCurrent",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCustomSettingsResetToCurrent",
+          "type": "FOnCustomSettingsResetToCurrent",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCustomSettingsResetToFile",
+          "type": "FOnCustomSettingsResetToFile",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCustomSettingsUINeedsUpdate",
+          "type": "FOnCustomSettingsUINeedsUpdate",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentSettingsMap",
+          "type": "TMap<FGameplayTag, float>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentPreset",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AAMethod",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CSSSettings",
+          "type": "UCSSSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PresetsKeys",
+          "type": "TArray<FGameplayTag>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LoadSettings(bool bForceReload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetCustomOption(const FGameplayTag Tag, float Value)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetCustomOption(const FGameplayTag Tag, float& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DisablePreset()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetSettingsWithPreset(const FGameplayTag PresetTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetSettingsWithPresetByIndex(const int32 PresetIndex)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAllToDefaults()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetToDefaults()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAllCustomOptionsToDefaults()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetCustomOptionsToDefaults(TArray<FGameplayTag> Tags)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetToCurrentSettings()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetToFileSettings()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsUsingPreset() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetCurrentPresetTag(FGameplayTag& OutPresetTag, int32& OutPresetIndex)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetPreset(const FGameplayTag PresetTag, FPresetOptionsData& OutPreset, int32& OutPresetIndex)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCustomOptionMaxValue(const FGameplayTag Tag, float& OutValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCustomOptionMinValue(const FGameplayTag Tag, float& OutValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyAllSettings(const bool bCheckForCommandLineOverrides, const bool bApplyResolutionSettings)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetQualityLevel(EQualityType QualityType, EQualityLevel QualityLevel, bool bNotify)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetQualityLevel(const EQualityType QualityType) const",
+          "type": "EQualityLevel",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAAMethod(int32 Method)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAAMethodToDefault()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAAMethod() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDefaultAAMethod() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSettings()",
+          "type": "const UCSSSettings*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClampValue(const float Value, const FGameplayTag Tag, const UCSSSettings* Settings)",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DisablePresetIfQualityOptionChanged(const EQualityType QualityType)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CachePresetsKeys()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "helper",
       "name": "UCustomSettingsUtility",
       "kind": "Blueprint library",
-      "role": "Retrieves the configured runtime instance."
+      "role": "Retrieves the configured runtime instance.",
+      "members": [
+        {
+          "name": "GetCustomUserSettings()",
+          "type": "UCustomGameUserSettings*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "world",
       "name": "UCustomSettingsSubsystem",
       "kind": "World subsystem",
-      "role": "Initializes option objects and applies settings per world."
+      "role": "Initializes option objects and applies settings per world.",
+      "members": [
+        {
+          "name": "CustomSettingObjectsMap",
+          "type": "TMap<FGameplayTag, UCustomOptionObject*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnWorldBeginPlay(UWorld& InWorld)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CreateCustomSettingObjects()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnCustomSettingsApplied()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnCustomOptionChanged(const FGameplayTag& Tag, float Value)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "option",
       "name": "UCustomOptionObject",
       "kind": "Blueprint extension",
-      "role": "Receives preview and apply callbacks."
+      "role": "Receives preview and apply callbacks.",
+      "members": [
+        {
+          "name": "CachedWorld",
+          "type": "UWorld*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UWorld* InWorld)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCustomSettingsApplied(const float Value)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCustomOptionChanged(const float Value)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "input",
       "name": "UInputModifierSettingsBase",
       "kind": "Enhanced Input modifier",
-      "role": "Base for settings-backed input modifiers."
+      "role": "Base for settings-backed input modifiers.",
+      "members": [
+        {
+          "name": "bIsInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "IsDataValid(class FDataValidationContext& Context) const",
+          "type": "EDataValidationResult",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ModifyRaw_Implementation(const UEnhancedPlayerInput* PlayerInput, FInputActionValue CurrentValue, float DeltaTime)",
+          "type": "FInputActionValue",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnSettingsApplied()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "scalar",
       "name": "UInputModifierSettingsScalar",
       "kind": "Enhanced Input modifier",
-      "role": "Scales enabled axes using tagged preferences."
+      "role": "Scales enabled axes using tagged preferences.",
+      "members": [
+        {
+          "name": "XTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "YTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ZTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultScalar",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Multiplier",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bCanScaleXAxis",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bCanScaleYAxis",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bCanScaleZAxis",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Scalar",
+          "type": "FVector",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ModifyRaw_Implementation(const UEnhancedPlayerInput* PlayerInput, FInputActionValue CurrentValue, float DeltaTime)",
+          "type": "FInputActionValue",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnSettingsApplied()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetScalarValue()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyScale(FInputActionValue& CurrentValue) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -88,5 +624,7 @@
       "input",
       "extends"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": []
 }

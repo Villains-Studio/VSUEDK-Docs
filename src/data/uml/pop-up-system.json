@@ -6,37 +6,307 @@
       "id": "settings",
       "name": "UPopUpSystemSettings",
       "kind": "Settings",
-      "role": "Reference to project’s pop-up register"
+      "role": "Reference to project’s pop-up register",
+      "members": [
+        {
+          "name": "PopUpRegister",
+          "type": "TSoftObjectPtr<UPopUpRegister>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UPopUpSystemSettings(const FObjectInitializer& ObjectInitializer)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "register",
       "name": "UPopUpRegister",
       "kind": "Data asset",
-      "role": "Valid tag-to-row mapping"
+      "role": "Valid tag-to-row mapping",
+      "members": [
+        {
+          "name": "PopUps",
+          "type": "TArray<FPopUpData>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "GetPopUpDataMap() const",
+          "type": "TMap<FGameplayTag, FPopUpData>",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "row",
       "name": "FPopUpData",
       "kind": "Struct",
-      "role": "Tag, widget class, text and optional styles"
+      "role": "Tag, widget class, text and optional styles",
+      "members": [
+        {
+          "name": "WidgetClass",
+          "type": "TSubclassOf<UUserWidget>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Tag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Title",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bCustomizeTitleStyle",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TitleFont",
+          "type": "FSlateFontInfo",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TitleJustification",
+          "type": "TEnumAsByte<ETextJustify::Type>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Message",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bCustomizeMessageStyle",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MessageFont",
+          "type": "FSlateFontInfo",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MessageJustification",
+          "type": "TEnumAsByte<ETextJustify::Type>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MessagePadding",
+          "type": "FMargin",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Parameters",
+          "type": "TMap<FString, UObject*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "IsValid() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "manager",
       "name": "UPopUpManagerSubsystem",
       "kind": "Subsystem",
-      "role": "First-controller widget creation and active registry"
+      "role": "First-controller widget creation and active registry",
+      "members": [
+        {
+          "name": "AddPopUp(const FGameplayTag& PopUpTag)",
+          "type": "UUserWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemovePopUp(const FGameplayTag& PopUpTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveAllPopUps()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HidePopUp(const FGameplayTag& PopUpTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShowPopUp(const FGameplayTag& PopUpTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HideAllPopUps()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShowAllPopUps()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetActivePopUp(const FGameplayTag& PopUpTag, UUserWidget*& OutPopUpWidget) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsPopUpActive(const FGameplayTag& PopUpTag) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PopUpSystemSettings",
+          "type": "const UPopUpSystemSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ActivePopUps",
+          "type": "TMap<FGameplayTag, UUserWidget*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PopUpDataMap",
+          "type": "TMap<FGameplayTag, FPopUpData>",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "utility",
       "name": "UPopUpSystemUtility",
       "kind": "Utility",
-      "role": "Blueprint-facing lookup and actions"
+      "role": "Blueprint-facing lookup and actions",
+      "members": [
+        {
+          "name": "PopUpManager",
+          "type": "UPopUpManagerSubsystem*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UPopUpManagerSubsystem* InPopUpManager)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddPopUp(const FGameplayTag PopUpTag)",
+          "type": "UUserWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemovePopUp(const FGameplayTag PopUpTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveAllPopUps()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HidePopUp(const FGameplayTag PopUpTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShowPopUp(const FGameplayTag PopUpTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HideAllPopUps()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShowAllPopUps()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetActivePopUp(const FGameplayTag PopUpTag, UUserWidget*& OutPopUpWidget)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsPopUpActive(const FGameplayTag PopUpTag)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "iface",
       "name": "IPopUp",
       "kind": "Interface",
-      "role": "Widget initialization and removal contract"
+      "role": "Widget initialization and removal contract",
+      "members": [
+        {
+          "name": "InitPopUp(const FPopUpData& PopUpData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemovePopUp()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "widget",
@@ -94,5 +364,7 @@
       "iface",
       "dependency"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for UUserWidget.",
+  "designerTypes": []
 }

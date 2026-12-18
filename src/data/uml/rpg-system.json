@@ -6,55 +6,905 @@
       "id": "n0",
       "name": "URPGInventory",
       "kind": "component",
-      "role": "Holds RPG grid items"
+      "role": "Holds RPG grid items",
+      "members": [],
+      "category": "component"
     },
     {
       "id": "n1",
       "name": "UTetrisInventory",
       "kind": "component",
-      "role": "Supplies grid management"
+      "role": "Supplies grid management",
+      "members": [
+        {
+          "name": "OnItemAddedToSlot",
+          "type": "FOnItemAddedToSlot",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnItemRemovedFromSlot",
+          "type": "FOnItemRemovedFromSlot",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnItemMoved",
+          "type": "FOnItemMoved",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnItemsSwitchedPositions",
+          "type": "FOnItemsSwitchedPositions",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "GridSize",
+          "type": "FIntPoint",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "InvMatrix",
+          "type": "TArray<TArray<UTetrisSlot*>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UTetrisInventory()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanContainItem(const UItemDataBase* ItemData) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsFull() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSlot(const FIntPoint SlotPosition) const",
+          "type": "UTetrisSlot*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetGridSize() const",
+          "type": "FIntPoint",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanOccupySlots(const FIntPoint Size, const FIntPoint StartSlotPosition, bool& bOutNeedsRotation, const bool bCheckRotation, const UTetrisItem* IgnoreItem) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryAddNewItemAtSlots(UTetrisItemData* ItemData, const FIntPoint StartSlotPosition)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryAddItemAtSlots(UTetrisItem* Item, const FIntPoint StartSlotPosition)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryMoveItem(UTetrisItem* Item, const FIntPoint NewPosition, const bool bTryRotate, const UTetrisItem* IgnoreItem)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TrySwitchItemsPositions(UTetrisItem* ItemA, UTetrisItem* ItemB)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnItemAdded_Implementation(UItemBase* Item)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnItemRemoved_Implementation(UItemBase* Item)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnClearedInventory_Implementation()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ConstructGrid()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsValidSlotPosition(const FIntPoint SlotPosition) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FreeSlots(const FIntPoint StartPosition, const FIntPoint Size)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OccupySlotsWithItem(UTetrisItem* Item, const FIntPoint StartSlotPosition, const bool bAddItemToList)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TryOccupySlotsWithItem(UTetrisItem* Item, const FIntPoint StartSlotPosition, const bool bTryRotate, const UTetrisItem* IgnoreItem, const bool bAddItemToList)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FindAvailableSlots(const FIntPoint Size, FIntPoint& OutStartSlotPosition, bool& OutbNeedsRotation) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "n2",
       "name": "URPGGearItem",
       "kind": "runtime",
-      "role": "Generated gear instance"
+      "role": "Generated gear instance",
+      "members": [
+        {
+          "name": "GearStatsContainer",
+          "type": "URPGGearItemStatsContainer*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "URPGGearItem()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(const TObjectPtr<UWorld> InWorld, UItemDataBase* Data)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddItemStatWithOperation(UCoreStatData* Stat, UStatOperation* Operation)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddItemStatWithValue(UCoreStatData* Stat, const float Value) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRPGGearItemData() const",
+          "type": "URPGGearItemData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanStackItem_Implementation(UItemBase* OtherItem) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n3",
       "name": "URPGGearItemStatsContainer",
       "kind": "runtime",
-      "role": "Holds generated gear stats"
+      "role": "Holds generated gear stats",
+      "members": [
+        {
+          "name": "ValidateStatValue(const float Value, const FFloatRange& Range)",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n4",
       "name": "URPGItemsGenerator",
       "kind": "library",
-      "role": "Applies rarity and generated stat policies"
+      "role": "Applies rarity and generated stat policies",
+      "members": [
+        {
+          "name": "RegistrySubsystem",
+          "type": "TWeakObjectPtr<URPGRegistrySubsystem>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(URPGRegistrySubsystem* InRegistrySubsystem)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGenerateRPGItem(URPGItem* Item, const URPGItemBaseGenerationData* GenerationData)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGenerateRPGGearItem(URPGGearItem* GearItem, const URPGGearItemGenerationData* GenerationData)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGenerateRPGGearItemWithFixedStats(URPGGearItem* GearItem, const URPGGearItemFixedStatsGenerationData* GenerationData)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GenerateVisualDetails(const URPGItemVisualSetData* Set)",
+          "type": "FRPGItemVisualDetails",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GenerateRarityLevel()",
+          "type": "URPGRarityLevelData*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GenerateItemStatsModifiers(URPGGearItem* Item, const URPGGearItemGenerationData* GenerationData)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GenerateItemStatsModifiersWithFixedStats(const URPGGearItem* Item, const TArray<FFixedStat>& Stats)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n5",
       "name": "URPGRegistrySubsystem",
       "kind": "subsystem",
-      "role": "Resolves stat and rarity definitions"
+      "role": "Resolves stat and rarity definitions",
+      "members": [
+        {
+          "name": "DefaultRarityLevel",
+          "type": "TObjectPtr<URPGRarityLevelData>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RarityLevels",
+          "type": "TMap<FGuid, URPGRarityLevelData*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CoreStats",
+          "type": "TMap<FGuid, UCoreStatData*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetItemRarityById(const FGuid RarityId) const",
+          "type": "URPGRarityLevelData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetItemStatById(const FGuid StatId) const",
+          "type": "UCoreStatData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDefaultRarityLevel() const",
+          "type": "URPGRarityLevelData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRarityLevels() const",
+          "type": "TMap<FGuid, URPGRarityLevelData*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCoreStats() const",
+          "type": "TMap<FGuid, UCoreStatData*>",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n6",
       "name": "UCharacterStats",
       "kind": "component",
-      "role": "Calculates equipped character stats"
+      "role": "Calculates equipped character stats",
+      "members": [
+        {
+          "name": "Equipment",
+          "type": "UEquipment*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UCharacterStats()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(UEquipment* InEquipment)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnCalculateFullStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnItemEquippedOrUnequipped(UEquipSlotKey* EquipSlotKey, int32 SlotIndex, UItemBase* ItemBase)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnItemSwappedWithInventoryItem(UEquipSlotKey* EquipSlotKey, UItemBase* Item, UItemBase* InventoryItem, int32 SlotIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnItemsSwitchedSlots(UEquipSlotKey* EquipSlotKey, UItemBase* ItemBaseA, UItemBase* ItemBaseB, int32 OldSlotIndexItemA, int32 OldSlotIndexItemB, int32 NewSlotIndexItemA, int32 NewSlotIndexItemB)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddEquippedItemsStats() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "n7",
       "name": "UStatsBridgeBase",
       "kind": "component",
-      "role": "Shared stat calculation lifecycle"
+      "role": "Shared stat calculation lifecycle",
+      "members": [
+        {
+          "name": "OnCalculatedCoreStatsValues",
+          "type": "FOnCalculatedCoreStatsValues",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCalculatedFullStatsValues",
+          "type": "FOnCalculatedFullStatsValues",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SpecialStats",
+          "type": "TSet<USpecialStatData*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CoreStats",
+          "type": "TSet<UCoreStatData*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SpecialStatsContainer",
+          "type": "USpecialStatsContainer*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CoreStatsContainer",
+          "type": "UCoreStatsContainer*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "FullStatsContainer",
+          "type": "UCoreStatsContainer*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UStatsBridgeBase()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSpecialStatById(const FGuid SpecialStatId) const",
+          "type": "USpecialStatData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCoreStatById(const FGuid CoreStatId) const",
+          "type": "UCoreStatData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSpecialStatByCodeName(const FString& SpecialStatCodeName) const",
+          "type": "USpecialStatData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCoreStatByCodeName(const FString& CoreStatCodeName) const",
+          "type": "UCoreStatData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatsValues() const",
+          "type": "TMap<UCoreStatData*, float>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatsContainer() const",
+          "type": "UCoreStatsContainer*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatValueAsFloat(const UStatDataBase* Stat) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatValueAsInt(const UStatDataBase* Stat) const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatValueAsString(const UStatDataBase* Stat) const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatsLength() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CalculateCoreStatValueWithSpecialStat(USpecialStatData* InSpecialStat, UCoreStatData* CoreStatData, const TSubclassOf<UBridgeStatOperation> OperationClass)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CalculateAllStatsValues()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetFullStatValue(UStatDataBase* Stat, float Value) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ModifyFullStatValue(UStatDataBase* Stat, float Value) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CalculateCoreStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CalculateFullStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnCalculateCoreStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCalculateCoreStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnCalculateFullStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCalculateFullStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CreateStatsContainers()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "n8",
       "name": "UEquipment",
       "kind": "component",
-      "role": "Logical equipment and change events"
+      "role": "Logical equipment and change events",
+      "members": [
+        {
+          "name": "OnReplicatedStateInitialized",
+          "type": "FOnReplicatedStateInitialized",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyItemEquipNotify",
+          "type": "FOnAnyItemEquippedNotify",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyItemUnequipNotify",
+          "type": "FOnAnyItemUnequippedNotify",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyItemEquipped",
+          "type": "FOnAnyItemEquipped",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyItemUnequipped",
+          "type": "FOnAnyItemUnequipped",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyItemEquipSlotChanged",
+          "type": "FOnAnyItemEquipSlotChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnItemsSwitchedSlots",
+          "type": "FOnItemsSwitchedSlots",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyItemSwapWithInventoryItem",
+          "type": "FOnAnyItemSwapWithInventoryItem",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnEquipChanged",
+          "type": "FOnEquipChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnEquipmentCleared",
+          "type": "FOnEquipmentCleared",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EquipmentSlotConfigurations",
+          "type": "TArray<FEquipmentSlotConfiguration>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EquipSlots",
+          "type": "TMap<FName, TMap<int32, UItemBase*>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ReplicatedEquipment",
+          "type": "FReplicatedEquipment",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bReplicatedStateInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UEquipment()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryEquipItemToAvailableSlot(UItemBase* Item, const int32 SwapPriority, bool bAllowSwapWithInventoryItem, bool bNotifyEvent)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryEquipItem(UItemBase* Item, UEquipSlotKey* TargetSlotKey, int32 SlotIndex, bool bAllowSwapWithInventoryItem, bool bNotifyEvent)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryUnequipItem(UItemBase* Item, bool bNotifyEvent)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetEquippedItems()",
+          "type": "TSet<UItemBase*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearEquipment()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AreAllSlotsOfKeyOccupied(const UEquipSlotKey* TargetSlotKey) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindEquippedItem(const UEquipSlotKey* TargetSlotKey) const",
+          "type": "UItemBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindEquippedItemAtIndex(const UEquipSlotKey* TargetSlotKey, const int32 SlotIndex) const",
+          "type": "UItemBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSlotCount(const UEquipSlotKey* TargetSlotKey) const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsSlotKeyValid(const UItemBase* Item, const UEquipSlotKey* TargetSlotKey, int32 SlotIndex) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "HasSameSlotKey(const UItemBase* Item, const UEquipSlotKey* TargetSlotKey)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "IsSlotKeyEmpty(const UItemBase* Item, const UEquipSlotKey* TargetSlotKey, int32 SlotIndex) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnEquipItem(UEquipSlotKey* EquipSlotKey, UItemBase* Item)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnUnequipItem(UEquipSlotKey* EquipSlotKey, UItemBase* Item)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Init()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FindSlotConfiguration(const UEquipSlotKey* TargetSlotKey) const",
+          "type": "const FEquipmentSlotConfiguration*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EquipItem(UItemBase* Item, UEquipSlotKey* EquipSlotKey, const int32 SlotIndex, const bool bRemoveFromInventory, const bool bNotifyEvent)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnequipItem(UItemBase* Item, UEquipSlotKey* EquipSlotKey, int32 SlotIndex, const bool bNotifyEvent)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddItemInEquipSlot(UItemBase* Item, const UEquipSlotKey* EquipSlotKey, int32 NewSlotIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveItemFromEquipSlot(UItemBase* Item, const UEquipSlotKey* EquipSlotKey, const int32 SlotIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeItemEquipSlot(UItemBase* Item, UEquipSlotKey* EquipSlotKey, const int32 NewSlotIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TrySwitchEquippedItems(UItemBase* ItemA, UItemBase* ItemB)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TrySwapWithInventoryItem(UItemBase* Item, UEquipSlotKey* TargetSlotKey, int32 SlotIndex, UItemBase* EquippedItem)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnItemAddedToAnyInventory(UItemBase* Item, UInventoryBase* Inventory)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleReplicatedAdd(const TArrayView<int32>& AddedIndices, int32 FinalSize)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleReplicatedRemove(const TArrayView<int32>& RemovedIndices, int32 FinalSize)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     }
   ],
   "edges": [
@@ -100,5 +950,23 @@
       "n8",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "UCharacterStats",
+      "category": "component",
+      "role": "Calculates equipped character stats"
+    },
+    {
+      "name": "URPGInventory",
+      "category": "component",
+      "role": "Holds RPG grid items"
+    },
+    {
+      "name": "UStatsBridgeBase",
+      "category": "component",
+      "role": "Shared stat calculation lifecycle"
+    }
   ]
 }

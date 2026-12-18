@@ -82,5 +82,7 @@
       "n1",
       "association"
     ]
-  ]
+  ],
+  "memberCoverage": "Blueprint asset declarations and engine/vendor internals are not expanded here.",
+  "designerTypes": []
 }

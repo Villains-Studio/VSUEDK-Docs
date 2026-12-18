@@ -1,1 +1,389 @@
-{"kind":"class","caption":"A local camera manager indexes registered modifiers by tag. A custom spring arm can receive an additive length offset.","items":[{"id":"mgr","name":"AGvPlayerCameraManager","kind":"Camera manager","role":"Registers tagged camera modifiers at Begin Play."},{"id":"base","name":"UGvCameraModifier","kind":"Base class","role":"Applies camera information and transitions."},{"id":"bp","name":"UBlueprintCameraModifier","kind":"Modifier","role":"Blueprint-driven transitions."},{"id":"asset","name":"UCameraPOV","kind":"Data Asset","role":"Stores a reusable view offset."},{"id":"info","name":"FCameraInfo","kind":"Struct","role":"Field of view, position and other offsets."},{"id":"arm","name":"UGvSpringArmComponent","kind":"Component","role":"Consumes an additive arm-length offset."}],"edges":[["mgr","initializes and indexes","base","uses"],["bp","extends","base","extends"],["bp","reads","asset","uses"],["asset","stores","info","owns"],["base","applies","info","uses"],["base","adjusts when present","arm","uses"]]}
+{
+  "kind": "class",
+  "caption": "A local camera manager indexes registered modifiers by tag. A custom spring arm can receive an additive length offset.",
+  "items": [
+    {
+      "id": "mgr",
+      "name": "AGvPlayerCameraManager",
+      "kind": "Camera manager",
+      "role": "Registers tagged camera modifiers at Begin Play.",
+      "members": [
+        {
+          "name": "CameraModifiers",
+          "type": "TMap<FGameplayTag, UGvCameraModifier*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InitializeModifiers()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetModifierByTag(const FGameplayTag Tag) const",
+          "type": "UGvCameraModifier*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
+    },
+    {
+      "id": "base",
+      "name": "UGvCameraModifier",
+      "kind": "Base class",
+      "role": "Applies camera information and transitions.",
+      "members": [
+        {
+          "name": "ModifierTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bInitialized",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentModifiers",
+          "type": "FCameraInfo",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TargetModifiers",
+          "type": "FCameraInfo",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TotalTransitionTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RemainingTransitionTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyCameraTransition(const FCameraInfo& CameraInfo, const float TransitionTime, FMinimalViewInfo& InOutPOV, const float DeltaTime)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyCameraInfo(const FCameraInfo& CameraInfo, const float Factor, FMinimalViewInfo& InOutPOV) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "bp",
+      "name": "UBlueprintCameraModifier",
+      "kind": "Modifier",
+      "role": "Blueprint-driven transitions.",
+      "members": [
+        {
+          "name": "Character",
+          "type": "ACharacter*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CustomPOV",
+          "type": "UCameraPOV*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasPriority",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultPov",
+          "type": "FCameraInfo",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TransitionTimeIn",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TransitionTimeOut",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UBlueprintCameraModifier()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnEnable()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyModifierIn(ACharacter* Context)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyModifierOut(ACharacter* Context)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay(ACharacter* Context)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "AddedToCamera(APlayerCameraManager* Camera)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ModifyCamera(float DeltaTime, struct FMinimalViewInfo& InOutPOV)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "asset",
+      "name": "UCameraPOV",
+      "kind": "Data Asset",
+      "role": "Stores a reusable view offset.",
+      "members": [
+        {
+          "name": "POV",
+          "type": "FCameraInfo",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "info",
+      "name": "FCameraInfo",
+      "kind": "Struct",
+      "role": "Field of view, position and other offsets.",
+      "members": [
+        {
+          "name": "FOV",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SpringArmLength",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DepthOfFieldFocalDistance",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Position",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Rotation",
+          "type": "FRotator",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "FCameraInfo()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Equals(const FCameraInfo& Other) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsZero() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "arm",
+      "name": "UGvSpringArmComponent",
+      "kind": "Component",
+      "role": "Consumes an additive arm-length offset.",
+      "members": [
+        {
+          "name": "OnSpringArmHitSomething",
+          "type": "FSpringArmHitSomething",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BaseTargetArmLength",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bApplyCustomBlendLocation",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TargetArmLengthModifier",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerCharacter",
+          "type": "ACharacter*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasValidOwner",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bShowBlendLocationDebug",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UGvSpringArmComponent(const FObjectInitializer& ObjectInitializer)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateDesiredArmLocation(bool bDoTrace, bool bDoLocationLag, bool bDoRotationLag, float DeltaTime)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "BlendLocations(const FVector& DesiredArmLocation, const FVector& TraceHitLocation, bool bHitSomething, float DeltaTime)",
+          "type": "FVector",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    }
+  ],
+  "edges": [
+    [
+      "mgr",
+      "initializes and indexes",
+      "base",
+      "uses"
+    ],
+    [
+      "bp",
+      "extends",
+      "base",
+      "extends"
+    ],
+    [
+      "bp",
+      "reads",
+      "asset",
+      "uses"
+    ],
+    [
+      "asset",
+      "stores",
+      "info",
+      "owns"
+    ],
+    [
+      "base",
+      "applies",
+      "info",
+      "uses"
+    ],
+    [
+      "base",
+      "adjusts when present",
+      "arm",
+      "uses"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "AGvPlayerCameraManager",
+      "category": "actor",
+      "role": "Registers tagged camera modifiers at Begin Play."
+    },
+    {
+      "name": "UGvSpringArmComponent",
+      "category": "component",
+      "role": "Consumes an additive arm-length offset."
+    }
+  ]
+}

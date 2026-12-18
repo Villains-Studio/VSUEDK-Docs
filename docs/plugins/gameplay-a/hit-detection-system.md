@@ -3,6 +3,7 @@ title: Hit Detection System
 ---
 
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/hit-detection-system.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -12,7 +13,9 @@ import blueprintNodes from "@site/src/data/blueprints/hit-detection-system.json"
 
 Routes virtual game damage and hit details through configurable processors and listeners. It does not replace your health model.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

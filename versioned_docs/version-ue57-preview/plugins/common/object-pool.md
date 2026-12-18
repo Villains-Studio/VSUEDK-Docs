@@ -3,6 +3,7 @@ title: Object Pool
 ---
 
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/object-pool.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -14,7 +15,9 @@ import BlueprintGraph from "@site/src/components/BlueprintGraph";
 
 Object Pool reuses actor instances. Use it for short-lived markers, effects, and other actors whose state you can reset when they return to the pool. Releasing is not the same as destroying: a later request can receive the same instance.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

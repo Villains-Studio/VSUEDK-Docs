@@ -6,37 +6,626 @@
       "id": "manager",
       "name": "UMenuManager",
       "kind": "Component",
-      "role": "Tracks tagged and open menus"
+      "role": "Tracks tagged and open menus",
+      "members": [
+        {
+          "name": "OnMenuOpened",
+          "type": "FOnMenuOpened",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnMenuClosed",
+          "type": "FOnMenuClosed",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentOpenMenu",
+          "type": "UMenuWidget*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MenuMap",
+          "type": "TMap<FGameplayTag, UMenuWidget*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Settings",
+          "type": "const UBetterUISettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bLocked",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SetLockedState(const bool bNewLocked)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddMenu(const FGameplayTag MenuTag, UMenuWidget* Menu, int32 ZOrder)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ToggleMenu(const FGameplayTag Tag)",
+          "type": "UMenuWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CloseCurrentMenu()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentOpenMenu() const",
+          "type": "UMenuWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMenuByTag(const FGameplayTag Tag) const",
+          "type": "UMenuWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsLocked() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsMenuOpen(const FGameplayTag Tag) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsAnyMenuOpen() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OpenMenu(UMenuWidget* Menu)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CloseMenu(UMenuWidget* Menu)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetOpenMenu(UMenuWidget* Menu)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetCloseMenu(UMenuWidget* Menu)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "menu",
       "name": "UMenuWidget",
       "kind": "Widget",
-      "role": "Open/closed presentation and focus"
+      "role": "Open/closed presentation and focus",
+      "members": [
+        {
+          "name": "OnMenuOpened",
+          "type": "FOnMenuWidgetOpened",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnMenuClosed",
+          "type": "FOnMenuWidgetClosed",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OpenVisibility",
+          "type": "ESlateVisibility",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CloseVisibility",
+          "type": "ESlateVisibility",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ZOrder",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsOpen",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PlayerController",
+          "type": "APlayerController*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MenuManager",
+          "type": "UMenuManager*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MenuTag",
+          "type": "FGameplayTag",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UMenuWidget(const FObjectInitializer& ObjectInitializer)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NativeConstruct()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(UMenuManager* InMenuManager, const FGameplayTag InMenuTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOpen()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NativeClose()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Close()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsOpen() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMenuTag() const",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMenuManager() const",
+          "type": "UMenuManager*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnOpen()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnClose()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetOpenVisibility()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetCloseVisibility()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "settings",
       "name": "UBetterUISettings",
       "kind": "Settings",
-      "role": "Menu policy and navigation flags"
+      "role": "Menu policy and navigation flags",
+      "members": [
+        {
+          "name": "MenuBehaviour",
+          "type": "EMenuBehaviour",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bTabNavigation",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAnalogNavigation",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bKeyNavigation",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UBetterUISettings(const FObjectInitializer& ObjectInitializer)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "factory",
       "name": "UBetterUIOperationsFactory",
       "kind": "Utility",
-      "role": "Creates tab switch operations"
+      "role": "Creates tab switch operations",
+      "members": [
+        {
+          "name": "CreateBetterSwichOperation(UUserWidget* OwnerWidget, UWidgetSwitcher* InSwitcher, TArray<UBetterWidget*> InBetterWidgetsSwitchList)",
+          "type": "UBetterSwitchOperation*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateBetterSwitchOperationWithContainer(UUserWidget* OwnerWidget, UWidgetSwitcher* InSwitcher, UPanelWidget* InPanelContainer)",
+          "type": "UBetterSwitchOperation*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "switch",
       "name": "UBetterSwitchOperation",
       "kind": "Object",
-      "role": "Couples active page and selector index"
+      "role": "Couples active page and selector index",
+      "members": [
+        {
+          "name": "OnWidgetSwitched",
+          "type": "FOnWidgetSwitched",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerWidget",
+          "type": "UUserWidget*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Switcher",
+          "type": "UWidgetSwitcher*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SelectableWidgets",
+          "type": "TArray<UBetterWidget*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SelectableActiveWidget",
+          "type": "UBetterWidget*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UUserWidget* InOwnerWidget, UWidgetSwitcher* InSwitcher, TArray<UBetterWidget*> InSelectableWidgets)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSelectableActiveWidget() const",
+          "type": "UBetterWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSwitcherActiveWidget() const",
+          "type": "UWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetActiveWidgetIndex() const",
+          "type": "int",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetActiveWidgetIndex(const int32 InIndex)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ActivateNextWidget()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ActivatePreviousWidget()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetupRoot()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BindSelectionEvents()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindSelectionEvents()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnWidgetSelected(UBetterWidget* Widget)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnOwnerWidgetDestruct(UUserWidget* UserWidget)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "selector",
       "name": "UBetterWidget",
       "kind": "Widget",
-      "role": "Reusable selectable/focusable control"
+      "role": "Reusable selectable/focusable control",
+      "members": [
+        {
+          "name": "OnSelected",
+          "type": "FOnSelected",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnDeselected",
+          "type": "FOnDeselected",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bMouseEnterFocuses",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bMouseLeaveUnfocuses",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bSelectOnAddFocus",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bDeselectOnRemoveFocus",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsSelected",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "NativeConstruct()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWidgetFocusTarget_Implementation()",
+          "type": "UWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWidgetUnfocusTarget_Implementation()",
+          "type": "UWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NativeSelectWidget(const bool bCallEvents)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NativeDeselectWidget(const bool bCallEvents)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SelectWidget_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DeselectWidget_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsBetterWidgetSelected() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetFocusDesiredWidget()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Unfocus()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnSelectWidget()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDeselectWidget()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CanFocus() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CanUnfocus() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnFocusReceived(const FGeometry& InGeometry, const FFocusEvent& InFocusEvent)",
+          "type": "FReply",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnMouseEnter(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnMouseLeave(const FPointerEvent& InMouseEvent)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnAddedToFocusPath(const FFocusEvent& InFocusEvent)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnRemovedFromFocusPath(const FFocusEvent& InFocusEvent)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetButtonFocus() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "engine",
@@ -48,13 +637,83 @@
       "id": "events",
       "name": "UBetterUIEventsHandlerSubsystem",
       "kind": "Subsystem",
-      "role": "Broadcasts local player UI requests"
+      "role": "Broadcasts local player UI requests",
+      "members": [
+        {
+          "name": "OnRequestBack",
+          "type": "FRequestBack",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRequestConfirm",
+          "type": "FRequestConfirm",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRequestRightSelect",
+          "type": "FRequestRightSelect",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRequestLeftSelect",
+          "type": "FRequestLeftSelect",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RequestBack() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestConfirm() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestRightSelect() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestLeftSelect() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "slate",
       "name": "UBetterUISubsystem",
       "kind": "Subsystem",
-      "role": "Applies shared Slate navigation flags"
+      "role": "Applies shared Slate navigation flags",
+      "members": [
+        {
+          "name": "Settings",
+          "type": "UBetterUISettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetSlateNavigationConfig() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -100,5 +759,13 @@
       "selector",
       "association"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for UWidgetSwitcher.",
+  "designerTypes": [
+    {
+      "name": "UMenuManager",
+      "category": "component",
+      "role": "Tracks tagged and open menus"
+    }
   ]
 }

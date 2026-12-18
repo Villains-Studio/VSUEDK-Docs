@@ -1,1 +1,423 @@
-{"kind":"class","caption":"The perceiver duplicates asset templates per owner. The sensor supplies candidates; a sense checks validators before recording perception.","items":[{"id":"per","name":"USimplePerceiver","kind":"Component","role":"Owns runtime senses and current actor records."},{"id":"config","name":"UPerceptionConfigData","kind":"Data Asset","role":"Stores sense templates and memory duration."},{"id":"sense","name":"USenseBase","kind":"Base class","role":"Coordinates sensors and filters candidates."},{"id":"sens","name":"USensorBase","kind":"Base class","role":"Reports a candidate to its owning sense."},{"id":"val","name":"USenseValidatorBase","kind":"Base class","role":"Returns a pass or rejection for each candidate."},{"id":"sight","name":"USense_Sight","kind":"Sense","role":"Sight preset."},{"id":"dmg","name":"USense_Damage","kind":"Sense","role":"Damage-memory preset."},{"id":"fact","name":"USimplePerceptionFactory","kind":"Factory","role":"Duplicates and initializes one configured sense."}],"edges":[["per","reads","config","uses"],["config","owns templates","sense","owns"],["per","uses to instantiate","fact","uses"],["per","owns runtime","sense","owns"],["sense","owns","sens","owns"],["sense","owns","val","owns"],["sight","extends","sense","extends"],["dmg","extends","sense","extends"]]}
+{
+  "kind": "class",
+  "caption": "The perceiver duplicates asset templates per owner. The sensor supplies candidates; a sense checks validators before recording perception.",
+  "items": [
+    {
+      "id": "per",
+      "name": "USimplePerceiver",
+      "kind": "Component",
+      "role": "Owns runtime senses and current actor records.",
+      "members": [
+        {
+          "name": "OnPerceivedNewActor",
+          "type": "FOnPerceivedNewActor",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPerceivedActor",
+          "type": "FOnPerceivedActor",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPerceivedActorLost",
+          "type": "FOnPerceivedActorLost",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPerceivedActorForgotten",
+          "type": "FOnPerceivedActorLost",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPerceptionUpdated",
+          "type": "FOnPerceptionUpdated",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnClearPerception",
+          "type": "FOnClearPerception",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SightLocationOffset",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PerceptionConfigData",
+          "type": "UPerceptionConfigData*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PerceivedActors",
+          "type": "TMap<TWeakObjectPtr<AActor>, FSensedActorInfo>",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Senses",
+          "type": "TArray<USenseBase*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "USimplePerceiver()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deactivate()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearPerception()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PerceiveActor(AActor* Actor, const ESensedStatus SensedStatus)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SenseActor(AActor* Actor, USenseBase* SensedBy)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsPerceived(AActor* Actor) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPerceivedActorInfo(AActor* Actor) const",
+          "type": "FSensedActorInfo",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPerceivedActors() const",
+          "type": "TMap<AActor*, FSensedActorInfo>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetupSenses()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessSenses(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdatePerceivedActors()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DrawDebugSensedActors() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    },
+    {
+      "id": "config",
+      "name": "UPerceptionConfigData",
+      "kind": "Data Asset",
+      "role": "Stores sense templates and memory duration.",
+      "members": [
+        {
+          "name": "Senses",
+          "type": "TArray<USenseBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MemoryDuration",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "sense",
+      "name": "USenseBase",
+      "kind": "Base class",
+      "role": "Coordinates sensors and filters candidates.",
+      "members": [
+        {
+          "name": "DefaultSensedStatus",
+          "type": "TEnumAsByte<ESensedStatus>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Sensors",
+          "type": "TArray<USensorBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Validators",
+          "type": "TArray<USenseValidatorBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Init(USimplePerceiver* InSimplePerceiver)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Process(const float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SenseActor(AActor* Actor)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ValidateSensedActor(AActor* Actor, TEnumAsByte<ESensedStatus>& OutToFailSensedStatus) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InitSensors(USimplePerceiver* InSimplePerceiver)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InitValidators(USimplePerceiver* InSimplePerceiver)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessSensors(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FilterSensedActor(AActor* Actor, TEnumAsByte<ESensedStatus>& OutToFailSensedStatus) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "sens",
+      "name": "USensorBase",
+      "kind": "Base class",
+      "role": "Reports a candidate to its owning sense.",
+      "members": [
+        {
+          "name": "Sense",
+          "type": "USenseBase*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SetupSense(USenseBase* InSense)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Process(const float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveProcess(const float DeltaTime)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SenseActor(AActor* Actor) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "val",
+      "name": "USenseValidatorBase",
+      "kind": "Base class",
+      "role": "Returns a pass or rejection for each candidate.",
+      "members": [
+        {
+          "name": "ToFailSensedStatus",
+          "type": "TEnumAsByte<ESensedStatus>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Validate(AActor* Actor) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveValidate(AActor* Actor) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "sight",
+      "name": "USense_Sight",
+      "kind": "Sense",
+      "role": "Sight preset.",
+      "members": [
+        {
+          "name": "USense_Sight()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "dmg",
+      "name": "USense_Damage",
+      "kind": "Sense",
+      "role": "Damage-memory preset.",
+      "members": [
+        {
+          "name": "USense_Damage()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "fact",
+      "name": "USimplePerceptionFactory",
+      "kind": "Factory",
+      "role": "Duplicates and initializes one configured sense.",
+      "members": [
+        {
+          "name": "CreateSense(const USenseBase* SenseTemplate, USimplePerceiver* Perceiver)",
+          "type": "USenseBase*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "per",
+      "reads",
+      "config",
+      "uses"
+    ],
+    [
+      "config",
+      "owns templates",
+      "sense",
+      "owns"
+    ],
+    [
+      "per",
+      "uses to instantiate",
+      "fact",
+      "uses"
+    ],
+    [
+      "per",
+      "owns runtime",
+      "sense",
+      "owns"
+    ],
+    [
+      "sense",
+      "owns",
+      "sens",
+      "owns"
+    ],
+    [
+      "sense",
+      "owns",
+      "val",
+      "owns"
+    ],
+    [
+      "sight",
+      "extends",
+      "sense",
+      "extends"
+    ],
+    [
+      "dmg",
+      "extends",
+      "sense",
+      "extends"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "USimplePerceiver",
+      "category": "component",
+      "role": "Owns runtime senses and current actor records."
+    }
+  ]
+}

@@ -1,1 +1,77 @@
-{"kind":"asset","caption":"Asset references are verified from serialized Blueprint content. A native module only registers the plugin.","items":[{"id":"attack","name":"AC_AttackComponent","kind":"Blueprint component","role":"Coordinates virtual attack data and trace results."},{"id":"trace","name":"AC_CombatTracerHandler","kind":"Blueprint component","role":"Runs capsule trace and candidate filtering."},{"id":"notify","name":"AnimNotify_TracerHandler","kind":"Animation Blueprint asset","role":"References trace start/end."},{"id":"filter","name":"BP_TraceFilterBase","kind":"Blueprint class","role":"Filter referenced by the traced-candidate logic."},{"id":"data","name":"S_AttackData","kind":"Blueprint struct","role":"Virtual damage data and montage reference."}],"edges":[["attack","references trace handler","trace","uses"],["attack","uses attack data","data","uses"],["notify","references trace handler","trace","uses"],["trace","references filter class","filter","uses"]]}
+{
+  "kind": "asset",
+  "caption": "Asset references are verified from serialized Blueprint content. A native module only registers the plugin.",
+  "items": [
+    {
+      "id": "attack",
+      "name": "AC_AttackComponent",
+      "kind": "Blueprint component",
+      "role": "Coordinates virtual attack data and trace results.",
+      "category": "component"
+    },
+    {
+      "id": "trace",
+      "name": "AC_CombatTracerHandler",
+      "kind": "Blueprint component",
+      "role": "Runs capsule trace and candidate filtering.",
+      "category": "component"
+    },
+    {
+      "id": "notify",
+      "name": "AnimNotify_TracerHandler",
+      "kind": "Animation Blueprint asset",
+      "role": "References trace start/end."
+    },
+    {
+      "id": "filter",
+      "name": "BP_TraceFilterBase",
+      "kind": "Blueprint class",
+      "role": "Filter referenced by the traced-candidate logic."
+    },
+    {
+      "id": "data",
+      "name": "S_AttackData",
+      "kind": "Blueprint struct",
+      "role": "Virtual damage data and montage reference."
+    }
+  ],
+  "edges": [
+    [
+      "attack",
+      "references trace handler",
+      "trace",
+      "uses"
+    ],
+    [
+      "attack",
+      "uses attack data",
+      "data",
+      "uses"
+    ],
+    [
+      "notify",
+      "references trace handler",
+      "trace",
+      "uses"
+    ],
+    [
+      "trace",
+      "references filter class",
+      "filter",
+      "uses"
+    ]
+  ],
+  "memberCoverage": "Blueprint asset declarations and engine/vendor internals are not expanded here.",
+  "designerTypes": [
+    {
+      "name": "AC_AttackComponent",
+      "category": "component",
+      "role": "Coordinates virtual attack data and trace results."
+    },
+    {
+      "name": "AC_CombatTracerHandler",
+      "category": "component",
+      "role": "Runs capsule trace and candidate filtering."
+    }
+  ]
+}

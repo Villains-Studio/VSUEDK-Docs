@@ -6,25 +6,201 @@
       "id": "utility",
       "name": "ULoadingScreenUtility",
       "kind": "Utility",
-      "role": "Blueprint-visible setup and reset entry points"
+      "role": "Blueprint-visible setup and reset entry points",
+      "members": [
+        {
+          "name": "LoadingScreenSubsystem",
+          "type": "TWeakObjectPtr<ULoadingScreenSubsystem>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(ULoadingScreenSubsystem* Subsystem)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetupLoadingScreen(const ULoadingScreenData* LoadingScreenData, const bool bAutoResetToDefault)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetToDefaultLoadingScreen()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearLoadingScreen(const bool bAutoResetToDefault)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "sub",
       "name": "ULoadingScreenSubsystem",
       "kind": "Subsystem",
-      "role": "Handles map-load delegate lifecycle"
+      "role": "Handles map-load delegate lifecycle",
+      "members": [
+        {
+          "name": "Settings",
+          "type": "const ULoadingScreenSystemSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LoadingScreenAttributes",
+          "type": "FLoadingScreenAttributes",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsPendingResetToDefault",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasEverLoaded",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetupLoadingScreen(const ULoadingScreenData* LoadingScreenData, const bool bAutoResetToDefault)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetToDefaultLoadingScreen()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearLoadingScreen(const bool bAutoResetToDefault)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnPreLoadMapWithContext(const FWorldContext& WorldContext, const FString& MapName)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnPostLoadMapWithWorld(UWorld* World)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "settings",
       "name": "ULoadingScreenSystemSettings",
       "kind": "Settings",
-      "role": "Default asset and starting-map exclusions"
+      "role": "Default asset and starting-map exclusions",
+      "members": [
+        {
+          "name": "DefaultLoadingScreen",
+          "type": "TSoftObjectPtr<ULoadingScreenData>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bExcludeStartingMap",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bExcludeStartingMapOnStartup",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "asset",
       "name": "ULoadingScreenData",
       "kind": "Data asset",
-      "role": "Optional screen widget and movie settings"
+      "role": "Optional screen widget and movie settings",
+      "members": [
+        {
+          "name": "LoadingScreenWidgetClass",
+          "type": "TSoftClassPtr<UUserWidget>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MoviePaths",
+          "type": "TArray<FString>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MinimumLoadingScreenDisplayTime",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoCompleteWhenLoadingCompletes",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAllowInEarlyStartup",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PlaybackType",
+          "type": "TEnumAsByte<EMoviePlaybackType>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ULoadingScreenData()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "userwidget",
@@ -76,5 +252,7 @@
       "engine",
       "uses"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for UUserWidget, MoviePlayer.",
+  "designerTypes": []
 }

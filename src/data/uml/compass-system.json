@@ -6,43 +6,371 @@
       "id": "component",
       "name": "UCompassComponent",
       "kind": "Component",
-      "role": "Registers targets and updates bearings"
+      "role": "Registers targets and updates bearings",
+      "members": [
+        {
+          "name": "CompassWidget",
+          "type": "UCompassWidget*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "NorthIcon",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "NorthEastIcon",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "NorthWestIcon",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SouthIcon",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SouthEastIcon",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SouthWestIcon",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "EastIcon",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WestIcon",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CardinalPointOffsetDegrees",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bOrientCompassWidget",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CompassTargets",
+          "type": "TSet<UCompassTargetComponent*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CardinalPoints",
+          "type": "TArray<FCardinalPoint>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PlayerController",
+          "type": "APlayerController*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UCompassComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(UCompassWidget* InCompassWidget)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddTarget(UCompassTargetComponent* CompassTarget)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveTarget(const UCompassTargetComponent* CompassTarget)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OrientCompassWidget(float Orientation)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateCompassTargets()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateCardinalPoints()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetIconPosition(const FVector& TargetLocation)",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InitCardinalPoints()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "widget",
       "name": "UCompassWidget",
       "kind": "Widget",
-      "role": "Creates and positions marker images"
+      "role": "Creates and positions marker images",
+      "members": [
+        {
+          "name": "DefaultTargetIconsSize",
+          "type": "FVector2D",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TargetIconsVerticalOffset",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CompassTargets",
+          "type": "TMap<FName, UImage*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UpdateCardinalOrientation(float Orientation)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddTarget(const FName& Name, UObject* TargetIcon)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveTarget(const FName& Name)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateTargetIconPosition(const FName& Name, const float Position, const bool bHideIconIfOutOfSight)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "marker",
       "name": "UCompassTargetComponent",
       "kind": "Component",
-      "role": "Provides its owning actor’s location and icon"
+      "role": "Provides its owning actor’s location and icon",
+      "members": [
+        {
+          "name": "TargetIcon",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHideIconIfOutOfSight",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoAddToCompass",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UCompassTargetComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLocation() const",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTargetIcon() const",
+          "type": "UObject*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShouldHideIconIfOutOfSight() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTargetName() const",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "placed",
       "name": "ACompassTargetActor",
       "kind": "Actor",
-      "role": "Convenience marker with target component"
+      "role": "Convenience marker with target component",
+      "members": [
+        {
+          "name": "ACompassTargetActor()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CompassTargetComponent",
+          "type": "UCompassTargetComponent*",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ],
+      "category": "actor"
     },
     {
       "id": "utility",
       "name": "UCompassUtility",
       "kind": "Utility",
-      "role": "Forwards to the initialized compass"
+      "role": "Forwards to the initialized compass",
+      "members": [
+        {
+          "name": "CompassComponent",
+          "type": "UCompassComponent*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UCompassComponent* InCompassComponent)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddTarget(UCompassTargetComponent* CompassTarget)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveTarget(const UCompassTargetComponent* CompassTarget)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateCardianlOrientation(float Orientation)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "pc",
       "name": "APlayerController",
       "kind": "Engine actor",
-      "role": "Provides current local viewpoint"
+      "role": "Provides current local viewpoint",
+      "category": "actor"
     },
     {
       "id": "data",
       "name": "FCardinalPoint",
       "kind": "Struct",
-      "role": "Direction and optional icon"
+      "role": "Direction and optional icon",
+      "members": [
+        {
+          "name": "FCardinalPoint()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FCardinalPoint(const ECardinalPoint InName, UObject* InIcon)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Name",
+          "type": "ECardinalPoint",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Icon",
+          "type": "UObject*",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     }
   ],
   "edges": [
@@ -82,5 +410,23 @@
       "component",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for APlayerController.",
+  "designerTypes": [
+    {
+      "name": "ACompassTargetActor",
+      "category": "actor",
+      "role": "Convenience marker with target component"
+    },
+    {
+      "name": "UCompassComponent",
+      "category": "component",
+      "role": "Registers targets and updates bearings"
+    },
+    {
+      "name": "UCompassTargetComponent",
+      "category": "component",
+      "role": "Provides its owning actor’s location and icon"
+    }
   ]
 }

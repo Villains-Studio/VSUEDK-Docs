@@ -3,6 +3,7 @@ title: Simple Tracer Handler
 ---
 
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/simple-tracer-handler.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -12,7 +13,9 @@ import blueprintNodes from "@site/src/data/blueprints/simple-tracer-handler.json
 
 A Blueprint-driven Unreal combat trace tool. Despite the name, its bundled assets point to animation-driven collision queries and filtering, not merely a line-rendering effect. Use it for virtual game hits and author any cosmetic tracer separately.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

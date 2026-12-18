@@ -3,6 +3,7 @@ title: Dismemberer System
 ---
 
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/dismemberer-system.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -10,7 +11,9 @@ import blueprintNodes from "@site/src/data/blueprints/dismemberer-system.json";
 
 Use this component for skeletal actors whose configured limbs can be detached and restored. The example uses a modular training robot.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

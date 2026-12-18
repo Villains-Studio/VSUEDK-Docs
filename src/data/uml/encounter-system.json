@@ -6,55 +6,710 @@
       "id": "n0",
       "name": "UWaveData",
       "kind": "asset",
-      "role": "Authored encounter configuration"
+      "role": "Authored encounter configuration",
+      "members": [
+        {
+          "name": "Waves",
+          "type": "TArray<FWaveDefinition>",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n1",
       "name": "UEnemyGroupData",
       "kind": "asset",
-      "role": "Defines spawnable groups"
+      "role": "Defines spawnable groups",
+      "members": [
+        {
+          "name": "EnemyGroups",
+          "type": "TArray<FEnemyGroup>",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n2",
       "name": "UWaveManager",
       "kind": "subsystem",
-      "role": "Coordinates wave lifecycle"
+      "role": "Coordinates wave lifecycle",
+      "members": [
+        {
+          "name": "OnFirstWaveStarted",
+          "type": "FOnFirstWaveStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWaveStarted",
+          "type": "FOnWaveStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWaveCompleted",
+          "type": "FOnWaveCompleted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWaveCanceled",
+          "type": "FOnWaveCanceled",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAllWavesCompleted",
+          "type": "FOnAllWavesCompleted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAllEnemiesSpawned",
+          "type": "FOnAllEnemiesSpawned",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnEnemyDead",
+          "type": "FOnEnemyDead",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StartWave(UWaveData* WaveData, const int32 WaveIndex)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartNextWave()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopCurrentWave()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CheckWaveCompletion()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetGlobalAliveEnemiesCount() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentWaveAliveEnemiesCount() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWaveRemainingTime() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAllWavesRemainingTime() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentWaveData() const",
+          "type": "UWaveData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentWaveIndex() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasPendingAsyncSpawns() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentWaveID() const",
+          "type": "FGuid",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "WaveStarted()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsAnyWaveActive() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CallCompletionCheckOnEnemyDeath(const bool ListenToEveryTracker)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CleanUpWaveManagerState()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StopCallCompletionCheckOnEnemyDeath() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StopListeningSpawnManager()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateNewEnemyTracker()",
+          "type": "UEnemyTracker*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "WaveCompleted()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "WaveCanceled()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AllWavesCompleted()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CheckWaveCompletion(AActor* LastDeadEnemy)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AutoStartNextWave()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AllEnemiesSpawned()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EnemyDead(AActor* DeadEnemy)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearEnemyTrackers()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsFirstWave() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CurrentWaveExecutionMode",
+          "type": "UWaveExecutionMode*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentWaveCompletionMode",
+          "type": "UWaveCompletionMode*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentWaveEventsHandler",
+          "type": "UWaveEventsHandler*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentWaveID",
+          "type": "FGuid",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "StartTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "EnemyTrackers",
+          "type": "TMap<FGuid, UEnemyTracker*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WaveExecutionModeFactory",
+          "type": "UWaveExecutionModeFactory*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WaveCompletionModeFactory",
+          "type": "UWaveCompletionModeFactory*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "NextWaveTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasPendingAsyncSpawns",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bAnyActiveWave",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n3",
       "name": "USpawnManager",
       "kind": "subsystem",
-      "role": "Coordinates spawning"
+      "role": "Coordinates spawning",
+      "members": [
+        {
+          "name": "OnEnemySpawned",
+          "type": "FEnemySpawned",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnStopPendingSpawnRequests",
+          "type": "FStopPendingSpawnRequestsDelegate",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAllGroupsSpawned",
+          "type": "FAllGroupsSpawned",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnEnemyAtLocation(const TSubclassOf<AActor> EnemyClass, const FVector& Location, const FRotator& Rotation) const",
+          "type": "AActor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnGroup(const FEnemyGroup& EnemyGroup)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnWave(const UEnemyGroupData* EnemyGroupData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopPendingSpawnRequests() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AsyncSpawnCompleted()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnWave(const UWaveData* WaveData, const int32 WaveIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StopPendingSpawnRequests(const UWaveData* WaveData, const int32 WaveIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsRangeZero(const FFloatRange& Range) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetCountFromRange(const FInt32Range& Range) const",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EncounterSystemSettings",
+          "type": "const UEncounterSystemSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SpawnOperation",
+          "type": "USpawnOperation*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AsyncSpawnHandlerCount",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n4",
       "name": "UWaveExecutionMode",
       "kind": "strategy",
-      "role": "Chooses execution and next wave"
+      "role": "Chooses execution and next wave",
+      "members": [
+        {
+          "name": "Init(UWaveExecutionMode* Template, UWaveManager* InWaveManager, UWaveData* InOwningWaveData, const int32 InCurrentWaveIndex)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ExecuteWave()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetNextWaveData()",
+          "type": "UWaveData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetNextWaveIndex()",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasNextWave()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentWaveData() const",
+          "type": "UWaveData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentWaveIndex() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDelayBeforeNextWave() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShouldAutoStartNextWave() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "bAutoStartNext",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "DelayBeforeNextWaveRange",
+          "type": "FFloatRange",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "WaveManager",
+          "type": "UWaveManager*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "OwningWaveData",
+          "type": "UWaveData*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentWaveIndex",
+          "type": "int32",
+          "visibility": "protected",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n5",
       "name": "UWaveCompletionMode",
       "kind": "strategy",
-      "role": "Evaluates completion"
+      "role": "Evaluates completion",
+      "members": [
+        {
+          "name": "Init(UWaveCompletionMode* Template, UWaveManager* InWaveManager)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsWaveComplete()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShouldCallCompletionCheckOnEnemyDeath() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasNextWave() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "WaveManager",
+          "type": "UWaveManager*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "bCallCompletionCheckOnEnemyDeath",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n6",
       "name": "USpawnMethod",
       "kind": "strategy",
-      "role": "Selects how a group spawns"
+      "role": "Selects how a group spawns",
+      "members": [
+        {
+          "name": "Init(USpawnMethod* Template, USpawnManager* InSpawnManager)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindSpawnLocation(UWorld* World, AActor* ContextActor, FVector& OutLocation)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindSpawnRotation(UWorld* World, AActor* ContextActor, FRotator& OutRotation)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "bShowDebug",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n7",
       "name": "UEnemyTracker",
       "kind": "runtime",
-      "role": "Tracks the wave's enemies"
+      "role": "Tracks the wave's enemies",
+      "members": [
+        {
+          "name": "OnEnemyUnregistered",
+          "type": "FOnEnemyUnregistered",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnNoTrackedEnemiesLeft",
+          "type": "FOnNoTrackedEnemiesLeft",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UWaveManager* InWaveManager)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterEnemy(AActor* SpawnedEnemy)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterEnemy(AActor* DeadEnemy)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTrackedEnemiesCount() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopEnemyTracking(const UWaveData* WaveData, const int32 WaveIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TrackedEnemies",
+          "type": "TArray<AActor*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WaveManager",
+          "type": "UWaveManager*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AssociatedWaveID",
+          "type": "FGuid",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bAcceptingSpawns",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n8",
       "name": "UTrackerComponent",
       "kind": "component",
-      "role": "Provides actor tracking integration"
+      "role": "Provides actor tracking integration",
+      "members": [
+        {
+          "name": "OnTrackedEnemyDestroyed",
+          "type": "FOnTrackedEnemyDestroyed*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UTrackerComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterActor() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     }
   ],
   "edges": [
@@ -106,5 +761,17 @@
       "n7",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "UKillTargetComponent",
+      "category": "component"
+    },
+    {
+      "name": "UTrackerComponent",
+      "category": "component",
+      "role": "Provides actor tracking integration"
+    }
   ]
 }

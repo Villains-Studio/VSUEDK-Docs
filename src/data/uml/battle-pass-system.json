@@ -6,49 +6,683 @@
       "id": "n0",
       "name": "UBattlePassSubsystem",
       "kind": "subsystem",
-      "role": "Loads tagged passes and save mode"
+      "role": "Loads tagged passes and save mode",
+      "members": [
+        {
+          "name": "OnBattlePassesLoaded",
+          "type": "FOnBattlePassesLoaded",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BattlePasses",
+          "type": "TMap<FGameplayTag, UBattlePass*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "BattlePassSaveMode",
+          "type": "UBattlePassSaveModeBase*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetBattlePass(const FGameplayTag& BattlePassTag) const",
+          "type": "UBattlePass*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAllBattlePasses() const",
+          "type": "const TMap<FGameplayTag, UBattlePass*>&",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateBattlePasses(const UBattlePassSystemSettings* Settings)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateSaveMode(const UBattlePassSystemSettings* Settings)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SaveBattlePasses() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "LoadBattlePasses() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnLoadBattlePassesComplete(FBattlePassesSaveData SavedData)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnBattlePassFailedToLoad(bool bIsError)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnAnyBattlePassExperienceSet(float NewExperience, int32 NewLevel, int32 OldLevel)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n1",
       "name": "UBattlePassSystemSettings",
       "kind": "settings",
-      "role": "Registers data and activation policy"
+      "role": "Registers data and activation policy",
+      "members": [
+        {
+          "name": "bAllBattlePassesActive",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ActiveBattlePasses",
+          "type": "TArray<FGameplayTag>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BattlePasses",
+          "type": "TMap<FGameplayTag, TSoftObjectPtr<UBattlePassData>>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveModeClass",
+          "type": "TSoftClassPtr<UBattlePassSaveModeBase>",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n2",
       "name": "UBattlePass",
       "kind": "runtime",
-      "role": "Live season projection"
+      "role": "Live season projection",
+      "members": [
+        {
+          "name": "OnUpdateRewards",
+          "type": "FOnUpdateRewards",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BattlePassTag",
+          "type": "FGameplayTag",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "BattlePassData",
+          "type": "UBattlePassData*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Tiers",
+          "type": "TMap<int32, UBattlePassTier*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Progression",
+          "type": "UBattlePassProgression*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsActive",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(const FGameplayTag& InBattlePassTag, UBattlePassData* InBattlePassData, const bool bInIsActive)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadBattlePass(const FBattlePassSaveData& BattlePassSaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetBattlePassData() const",
+          "type": "UBattlePassData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindTier(int32 InTier) const",
+          "type": "UBattlePassTier*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTiers() const",
+          "type": "TMap<int32, UBattlePassTier*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsActive() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnlockTier(const int32 InTier) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LockTier(const int32 InTier) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddLevelExperience(const float Experience) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveLevelExperience(const float Experience) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLevelExperience() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTotalExperience() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetExperienceForNextLevel() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetExperienceForLevel(const int32 Level) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLevel() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetProgression() const",
+          "type": "UBattlePassProgression*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetBattlePassTag() const",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateProgression()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateTiers()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateRewards(const bool bNotify)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnLevelChanged(int32 NewLevel, int32 OldLevel)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnTierStateChanged(const bool bIsLocked)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n3",
       "name": "UBattlePassData",
       "kind": "asset",
-      "role": "Defines curve and tiers"
+      "role": "Defines curve and tiers",
+      "members": [
+        {
+          "name": "ProgressionCurve",
+          "type": "UCurveFloat*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StartingLevel",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Tiers",
+          "type": "TMap<int32, FBattlePassTierData>",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n4",
       "name": "UBattlePassProgression",
       "kind": "runtime",
-      "role": "Calculates level and residual XP"
+      "role": "Calculates level and residual XP",
+      "members": [
+        {
+          "name": "OnLevelChanged",
+          "type": "FOnLevelChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnExperienceSet",
+          "type": "FOnExperienceSet",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnExperienceAdded",
+          "type": "FOnExperienceAdded",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnExperienceRemoved",
+          "type": "FOnExperienceRemoved",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RelatedBattlePass",
+          "type": "UBattlePass*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentLevel",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentLevelExperience",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UBattlePass* InRelatedBattlePass)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadProgression(const FBattlePassSaveData& BattlePassSaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddLevelExperience(const float Experience)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveLevelExperience(const float Experience)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetLevelExperience(const float Experience, bool bNotify)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLevel() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLevelExperience() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetExperienceForNextLevel() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetExperienceForLevel(const int32 Level) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTotalExperience() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CalculateLevel()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetProgressionCurve() const",
+          "type": "UCurveFloat*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n5",
       "name": "UBattlePassTier",
       "kind": "runtime",
-      "role": "Owns authored rewards"
+      "role": "Owns authored rewards",
+      "members": [
+        {
+          "name": "TierIndex",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "BattlePassTierData",
+          "type": "FBattlePassTierData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RelatedBattlePass",
+          "type": "UBattlePass*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Rewards",
+          "type": "TMap<UBattlePassRewardData*, UBattlePassReward*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UBattlePass* BattlePass, const int32 InTierIndex, const FBattlePassTierData& InBattlePassTierData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Unlock()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Lock()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetLockedState(const bool bLocked, const bool bNotify)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetBattlePassTierData() const",
+          "type": "const FBattlePassTierData&",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindReward(const UBattlePassRewardData* InRewardData) const",
+          "type": "UBattlePassReward*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindRewardsByTag(const FGameplayTag InTag) const",
+          "type": "TArray<UBattlePassReward*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRewards() const",
+          "type": "const TMap<UBattlePassRewardData*, UBattlePassReward*>&",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRelatedBattlePass() const",
+          "type": "UBattlePass*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTierIndex() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanChangeState() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CreateRewards()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n6",
       "name": "UBattlePassReward",
       "kind": "runtime",
-      "role": "Combines level and tier lock"
+      "role": "Combines level and tier lock",
+      "members": [
+        {
+          "name": "RewardData",
+          "type": "UBattlePassRewardData*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RelatedBattlePassTier",
+          "type": "UBattlePassTier*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UBattlePassTier* BattlePassTier, UBattlePassRewardData* InRewardData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsLocked() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRewardData() const",
+          "type": "UBattlePassRewardData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRelatedTier() const",
+          "type": "UBattlePassTier*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnTierStateChanged(const bool bLockedState)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n7",
       "name": "UBattlePassSaveModeBase",
       "kind": "strategy",
-      "role": "Observes save/load contract"
+      "role": "Observes save/load contract",
+      "members": [
+        {
+          "name": "OnBattlePassLoadComplete",
+          "type": "FOnBattlePassLoadCompleted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBattlePassLoadFailed",
+          "type": "FOnBattlePassLoadFailed",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BattlePassSubsystem",
+          "type": "UBattlePassSubsystem*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UBattlePassSubsystem* InSubSystem)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Save()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Load()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateSaveData() const",
+          "type": "FBattlePassesSaveData",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CompleteLoad(const FBattlePassesSaveData& LoadedData) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "FailLoad(const bool bIsError) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -94,5 +728,7 @@
       "n6",
       "owns"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": []
 }

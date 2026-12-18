@@ -3,6 +3,7 @@ title: Better Drag System
 ---
 
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/better-drag-system.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -10,7 +11,9 @@ import blueprintNodes from "@site/src/data/blueprints/better-drag-system.json";
 
 Better Drag System supplies its own drag operation and drop receivers for UMG. Use a separate drag visual and pass the item or other context as the payload. This operation is not Unreal's native drag-and-drop operation type.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

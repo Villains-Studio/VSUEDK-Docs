@@ -3,6 +3,7 @@ title: Audio Environment System
 ---
 
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/audio-environment-system.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -10,7 +11,9 @@ import blueprintNodes from "@site/src/data/blueprints/audio-environment-system.j
 
 Use Audio Environment System to blend named audio parameters as a listener moves through level volumes. It calculates environmental state; your audio backend decides what each parameter changes.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

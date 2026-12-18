@@ -6,55 +6,1430 @@
       "id": "cfg",
       "name": "USaveSystemSettings",
       "kind": "Config object",
-      "role": "Selects payload classes and autosave options."
+      "role": "Selects payload classes and autosave options.",
+      "members": [
+        {
+          "name": "SaveManagerData",
+          "type": "FSaveManagerData",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bEnableAutoSave",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AutoSaveManagerData",
+          "type": "FAutoSaveManagerData",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "USaveSystemSettings(const FObjectInitializer& ObjectInitializer)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "sub",
       "name": "USaveSubsystem",
       "kind": "Game-instance subsystem",
-      "role": "Creates configured managers during initialization."
+      "role": "Creates configured managers during initialization.",
+      "members": [
+        {
+          "name": "SaveManager",
+          "type": "USaveManager*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AutoSaveManager",
+          "type": "UAutoSaveManager*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSaveManager() const",
+          "type": "USaveManager*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAutoSaveManager() const",
+          "type": "UAutoSaveManager*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "manager",
       "name": "USaveManager",
       "kind": "Manager",
-      "role": "Coordinates slot state, disk operations and notifications."
+      "role": "Coordinates slot state, disk operations and notifications.",
+      "members": [
+        {
+          "name": "OnPrepareSave",
+          "type": "FOnPrepareSave",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPrepareLoad",
+          "type": "FOnPrepareLoad",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnSaveGame",
+          "type": "FOnSaveGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnLoadGame",
+          "type": "FOnLoadGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnNewSaveGame",
+          "type": "FOnNewSaveGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPrepareSharedSave",
+          "type": "FOnPrepareSharedSave",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPrepareSharedLoad",
+          "type": "FOnPrepareSharedLoad",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnSharedSaveGame",
+          "type": "FOnSharedSaveGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnSharedLoadGame",
+          "type": "FOnSharedLoadGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveGameClass",
+          "type": "TSubclassOf<UDefaultSaveGame>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SharedSaveGameClass",
+          "type": "TSubclassOf<UDefaultSaveGame>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SlotInfoItemClass",
+          "type": "TSubclassOf<USlotInfoItem>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SharedSlotInfoItemClass",
+          "type": "TSubclassOf<USlotInfoItem>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ElapsedTimePlayed",
+          "type": "double",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SlotSaveGameInstance",
+          "type": "UDefaultSaveGame*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SharedSaveGameInstance",
+          "type": "UDefaultSaveGame*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentSlotInfos",
+          "type": "USlotInfos*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentSlotInfoItem",
+          "type": "USlotInfoItem*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentSharedSlotInfoItem",
+          "type": "USlotInfoItem*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentInstigator",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsSharedSaving",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsSharedLoading",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsLoading",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsSaving",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasEverLoaded",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasEverSaved",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasEverSharedSaved",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasEverSharedLoaded",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PreviousSlotNameKey",
+          "type": "FName",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bSaveAsNewGame",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsNewSaveGame",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TimePlayedTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "OnPendingSharedSave",
+          "type": "FOnPendingSharedSave",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "OnPendingSharedLoad",
+          "type": "FOnPendingSharedLoad",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "USaveManager()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(const FSaveManagerData SaveManagerData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSaveGameInstance() const",
+          "type": "UDefaultSaveGame*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSharedSaveGameInstance() const",
+          "type": "UDefaultSaveGame*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DeleteSlot(const FName SlotName) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DeleteAllSlots()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartNewSaveGame()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ManualSave(UObject* Instigator, const bool bOverrideCurrentSlot, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SharedSave(UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ManualAndSharedSave(UObject* Instigator, const bool bOverrideCurrentSlot, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadSelectedSlotAndSharedSlot(UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadSelectedSlot(UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadSharedSlot(UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSaveInfos() const",
+          "type": "TArray<FSlotInfoData>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStatus(bool& OutIsLoading, bool& OutIsSaving) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsNewSaveGame() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasInstanceEverSaved() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasInstanceEverLoaded() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasSharedInstanceEverSaved() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasSharedInstanceEverLoaded() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartTimePlayedTimer()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Save(const FString& SaveName, UObject* Instigator, const bool bIsSharedSave, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Load(const FString& SaveName, UObject* Instigator, const bool bIsSharedLoad, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnSaveCompleted(const FString& SlotFullPathName, int32 UserIndex, bool bSuccess)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnSaveCompletedAsync(const FString& SlotFullPathName, int32 UserIndex, bool bSuccess)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnSaveCompletedSynchronous(const FString& SlotFullPathName, int32 UserIndex, bool bSuccess)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnLoadCompleted(const FString& SlotFullPathName, int32 UserIndex, USaveGame* SaveGame)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnLoadCompletedAsync(const FString& SlotFullPathName, int32 UserIndex, USaveGame* SaveGame)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnLoadCompletedSynchronous(const FString& SlotFullPathName, int32 UserIndex, USaveGame* SaveGame)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnPendingSharedSaveEvent(UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnPendingSharedLoadEvent(UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateSlotInfo(const FName NewSaveSlotNameKey)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveSlotInfo(const FName SlotNameKey) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearSlotInfos() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "LoadSlotInfos()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateNewSaveInstance()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateSaveInstances()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateTimePlayed()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearTimePlayed()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetElapsedTimePlayed()",
+          "type": "double",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "auto",
       "name": "UAutoSaveManager",
       "kind": "Manager",
-      "role": "Schedules and rotates timed saves when enabled."
+      "role": "Schedules and rotates timed saves when enabled.",
+      "members": [
+        {
+          "name": "CurrentSaveManager",
+          "type": "USaveManager*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AutoSaveData",
+          "type": "FAutoSaveManagerData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AutoSaveTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsPaused",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(USaveManager* SaveManager, const FAutoSaveManagerData& InAutoSaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PauseAutoSave()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnpauseAutoSave()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsAutoSavePaused() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AutoSave() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorldTimerManager() const",
+          "type": "FTimerManager*",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "game",
       "name": "UDefaultSaveGame",
       "kind": "Save game",
-      "role": "Holds the normal or shared slot's serialized records."
+      "role": "Holds the normal or shared slot's serialized records.",
+      "members": [
+        {
+          "name": "SlotNameKey",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SavedObjects",
+          "type": "TMap<FName, FSerializedObject>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DestroyedActors",
+          "type": "TArray<FName>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UDefaultSaveGame()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetSlotNameKey(const FName& Key)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "saver",
       "name": "USaver",
       "kind": "Actor component",
-      "role": "Subscribes to manager events and runs owned behaviors."
+      "role": "Subscribes to manager events and runs owned behaviors.",
+      "members": [
+        {
+          "name": "OnPrepSave",
+          "type": "FOnPrepareSave",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPrepLoad",
+          "type": "FOnPrepareLoad",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnSaveGameCompleted",
+          "type": "FOnSaveGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnLoadGameCompleted",
+          "type": "FOnLoadGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPrepSharedSave",
+          "type": "FOnPrepareSharedSave",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPrepSharedLoad",
+          "type": "FOnPrepareSharedLoad",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnSharedSaveGameCompleted",
+          "type": "FOnSharedSaveGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnSharedLoadGameCompleted",
+          "type": "FOnSharedLoadGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBeginWithNewSaveGame",
+          "type": "FOnBeginWithNewSaveGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBeginWithNewSharedSaveGame",
+          "type": "FOnBeginWithNewSharedSaveGame",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveBehaviours",
+          "type": "TSet<USaveBehaviour*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SharedSaveBehaviours",
+          "type": "TSet<USaveBehaviour*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bSerializeOwner",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BeginWithLoadDelay",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bUseActorGuidAsSaveID",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UniqueSaveID",
+          "type": "FGuid",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveManager",
+          "type": "USaveManager*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "BeginWithLoadTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "USaver()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetUniqueSaveID() const",
+          "type": "FGuid",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "MakeCompositeSaveID(const FName SaveDataID) const",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PushDataToSaveGame(USaveDataBase* SaveData, const bool bIsSharedSave) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PullDataFromSaveGame(USaveDataBase* SaveData, const bool bIsSharedSave) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAllSaveBehaviours() const",
+          "type": "TArray<USaveBehaviour*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PostInitProperties()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoad()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnPrepareSave(UDefaultSaveGame* SaveGame, USlotInfoItem* SlotInfoItem, UObject* Instigator)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnPrepareLoad(UDefaultSaveGame* SaveGame, UObject* Instigator)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnSaveCompletedEvent(const FString& SlotName, const int32 UserIndex, bool bSuccess, UDefaultSaveGame* SaveGame, UObject* Instigator)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnLoadCompletedEvent(const FString& SlotName, const int32 UserIndex, UDefaultSaveGame* LoadedData, UObject* Instigator)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnPrepareSharedSave(UDefaultSaveGame* SaveGame, USlotInfoItem* SlotInfoItem, UObject* Instigator)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnPrepareSharedLoad(UDefaultSaveGame* SaveGame, UObject* Instigator)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnSharedSaveCompletedEvent(const FString& SlotName, const int32 UserIndex, bool bSuccess, UDefaultSaveGame* SaveGame, UObject* Instigator)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnSharedLoadCompletedEvent(const FString& SlotName, const int32 UserIndex, UDefaultSaveGame* LoadedData, UObject* Instigator)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBeginWithNewSaveGameEvent(UDefaultSaveGame* SaveGame)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBeginWithNewSharedSaveGameEvent(UDefaultSaveGame* SaveGame)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PrepareSave(UDefaultSaveGame* SaveGame, USlotInfoItem* SlotInfoItem, UObject* Instigator)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PrepareLoad(UDefaultSaveGame* SaveGame, UObject* Instigator)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CompleteSave(const FString& SlotName, const int32 UserIndex, bool bSuccess, UDefaultSaveGame* SaveGame, UObject* Instigator)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CompleteLoad(const FString& SlotName, const int32 UserIndex, UDefaultSaveGame* LoadedData, UObject* Instigator)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PrepareSharedSave(UDefaultSaveGame* SaveGame, USlotInfoItem* SlotInfoItem, UObject* Instigator)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PrepareSharedLoad(UDefaultSaveGame* SaveGame, UObject* Instigator)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CompleteSharedSave(const FString& SlotName, const int32 UserIndex, bool bSuccess, UDefaultSaveGame* SaveGame, UObject* Instigator)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CompleteSharedLoad(const FString& SlotName, const int32 UserIndex, UDefaultSaveGame* LoadedData, UObject* Instigator)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SerializeOwner() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DeserializeOwner() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StartBeginWithLoad()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ExecuteBeginWithLoad()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BeginWithLoadedSaveGame()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BeginWithNewSaveGame()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BeginWithLoadedSharedSaveGame()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BeginWithNewSharedSaveGame()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SaveAllBehaviours()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SaveAllSharedBehaviours()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "LoadAllBehaviours()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "LoadAllSharedBehaviours()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InitSaveBehaviours()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlaySaveBehaviours(const EEndPlayReason::Type EndPlayReason) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "behavior",
       "name": "USaveBehaviour",
       "kind": "Instanced behavior",
-      "role": "Captures or restores actor/component state."
+      "role": "Captures or restores actor/component state.",
+      "members": [
+        {
+          "name": "SaveClass",
+          "type": "TSubclassOf<USaveDataBase>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bPreserveSaveDataInstance",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UniqueBehaviourID",
+          "type": "FGuid",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "CachedSaveData",
+          "type": "USaveDataBase*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CachedOwnerSaver",
+          "type": "USaver*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "USaveBehaviour()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(USaver* OwnerSaver)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateSaveDataInstanceNative()",
+          "type": "USaveDataBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateSaveDataInstance_Implementation()",
+          "type": "USaveDataBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PrepareForSerializationNative(USaveDataBase* SaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PrepareForSerialization_Implementation(USaveDataBase* SaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PrepareForDeserializationNative(USaveDataBase* SaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PrepareForDeserialization_Implementation(USaveDataBase* SaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Save_Implementation(USaveDataBase* SaveData)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Load_Implementation(USaveDataBase* SaveData)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSaveDataInstance()",
+          "type": "USaveDataBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCompositeSaveBehaviourID() const",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveBeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveEndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerSaver()",
+          "type": "USaver*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerActor()",
+          "type": "AActor*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CacheSaveDataInstanceIfNeeded()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "payload",
       "name": "USaveDataBase",
       "kind": "Payload",
-      "role": "Encapsulates data for serialization or restoration."
+      "role": "Encapsulates data for serialization or restoration.",
+      "members": [
+        {
+          "name": "SaveDataID",
+          "type": "FName",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "SaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetSaveDataID(const FName NewID)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSaveDataId() const",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveSaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveLoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Serialize(FArchive& Ar)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SerializeSaveGameMembers(FArchive& Ar)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "HandleObjectProperty(FArchive& Ar, const FObjectProperty* ObjProp)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "HandleArrayProperty(FArchive& Ar, const FArrayProperty* ArrayProp)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "HandleMapProperty(FArchive& Ar, const FMapProperty* MapProp)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "HandleSetProperty(FArchive& Ar, const FSetProperty* SetProp)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "facade",
       "name": "USSUtility",
       "kind": "Blueprint library",
-      "role": "Provides gameplay entry points to the managers."
+      "role": "Provides gameplay entry points to the managers.",
+      "members": [
+        {
+          "name": "SaveManager",
+          "type": "TWeakObjectPtr<USaveManager>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AutoSaveManager",
+          "type": "TWeakObjectPtr<UAutoSaveManager>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(USaveManager* InSaveManager)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAutoSaveManager(UAutoSaveManager* InAutoSaveManager)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSaveManager()",
+          "type": "USaveManager*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAutoSaveManager()",
+          "type": "UAutoSaveManager*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSaveGame()",
+          "type": "UDefaultSaveGame*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSharedSaveGame()",
+          "type": "UDefaultSaveGame*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartNewSaveGame()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ManualSave(UObject* Instigator, const bool bOverrideCurrentSlot, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SharedSave(UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ManualAndSharedSave(UObject* Instigator, const bool bOverrideCurrentSlot, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SelectAndSaveOnSlot(const FString& SlotName, UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SelectAndLoadFromSlot(const FString& SlotName, UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadSelectedSlot(UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadSharedSlot(UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadSelectedSlotAndSharedSlot(UObject* Instigator, const bool bAsync)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PauseAutoSave()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnpauseAutoSave()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartTimePlayedTimer()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasInstanceEverLoaded()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasInstanceEverSaved()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasSharedInstanceEverLoaded()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasSharedInstanceEverSaved()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsNewSaveGame()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -112,5 +1487,13 @@
       "manager",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "USaver",
+      "category": "component",
+      "role": "Subscribes to manager events and runs owned behaviors."
+    }
   ]
 }

@@ -6,37 +6,320 @@
       "id": "inv",
       "name": "URPGInventorySaveData",
       "kind": "Save data",
-      "role": "Registers RPG item and gear mappings."
+      "role": "Registers RPG item and gear mappings.",
+      "members": [
+        {
+          "name": "RegisterItemsNative()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "grid",
       "name": "UTetrisInventorySaveData",
       "kind": "Inventory bridge adapter",
-      "role": "Provides inherited grid handling."
+      "role": "Provides inherited grid handling.",
+      "members": [
+        {
+          "name": "RegisterItemsNative()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoadItemNative(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "item",
       "name": "URPGItemSaveData",
       "kind": "Save data",
-      "role": "Adds a rarity ID to item records."
+      "role": "Adds a rarity ID to item records.",
+      "members": [
+        {
+          "name": "SavedRarityID",
+          "type": "FGuid",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SavedVisualDetails",
+          "type": "FRPGItemVisualDetails",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "gear",
       "name": "URPGGearItemSaveData",
       "kind": "Save data",
-      "role": "Adds gear modifier IDs and values."
+      "role": "Adds gear modifier IDs and values.",
+      "members": [
+        {
+          "name": "SavedGearStats",
+          "type": "TMap<FGuid, float>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "stats",
       "name": "UStatsSaveData",
       "kind": "Save data",
-      "role": "Snapshots core and special actor values."
+      "role": "Snapshots core and special actor values.",
+      "members": [
+        {
+          "name": "SavedSpecialStats",
+          "type": "TMap<FGuid, float>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SavedCoreStats",
+          "type": "TMap<FGuid, float>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "bridge",
       "name": "UStatsBridgeBase",
       "kind": "RPG System adapter",
-      "role": "Provides actor stat containers and definition lookup."
+      "role": "Provides actor stat containers and definition lookup.",
+      "members": [
+        {
+          "name": "OnCalculatedCoreStatsValues",
+          "type": "FOnCalculatedCoreStatsValues",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCalculatedFullStatsValues",
+          "type": "FOnCalculatedFullStatsValues",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SpecialStats",
+          "type": "TSet<USpecialStatData*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CoreStats",
+          "type": "TSet<UCoreStatData*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SpecialStatsContainer",
+          "type": "USpecialStatsContainer*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CoreStatsContainer",
+          "type": "UCoreStatsContainer*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "FullStatsContainer",
+          "type": "UCoreStatsContainer*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UStatsBridgeBase()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSpecialStatById(const FGuid SpecialStatId) const",
+          "type": "USpecialStatData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCoreStatById(const FGuid CoreStatId) const",
+          "type": "UCoreStatData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSpecialStatByCodeName(const FString& SpecialStatCodeName) const",
+          "type": "USpecialStatData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCoreStatByCodeName(const FString& CoreStatCodeName) const",
+          "type": "UCoreStatData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatsValues() const",
+          "type": "TMap<UCoreStatData*, float>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatsContainer() const",
+          "type": "UCoreStatsContainer*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatValueAsFloat(const UStatDataBase* Stat) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatValueAsInt(const UStatDataBase* Stat) const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatValueAsString(const UStatDataBase* Stat) const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFullStatsLength() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CalculateCoreStatValueWithSpecialStat(USpecialStatData* InSpecialStat, UCoreStatData* CoreStatData, const TSubclassOf<UBridgeStatOperation> OperationClass)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CalculateAllStatsValues()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetFullStatValue(UStatDataBase* Stat, float Value) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ModifyFullStatValue(UStatDataBase* Stat, float Value) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CalculateCoreStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CalculateFullStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnCalculateCoreStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCalculateCoreStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnCalculateFullStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCalculateFullStatsValues()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CreateStatsContainers()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     }
   ],
   "edges": [
@@ -70,5 +353,7 @@
       "bridge",
       "uses"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": []
 }

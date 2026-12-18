@@ -1,4 +1,5 @@
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/rpg-save-bridge.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -8,7 +9,9 @@ import blueprintNodes from "@site/src/data/blueprints/rpg-save-bridge.json";
 
 RPG Save Bridge adds RPG-aware persistence to Inventory Save Bridge and supplies a separate adapter for the RPG stats layer. It is not a replacement for Save System or the runtime equipment and stat APIs.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

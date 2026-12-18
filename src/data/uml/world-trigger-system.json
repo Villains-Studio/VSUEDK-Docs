@@ -6,37 +6,422 @@
       "id": "n0",
       "name": "AWorldTriggerContainer",
       "kind": "actor",
-      "role": "Hosts world trigger configuration"
+      "role": "Hosts world trigger configuration",
+      "members": [
+        {
+          "name": "AWorldTriggerContainer()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PostDuplicate(bool bDuplicateForPIE)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Triggers",
+          "type": "TArray<UWorldTrigger*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bEnabled",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bDisableAfterFirstExecution",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ContainerLabel",
+          "type": "FText",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TriggerBoxColor",
+          "type": "FColor",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bHiddenInGame",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TryExecuteEnterAll(AActor* Context)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryExecuteExitAll(AActor* Context)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetEnabled(bool bNewEnabled)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnOverlapBegin(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnOverlapEnd(UPrimitiveComponent* OverlappedComp, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "bHasExecutedOnce",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ],
+      "category": "actor"
     },
     {
       "id": "n1",
       "name": "UWorldTrigger",
       "kind": "runtime",
-      "role": "Coordinates conditions and scheduled actions"
+      "role": "Coordinates conditions and scheduled actions",
+      "members": [
+        {
+          "name": "TriggerLabel",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bDebugLog",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EnterConditionLogic",
+          "type": "EConditionLogicMode",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EnterConditions",
+          "type": "TArray<UTriggerCondition*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EnterActions",
+          "type": "TArray<UTriggerAction*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EnterDelay",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bEnterRetriggerable",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ExitConditionLogic",
+          "type": "EConditionLogicMode",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ExitConditions",
+          "type": "TArray<UTriggerCondition*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ExitActions",
+          "type": "TArray<UTriggerAction*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ExitDelay",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bExitRetriggerable",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TryExecuteEnter(AActor* Context)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryExecuteExit(AActor* Context)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsEnterPending() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsExitPending() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "bEnterExecuting",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bExitExecuting",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "EnterTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ExitTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "EvaluateConditions(const TArray<UTriggerCondition*>& Conditions, EConditionLogicMode LogicMode, const AActor* Context, const FString& EventLabel) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ScheduleOrExecute(float Delay, bool bRetriggerable, bool& bExecutingFlag, FTimerHandle& TimerHandle, void (UWorldTrigger::*TimerCallback)(TWeakObjectPtr<AActor>), AActor* Context, const FString& EventLabel)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ExecuteEnterActions(TWeakObjectPtr<AActor> WeakContext)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ExecuteExitActions(TWeakObjectPtr<AActor> WeakContext)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RunActions(TArray<UTriggerAction*>& Actions, bool& bExecutingFlag, TWeakObjectPtr<AActor> WeakContext, const FString& EventLabel)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n2",
       "name": "UTriggerCondition",
       "kind": "strategy",
-      "role": "Context-specific predicate"
+      "role": "Context-specific predicate",
+      "members": [
+        {
+          "name": "Evaluate(const AActor* Context) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnTriggered(const AActor* Context)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetEditorValidationWarning() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n3",
       "name": "UBlueprintTriggerCondition",
       "kind": "strategy",
-      "role": "Blueprint condition authoring base"
+      "role": "Blueprint condition authoring base",
+      "members": [
+        {
+          "name": "BlueprintEvaluate(const AActor* Context) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BlueprintOnTriggered(const AActor* Context)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BlueprintGetEditorValidationWarning() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Evaluate(const AActor* Context) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnTriggered(const AActor* Context)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetEditorValidationWarning() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "bNegateConditionResult",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n4",
       "name": "UTriggerAction",
       "kind": "strategy",
-      "role": "Context-specific effect"
+      "role": "Context-specific effect",
+      "members": [
+        {
+          "name": "Execute(AActor* Context)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetContainer() const",
+          "type": "AWorldTriggerContainer*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetEditorValidationWarning() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n5",
       "name": "UBlueprintTriggerAction",
       "kind": "strategy",
-      "role": "Blueprint action authoring base"
+      "role": "Blueprint action authoring base",
+      "members": [
+        {
+          "name": "BlueprintExecute(AActor* Context)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BlueprintGetEditorValidationWarning() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Execute(AActor* Context)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetEditorValidationWarning() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -70,5 +455,13 @@
       "n4",
       "extends"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "AWorldTriggerContainer",
+      "category": "actor",
+      "role": "Hosts world trigger configuration"
+    }
   ]
 }

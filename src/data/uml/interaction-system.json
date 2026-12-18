@@ -6,37 +6,333 @@
       "id": "n0",
       "name": "UInteractableDetectorComponent",
       "kind": "component",
-      "role": "Owns focus and request dispatch"
+      "role": "Owns focus and request dispatch",
+      "members": [
+        {
+          "name": "OnInteractableDetected",
+          "type": "FInteractableDetected",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnInteractableLost",
+          "type": "FInteractableLost",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bOnlyLocallyControlled",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DetectorBehaviour",
+          "type": "UInteractableDetectorBehaviourBase*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LastDetectedInteractable",
+          "type": "TScriptInterface<IInteractable>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerPawn",
+          "type": "APawn*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UInteractableDetectorComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsComponentTickEnabled() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestInteraction()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetInteractable(TScriptInterface<IInteractable>& OutInteractable) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetInteractableActor(AActor*& OutInteractableActor) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Server_RequestInteraction(AActor* TargetInteractable)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CheckInteractableInRange()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "n1",
       "name": "UInteractableDetectorBehaviourBase",
       "kind": "strategy",
-      "role": "Detection strategy contract"
+      "role": "Detection strategy contract",
+      "members": [
+        {
+          "name": "Owner",
+          "type": "AActor*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "UInteractableDetectorBehaviourBase()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize(AActor* InOwner)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetInteractable(TScriptInterface<IInteractable>& OutInteractable) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n2",
       "name": "ULineDetectionBehaviour",
       "kind": "strategy",
-      "role": "Finds targeted actors via trace"
+      "role": "Finds targeted actors via trace",
+      "members": [
+        {
+          "name": "bUseCamera",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MaxDetectionDistance",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TraceChannel",
+          "type": "TEnumAsByte<ECollisionChannel>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bShowDebug",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TryGetInteractable(TScriptInterface<IInteractable>& OutInteractable) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n3",
       "name": "USphereDetectionBehaviour",
       "kind": "strategy",
-      "role": "Finds eligible actors near the pawn"
+      "role": "Finds eligible actors near the pawn",
+      "members": [
+        {
+          "name": "MaxDetectionDistance",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MaxDetectionAngle",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TraceChannel",
+          "type": "TEnumAsByte<ECollisionChannel>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bShowDebug",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "InteractableSphereRadius",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TryGetInteractable(TScriptInterface<IInteractable>& OutInteractable) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMostRelevantInteractable(TArray<TScriptInterface<IInteractable>> Interactables) const",
+          "type": "TScriptInterface<IInteractable>",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerCameraLocation() const",
+          "type": "FVector",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n4",
       "name": "IInteractable",
       "kind": "interface",
-      "role": "Target-side interaction and highlight API"
+      "role": "Target-side interaction and highlight API",
+      "members": [
+        {
+          "name": "Interact(AActor* Caller)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopInteract()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Highlight()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Unhighlight()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanBeInteracted(AActor* Caller) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetInteractableLocation() const",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n5",
       "name": "AInteractableBase",
       "kind": "actor",
-      "role": "Supplied target base actor"
+      "role": "Supplied target base actor",
+      "members": [
+        {
+          "name": "bObstacleInBetweenAllowed",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bCanBeInteracted",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bSingleUse",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AInteractableBase()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Interact_Implementation(AActor* Caller)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanBeInteracted_Implementation(AActor* Caller) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetInteractableLocation_Implementation() const",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CheckSingleUse() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
     }
   ],
   "edges": [
@@ -70,5 +366,18 @@
       "n4",
       "implements"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "AInteractableBase",
+      "category": "actor",
+      "role": "Supplied target base actor"
+    },
+    {
+      "name": "UInteractableDetectorComponent",
+      "category": "component",
+      "role": "Owns focus and request dispatch"
+    }
   ]
 }

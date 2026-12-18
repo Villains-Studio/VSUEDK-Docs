@@ -6,55 +6,1114 @@
       "id": "comp",
       "name": "UDismemberer",
       "kind": "Component",
-      "role": "Tracks source bones and detached parts"
+      "role": "Tracks source bones and detached parts",
+      "members": [
+        {
+          "name": "DismemberableAvatarData",
+          "type": "UDismemberableAvatarData*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DismembererBloodsData",
+          "type": "UDismembererBloodsData*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LimbPhysicsBodyOp",
+          "type": "TEnumAsByte<EPhysBodyOp>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bLimbApplyImpulseOnDamage",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LimbImpulseMultiplier",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LimbLinearDamping",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LimbAngularDamping",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bLimbReceiveDecals",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BloodSpillDepth",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BloodSpillRotationOffset",
+          "type": "FRotator",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bHardReset",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SkeletalMeshComponent",
+          "type": "USkeletalMeshComponent*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SpawnedBloodSpills",
+          "type": "TMap<FName, UNiagaraComponent*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SpawnedDismemberedLimbs",
+          "type": "TMap<FName, ADismemberedLimb*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "BloodParticlesNiagaraCallbackHandler",
+          "type": "UBloodParticlesNiagaraCallbackHandler*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DismemberedBonesNames",
+          "type": "TArray<FName>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DismemberableLimbsNames",
+          "type": "TArray<FName>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UDismemberer()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(USkeletalMeshComponent* InSkeletalMeshComponent)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReconstructLimb(const FName LimbRootBoneName, const bool bStopBloodSpill, const bool bDestroySpawnedLimb)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReconstructLimbs(TArray<FName> BoneNames, const bool bStopBloodSpill, const bool bDestroySpawnedLimb)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReconstructAllLimbs(const bool bStopBloodSpill, const bool bDestroySpawnedLimb)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DismemberLimb(const FName BoneName, const FVector Impulse, const float Damage)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DismemberLimbs(const TArray<FName> BoneNames, const FVector Impulse, const float Damage)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DismemberRandomLimbs(int32 LimbsCount, const FVector Impulse, const float Damage)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DismemberAllLimbs(const FVector Impulse, const float Damage)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopBloodSpill(const FName SpillBoneName)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopBloodSpills(const TArray<FName> SpillBoneNames)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopAllBloodSpills()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsLimbDismembered(const FName BoneName, const bool bCheckOnlyRootBone) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsLimbDismemberable(const FName BoneName) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDismemberedBonesNames() const",
+          "type": "TArray<FName>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDismemberedRootBonesNames() const",
+          "type": "TArray<FName>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDismemberedLimbs() const",
+          "type": "TArray<ADismemberedLimb*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSkeletalMeshComponent() const",
+          "type": "USkeletalMeshComponent*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnTakePointDamage(AActor* DamagedActor, float Damage, class AController* InstigatedBy, FVector HitLocation, class UPrimitiveComponent* FHitComponent, FName BoneName, FVector ShotFromDirection, const class UDamageType* DamageType, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ResetMesh() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ResetLimb(FName LimbRootBoneName, bool bStopBloodSpill, bool bDestroySpawnedLimb)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SortBonesNames(const TArray<FName>& Bones) const",
+          "type": "TArray<FName>",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetChildBoneNames(const FName& BoneName) const",
+          "type": "TArray<FName>",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InitDismemberableBones()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HideLimb(const FName& BoneName) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DetachLimb(const FDismemberableLimbData& LimbData, const FVector& Impulse)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ExplodeLimb(const FDismemberableLimbData& LimbData)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FindLimb(const FName& BoneName, FDismemberableLimbData& OutLimbData) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnLimbExplosionFX(const FDismemberableLimbData& LimbData) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnBloodExplosionFX(const FVector& HitLocation) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnBloodSpillFX(const FDismemberableLimbData& LimbData)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetRandomBloodSpillFX() const",
+          "type": "UNiagaraSystem*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetRandomBloodExplosionFX() const",
+          "type": "UNiagaraSystem*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetRandomBloodStainDecal() const",
+          "type": "UMaterialInterface*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnDismemberedLimb(const FDismemberableLimbData& LimbData, const FVector& Impulse)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "avatar",
       "name": "UDismemberableAvatarData",
       "kind": "Data asset",
-      "role": "Configured bones on the avatar"
+      "role": "Configured bones on the avatar",
+      "members": [
+        {
+          "name": "PhysicsAsset",
+          "type": "UPhysicsAsset*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DismemberableLimbs",
+          "type": "TSet<FDismemberableLimbData>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LimbsScaleFactor",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PostEditChangeProperty(struct FPropertyChangedEvent& PropertyChangedEvent)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "limb",
       "name": "ADismemberedLimb",
       "kind": "Actor",
-      "role": "Detached poseable visual and physics"
+      "role": "Detached poseable visual and physics",
+      "members": [
+        {
+          "name": "PhysicRootComponent",
+          "type": "USphereComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "PoseableMesh",
+          "type": "UPoseableMeshComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoStartLifeSpan",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Dismemberer",
+          "type": "UDismemberer*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TargetSkeletalMeshComponent",
+          "type": "USkeletalMeshComponent*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TargetBoneName",
+          "type": "FName",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LimbData",
+          "type": "FDismemberableLimbData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LimbBoneNames",
+          "type": "TArray<FName>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bApplyImpulseOnDamage",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LifeSpanDuration",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LifeSpanTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ADismemberedLimb()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(const FDismemberableLimbData& InLimbData, UDismemberer* InDismemberer, const FVector& Impulse, float LifeSpan)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetLifeSpanDuration(const float Duration)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLifeSpanDuration() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLimbBoneNames() const",
+          "type": "TArray<FName>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDismemberer() const",
+          "type": "UDismemberer*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLimbData() const",
+          "type": "FDismemberableLimbData",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Dispose()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "StartLifeSpanTimer()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "StopLifeSpanTimer()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnAnyDamageNative(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, class AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnPointDamageNative(AActor* DamagedActor, float Damage, class AController* InstigatedBy, FVector HitLocation, class UPrimitiveComponent* FHitComponent, FName BoneName, FVector ShotFromDirection, const class UDamageType* DamageType, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnRadialDamageNative(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, FVector Origin, const FHitResult& HitInfo, class AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit(const FDismemberableLimbData& InLimbData, UDismemberer* InDismemberer, const FVector& Impulse, float LifeSpan)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnAnyDamage(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, class AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnPointDamage(AActor* DamagedActor, float Damage, class AController* InstigatedBy, FVector HitLocation, class UPrimitiveComponent* FHitComponent, FName BoneName, FVector ShotFromDirection, const class UDamageType* DamageType, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnRadialDamage(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, FVector Origin, const FHitResult& HitInfo, class AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveDispose()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyLimbImpulse(const FVector& Impulse, const FName& BoneName) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsolateLimb()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CopyMesh() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyMaterials(TArray<UMaterialInterface*> Materials, UMaterialInterface* OverlayMaterial) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ExplodeLimb()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AlignLimbWithTargetBone()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CopyPoseFromSkeletalMesh()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HideNonLimbBones() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetPhysicRootBehaviour() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CloneLimbCollision()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateSphereCollisions(const USkeletalBodySetup* BodySetup, const FTransform& BoneTransform)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateCapsuleCollisions(const USkeletalBodySetup* BodySetup, const FTransform& BoneTransform)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateBoxCollisions(const USkeletalBodySetup* BodySetup, const FTransform& BoneTransform)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterCollision(UShapeComponent* Collision)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnBloodExplosionFX(const FVector& HitLocation) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnBloodSpillFX() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnLimbExplosionFX() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ResetLimbState()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
     },
     {
       "id": "factory",
       "name": "UDismembererFactory",
       "kind": "Utility",
-      "role": "Creates initialized effects and limb actors"
+      "role": "Creates initialized effects and limb actors",
+      "members": [
+        {
+          "name": "SpawnDismemberedLimb(UDismemberer* Dismemberer, const FDismemberableLimbData& LimbData, const FVector& Impulse, float LifeSpan, float ScaleFactor)",
+          "type": "ADismemberedLimb*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnBloodDecal(const UWorld* World, UMaterialInterface* DecalMaterial, const FVector& ParticleLocation, const FBloodDecalSpawnParams& BloodDecalSpawnParams)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnDismemberExplosionFX(const UWorld* World, UBloodParticlesNiagaraCallbackHandler* CallbackHandler, UNiagaraSystem* ExplosionFX, const FVector& ExplosionLocation)",
+          "type": "UNiagaraComponent*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateBloodParticlesNiagaraCallbackHandler(UWorld* World, UDismemberer* Dismemberer)",
+          "type": "UBloodParticlesNiagaraCallbackHandler*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDismembererSettings()",
+          "type": "const UDismembererSystemSettings*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateDismemberLimbOperation(UDismemberer* Dismemberer)",
+          "type": "UDismemberLimbOperation*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "op",
       "name": "UDismemberLimbOperation",
       "kind": "Extension",
-      "role": "Configurable spawn policy"
+      "role": "Configurable spawn policy",
+      "members": [
+        {
+          "name": "Dismemberer",
+          "type": "UDismemberer*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UDismemberer* InDismemberer)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnLimbActor(TSubclassOf<ADismemberedLimb> DismemberedLimbClass)",
+          "type": "ADismemberedLimb*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "data",
       "name": "UDismembererBloodsData",
       "kind": "Data asset",
-      "role": "Optional Niagara and decal inputs"
+      "role": "Optional Niagara and decal inputs",
+      "members": [
+        {
+          "name": "HitEffects",
+          "type": "TArray<UNiagaraSystem*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BloodSpillEffects",
+          "type": "TArray<UNiagaraSystem*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "NiagaraCallbackName",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BloodStainsDecals",
+          "type": "TArray<UMaterialInterface*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BloodDecalSpawnParams",
+          "type": "FBloodDecalSpawnParams",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "callback",
       "name": "UBloodParticlesNiagaraCallbackHandler",
       "kind": "Adapter",
-      "role": "Converts Niagara callbacks to decal attempts"
+      "role": "Converts Niagara callbacks to decal attempts",
+      "members": [
+        {
+          "name": "Dismemberer",
+          "type": "UDismemberer*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsDecalInCooldown",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UBloodParticlesNiagaraCallbackHandler()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveParticleData_Implementation(const TArray<FBasicParticleData>& Data, UNiagaraSystem* NiagaraSystem, const FVector& SimulationPositionOffset)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(UDismemberer* InDismemberer)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetNiagaraCallbackName() const",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetDecalSpawnCooldown()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "pool",
       "name": "UBloodDecalsPool",
       "kind": "Subsystem",
-      "role": "Reuses visual decal actors"
+      "role": "Reuses visual decal actors",
+      "members": [
+        {
+          "name": "AvailableDecals",
+          "type": "TArray<TObjectPtr<ABloodDecal>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SpawnedDecals",
+          "type": "TArray<TObjectPtr<ABloodDecal>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DismembererSystemSettings",
+          "type": "const UDismembererSystemSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnWorldBeginPlay(UWorld& InWorld)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DestroyPool()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AcquireDecal()",
+          "type": "ABloodDecal*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReleaseDecal(ABloodDecal* InActor)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AreDecalsAllowedForWorld(const UWorld& InWorld) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnInstances()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnInstance()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PushDecal(ABloodDecal* Actor)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PopDecal()",
+          "type": "ABloodDecal*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsEmpty() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetDecalEnabled(ABloodDecal* Actor, bool bIsEnabled)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearDecal(ABloodDecal* Actor)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "decal",
       "name": "ABloodDecal",
       "kind": "Actor",
-      "role": "Owns fade and pool-return lifecycle"
+      "role": "Owns fade and pool-return lifecycle",
+      "members": [
+        {
+          "name": "DynamicDecalMaterial",
+          "type": "UMaterialInstanceDynamic*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "DecalComponent",
+          "type": "UDecalComponent*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "BloodDecalsPool",
+          "type": "UBloodDecalsPool*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsSpawned",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Duration",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentTimer",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "FadeInTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "FadeOutTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DecalFadeParameterName",
+          "type": "FName",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ABloodDecal()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaSeconds)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(UMaterialInterface* DecalMaterial, const FVector& NormalOrientation, const FVector& Size, float DecalDuration, int SortOrder, float FadeIn, float FadeOut)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDecalLifeTimeProcessNative(float Timer, float InDuration) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDecalFadeInNative(const float Timer, const float InFadeInTime, const float InDuration) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDecalFadeOutNative(const float Timer, const float InFadeOutTime, const float InDuration) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDecalLifeTimeProcess(float Timer, float InDuration) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDecalFadeIn(const float Timer, const float InFadeInTime, const float InDuration) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDecalFadeOut(const float Timer, const float InFadeOutTime, const float InDuration) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "StartDecalLifeTime(const float DecalDuration, const float InFadeInTime, const float InFadeOutTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessDecalLifeTime(float DeltaSeconds)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EndDecalLifeTime()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
     }
   ],
   "edges": [
@@ -118,5 +1177,23 @@
       "decal",
       "owns"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "ABloodDecal",
+      "category": "actor",
+      "role": "Owns fade and pool-return lifecycle"
+    },
+    {
+      "name": "ADismemberedLimb",
+      "category": "actor",
+      "role": "Detached poseable visual and physics"
+    },
+    {
+      "name": "UDismemberer",
+      "category": "component",
+      "role": "Tracks source bones and detached parts"
+    }
   ]
 }

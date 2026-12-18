@@ -3,6 +3,7 @@ title: Dynamic Cutout System
 ---
 
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/dynamic-cutout-system.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -10,7 +11,9 @@ import blueprintNodes from "@site/src/data/blueprints/dynamic-cutout-system.json
 
 Animate a cutout value on an actor's materials without hard-coding material instance updates in every Blueprint. The material still determines what the value looks like.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

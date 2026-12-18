@@ -6,31 +6,348 @@
       "id": "mgr",
       "name": "UQuestManager",
       "kind": "Quest System manager",
-      "role": "Owns the active quest log."
+      "role": "Owns the active quest log.",
+      "members": [
+        {
+          "name": "QuestLogData",
+          "type": "UQuestLogData*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TrackedQuest",
+          "type": "UQuestBase*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AllQuests",
+          "type": "TMap<UQuestData*, UQuestBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ActiveQuests",
+          "type": "TArray<UQuestBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "InactiveQuests",
+          "type": "TArray<UQuestBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CompletedQuests",
+          "type": "TArray<UQuestBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyQuestCompleted",
+          "type": "FOnAnyQuestCompleted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyTaskAchieved",
+          "type": "FOnAnyTaskAchieved",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnQuestTracked",
+          "type": "FOnQuestTracked",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UQuestManager()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TrackQuest(const UQuestData* QuestDataKey)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AchieveTaskInActiveQuests(const UTaskData* TaskDataKey)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AchieveTaskInQuest(const UQuestData* QuestDataKey, const UTaskData* TaskDataKey)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddToActiveQuests(const UQuestData* QuestDataKey)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddToInactiveQuests(const UQuestData* QuestDataKey)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddToCompletedQuests(const UQuestData* QuestDataKey, bool bAchieveAllTasks)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsInCompletedQuestsList(const UQuestData* QuestDataKey) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsInActiveQuestsList(const UQuestData* QuestDataKey) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsInInactiveQuestsList(const UQuestData* QuestDataKey) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsTaskAchieved(const UQuestData* QuestDataKey, const UTaskData* TaskDataKey) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetQuest(const UQuestData* QuestDataKey) const",
+          "type": "UQuestBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetQuestsByFilter(const UQuestFilterData* QuestFilterData) const",
+          "type": "TArray<UQuestBase*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetQuestLog()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetQuestByFName(const FName QuestFName) const",
+          "type": "UQuestBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TrackQuestByFName(const FName QuestFName)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LogAllQuests() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddQuest(UQuestData* QuestData, const FQuestEntryData QuestEntryData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveQuest(const UQuestData* QuestDataKey)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "log",
       "name": "UQuestLogSaveData",
       "kind": "Save data",
-      "role": "Maps quest definition names to snapshot entries."
+      "role": "Maps quest definition names to snapshot entries.",
+      "members": [
+        {
+          "name": "SavedTrackedQuest",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SavedQuests",
+          "type": "TMap<FName, UQuestSaveData*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "quest",
       "name": "UQuestSaveData",
       "kind": "Save data",
-      "role": "Stores quest status and task records."
+      "role": "Stores quest status and task records.",
+      "members": [
+        {
+          "name": "SavedStatus",
+          "type": "EQuestStatus",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SavedTasks",
+          "type": "TMap<FName, UTaskSaveData*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SavedTaskIndex",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "task",
       "name": "UTaskSaveData",
       "kind": "Save data",
-      "role": "Stores achievement and count-task progress."
+      "role": "Stores achievement and count-task progress.",
+      "members": [
+        {
+          "name": "bSavedIsAchieved",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SavedAchieveCount",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "count",
       "name": "UCountTask",
       "kind": "Quest System task",
-      "role": "Provides an additional integer progress value."
+      "role": "Provides an additional integer progress value.",
+      "members": [
+        {
+          "name": "OnProgressUpdated",
+          "type": "FOnCountTaskProgressUpdated",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CountToAchieve",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentCount",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UTaskData* InitData, UQuestBase* Quest)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AchieveTask(const bool bFullyAchieve)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetTask()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetCurrentCount(int32 NewCount)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentCount() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -58,5 +375,7 @@
       "count",
       "uses"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": []
 }

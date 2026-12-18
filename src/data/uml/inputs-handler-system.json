@@ -1,1 +1,573 @@
-{"kind":"class","caption":"A local subsystem applies configured mapping policies to the current Player Controller. Convenience lookup is not per-player scoped.","items":[{"id":"sys","name":"UInputsHandlerSubsystem","kind":"Local Player subsystem","role":"Switches active contexts and input mode."},{"id":"cfg","name":"UInputsHandlerSystemSettings","kind":"Settings","role":"Persistent mapping groups, priorities and mode options."},{"id":"util","name":"UInputsHandlerUtility","kind":"Function library","role":"Forwards to a weak subsystem reference."},{"id":"game","name":"FInputModeGameplay","kind":"Struct","role":"Game Only input configuration."},{"id":"ui","name":"FInputModeUI","kind":"Struct","role":"Game and UI input configuration."},{"id":"enh","name":"UEnhancedInputLocalPlayerSubsystem","kind":"Engine subsystem","role":"Applies Enhanced Input mapping changes."},{"id":"pc","name":"APlayerController","kind":"Engine class","role":"Receives cursor, focus and input-mode settings."}],"edges":[["sys","reads defaults","cfg","uses"],["util","forwards to","sys","uses"],["cfg","stores","game","owns"],["cfg","stores","ui","owns"],["sys","updates contexts through","enh","uses"],["sys","applies input mode to","pc","uses"]]}
+{
+  "kind": "class",
+  "caption": "A local subsystem applies configured mapping policies to the current Player Controller. Convenience lookup is not per-player scoped.",
+  "items": [
+    {
+      "id": "sys",
+      "name": "UInputsHandlerSubsystem",
+      "kind": "Local Player subsystem",
+      "role": "Switches active contexts and input mode.",
+      "members": [
+        {
+          "name": "OnGameplayMappingContextSet",
+          "type": "FOnGampleayMappingContextSet",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnUIMappingContextSet",
+          "type": "FOnUIMappingContextSet",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PlayerController",
+          "type": "APlayerController*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "CommonMappingContexts",
+          "type": "TArray<UInputMappingContext*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "GameplayMappingContexts",
+          "type": "TArray<UInputMappingContext*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UIMappingContexts",
+          "type": "TArray<UInputMappingContext*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ExcludedContexts",
+          "type": "TArray<UInputMappingContext*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "EnhancedInputSubsystem",
+          "type": "UEnhancedInputLocalPlayerSubsystem*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "InputDeviceSubsystem",
+          "type": "UInputDeviceSubsystem*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "InputsHandlerSystemSettings",
+          "type": "const UInputsHandlerSystemSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentInputModeType",
+          "type": "EInputModeType",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsUsingGamepad",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UInputsHandlerSubsystem()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PlayerControllerChanged(APlayerController* NewPlayerController)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetNormalizedMousePosition() const",
+          "type": "FVector2D",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetEnhancedInputUserSettings() const",
+          "type": "UEnhancedInputUserSettings*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddCommonMappingContext(UInputMappingContext* MappingContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveCommonMappingContext(UInputMappingContext* MappingContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddGameplayMappingContext(UInputMappingContext* MappingContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveGameplayMappingContext(UInputMappingContext* MappingContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddUIMappingContext(UInputMappingContext* MappingContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveUIMappingContext(UInputMappingContext* MappingContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddExcludedMappingContext(UInputMappingContext* MappingContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveExcludedMappingContext(UInputMappingContext* MappingContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetModeGameplay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetModeUI()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAllMappingContexts() const",
+          "type": "TArray<UInputMappingContext*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCommonMappingContexts() const",
+          "type": "TArray<UInputMappingContext*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetGameplayMappingContexts() const",
+          "type": "TArray<UInputMappingContext*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetUIMappingContexts() const",
+          "type": "TArray<UInputMappingContext*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetGameplayMappingContext(const int32 Index) const",
+          "type": "UInputMappingContext*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetUIMappingContext(const int32 Index) const",
+          "type": "UInputMappingContext*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsUsingGamepad() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsInputModeGameplay() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsInputModeUI() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetInputModeGameplay() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetInputModeUI() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddCommonContexts() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddGameplayContexts() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveGameplayContexts() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddUIContexts() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveUIContexts() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveExcludedContexts() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BindCheckGamepad()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindCheckGamepad()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CenterMouseOnViewport() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "LoadMappingContexts()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CheckUsingGamepad(const FPlatformUserId UserId, const FInputDeviceId DeviceId)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "cfg",
+      "name": "UInputsHandlerSystemSettings",
+      "kind": "Settings",
+      "role": "Persistent mapping groups, priorities and mode options.",
+      "members": [
+        {
+          "name": "CommonContexts",
+          "type": "TSet<TSoftObjectPtr<UInputMappingContext>>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "GameplayContexts",
+          "type": "TSet<TSoftObjectPtr<UInputMappingContext>>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UIContexts",
+          "type": "TSet<TSoftObjectPtr<UInputMappingContext>>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ContextsBehaviour",
+          "type": "EContextsBehaviour",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ExcludedContexts",
+          "type": "TSet<TSoftObjectPtr<UInputMappingContext>>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CommonContextsPriority",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "GameplayContextsPriority",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UIContextsPriority",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "InputModeGameplay",
+          "type": "FInputModeGameplay",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "InputModeUI",
+          "type": "FInputModeUI",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UInputsHandlerSystemSettings(const FObjectInitializer& ObjectInitializer)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "util",
+      "name": "UInputsHandlerUtility",
+      "kind": "Function library",
+      "role": "Forwards to a weak subsystem reference.",
+      "members": [
+        {
+          "name": "InputsHandlerSubsystem",
+          "type": "TWeakObjectPtr<UInputsHandlerSubsystem>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UInputsHandlerSubsystem* InInputsHandlerSubsystem)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetEnhancedInputUserSettings()",
+          "type": "UEnhancedInputUserSettings*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetModeGameplay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetModeUI()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsUsingGamepad()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "game",
+      "name": "FInputModeGameplay",
+      "kind": "Struct",
+      "role": "Game Only input configuration.",
+      "members": [
+        {
+          "name": "bShowMouseCursor",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bFlushInputs",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bConsumeCaptureMouseDown",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "FInputModeGameplay()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "name": "FInputModeUI",
+      "kind": "Struct",
+      "role": "Game and UI input configuration.",
+      "members": [
+        {
+          "name": "bShowMouseCursor",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bFlushInputs",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bHideCursorDuringCapture",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bCenterMouseOnViewport",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LockMouseToViewportBehavior",
+          "type": "EMouseLockMode",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "FInputModeUI()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "enh",
+      "name": "UEnhancedInputLocalPlayerSubsystem",
+      "kind": "Engine subsystem",
+      "role": "Applies Enhanced Input mapping changes."
+    },
+    {
+      "id": "pc",
+      "name": "APlayerController",
+      "kind": "Engine class",
+      "role": "Receives cursor, focus and input-mode settings.",
+      "category": "actor"
+    }
+  ],
+  "edges": [
+    [
+      "sys",
+      "reads defaults",
+      "cfg",
+      "uses"
+    ],
+    [
+      "util",
+      "forwards to",
+      "sys",
+      "uses"
+    ],
+    [
+      "cfg",
+      "stores",
+      "game",
+      "owns"
+    ],
+    [
+      "cfg",
+      "stores",
+      "ui",
+      "owns"
+    ],
+    [
+      "sys",
+      "updates contexts through",
+      "enh",
+      "uses"
+    ],
+    [
+      "sys",
+      "applies input mode to",
+      "pc",
+      "uses"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for UEnhancedInputLocalPlayerSubsystem, APlayerController.",
+  "designerTypes": []
+}

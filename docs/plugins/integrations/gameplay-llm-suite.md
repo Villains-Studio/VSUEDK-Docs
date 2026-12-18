@@ -1,4 +1,5 @@
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/gameplay-llm-suite.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -8,7 +9,9 @@ import blueprintNodes from "@site/src/data/blueprints/gameplay-llm-suite.json";
 
 Gameplay LLM Suite separates asynchronous text generation from in-world presentation. On the UE 5.7 preview baseline, the plugin contains the `AICommunicationSystem` transport module and the `AINpcPersona` adapter. It does not own your dialogue UI, synthesized voice, gameplay decisions, model downloads, or persistent conversation history.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

@@ -6,37 +6,482 @@
       "id": "component",
       "name": "UCrosshairComponent",
       "kind": "Component",
-      "role": "Provides actor-specific class and payload"
+      "role": "Provides actor-specific class and payload",
+      "members": [
+        {
+          "name": "bOverrideDefaultCrosshair",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CrosshairWidgetClass",
+          "type": "TSubclassOf<UCrosshairWidget>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CrosshairPayload",
+          "type": "UObject*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "UCrosshairComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetPayload(UObject* Payload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetGeneralCrosshair() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDefaultCrosshair() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetCrosshair() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShowCrosshair() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HideCrosshair() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CloseCrosshairInViewport() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "util",
       "name": "UCrosshairsUtility",
       "kind": "Utility",
-      "role": "Static Blueprint/C++ facade"
+      "role": "Static Blueprint/C++ facade",
+      "members": [
+        {
+          "name": "CrosshairSubsystem",
+          "type": "TWeakObjectPtr<UCrosshairSubsystem>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UCrosshairSubsystem* InCrosshairSubsystem)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinit()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetGeneralCrosshairInViewport(UObject* Payload, const bool bOverrideDefault)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDefaultCrosshairInViewport(UObject* Payload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetCrosshairInViewport(const TSubclassOf<UCrosshairWidget> CrosshairWidgetClass, UObject* Payload, const bool bOverrideDefault)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OpenCrosshairInViewport()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CloseCrosshairInViewport(const bool bRemoveFromViewport)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveCrosshairFromViewport()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentCrosshairWidget()",
+          "type": "UUserWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShowCrosshair()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HideCrosshair()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsSwitchingCrosshairs()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsCrosshairVisible()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "sub",
       "name": "UCrosshairSubsystem",
       "kind": "Subsystem",
-      "role": "Owns active reticle state and switches"
+      "role": "Owns active reticle state and switches",
+      "members": [
+        {
+          "name": "CurrentCrosshairWidget",
+          "type": "UCrosshairWidget*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentCrosshairWidgetClass",
+          "type": "TSubclassOf<UCrosshairWidget>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentDefaultCrosshairWidgetClass",
+          "type": "TSubclassOf<UCrosshairWidget>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "GeneralCrosshairWidgetClass",
+          "type": "TSubclassOf<UCrosshairWidget>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentCrosshairPayload",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Settings",
+          "type": "const UCrosshairSystemSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsSwitchingCrosshairs",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PlayerControllerChanged(APlayerController* NewPlayerController)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetGeneralCrosshairInViewport(UObject* Payload, bool bOverrideDefault)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDefaultCrosshairInViewport(UObject* Payload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetCrosshairInViewport(const TSubclassOf<UCrosshairWidget> CrosshairWidgetClass, UObject* Payload, bool bOverrideDefault)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OpenCrosshairInViewport() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CloseCrosshairInViewport(const bool bRemoveFromViewport)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveCrosshairFromViewport()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentCrosshairWidget() const",
+          "type": "UUserWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShowCrosshair() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HideCrosshair() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsSwitchingCrosshairs() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsCrosshairVisible() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateAndOpen()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnSwitchCrosshairs()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnCompleteSwitchCrosshairs()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "settings",
       "name": "UCrosshairSystemSettings",
       "kind": "Settings",
-      "role": "Configured general reticle class"
+      "role": "Configured general reticle class",
+      "members": [
+        {
+          "name": "GeneralCrosshairWidget",
+          "type": "TSoftClassPtr<UCrosshairWidget>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UCrosshairSystemSettings(const FObjectInitializer& ObjectInitializer)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetGeneralCrosshairClass() const",
+          "type": "TSubclassOf<UCrosshairWidget>",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "factory",
       "name": "UCrosshairsFactory",
       "kind": "Utility",
-      "role": "Creates and initializes viewport widget"
+      "role": "Creates and initializes viewport widget",
+      "members": [
+        {
+          "name": "CreateCrosshairWidget(const UObject* WorldContextObject, const TSubclassOf<UCrosshairWidget>& CrosshairWidgetClass, UObject* Payload)",
+          "type": "UCrosshairWidget*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "widget",
       "name": "UCrosshairWidget",
       "kind": "Widget",
-      "role": "Reticle lifecycle, payload and events"
+      "role": "Reticle lifecycle, payload and events",
+      "members": [
+        {
+          "name": "OnStartOpeningEvent",
+          "type": "FOnStartOpening",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnStartClosingEvent",
+          "type": "FOnStartClosing",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCompleteOpeningEvent",
+          "type": "FOnCompleteOpening",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCompleteClosingEvent",
+          "type": "FOnCompleteClosing",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Payload",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsOpen",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UObject* InPayload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartOpening()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartClosing()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CompleteOpening()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CompleteClosing()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsOpen() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPayload() const",
+          "type": "UObject*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnStartOpening()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnStartClosing()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCompleteOpening()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCompleteClosing()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -76,5 +521,13 @@
       "widget",
       "owns"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "UCrosshairComponent",
+      "category": "component",
+      "role": "Provides actor-specific class and payload"
+    }
   ]
 }

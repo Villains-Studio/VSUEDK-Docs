@@ -6,31 +6,206 @@
       "id": "owner",
       "name": "AActor / APawn",
       "kind": "Unreal actor",
-      "role": "Hosts the component; ownership governs client RPC calls."
+      "role": "Hosts the component; ownership governs client RPC calls.",
+      "category": "actor"
     },
     {
       "id": "lamp",
       "name": "UFlashlightComponent",
       "kind": "Actor component",
-      "role": "Computes limited aim, interpolates and exposes activation."
+      "role": "Computes limited aim, interpolates and exposes activation.",
+      "members": [
+        {
+          "name": "OnFlashlightStateChanged",
+          "type": "FOnFlashlightStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RotationInterpSpeed",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PitchMin",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PitchMax",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "YawMin",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "YawMax",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LookAtTarget",
+          "type": "USceneComponent*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RotationReference",
+          "type": "USceneComponent*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TargetRotation",
+          "type": "FRotator",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UFlashlightComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(USceneComponent* InTarget, USceneComponent* InRotationReference)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Server_SetActive(const bool bNewActive)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Server_ToggleActive()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Activate(bool bReset)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deactivate()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnRep_IsActive()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnLightStateChanged(bool bNewActive)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveLightStateChanged(bool bNewActive)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetRotationToTarget() const",
+          "type": "FRotator",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateRotation()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InterpToRotation(const float DeltaTime, const FRotator& InRotation)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Server_UpdateRotation(const FRotator& NewRotation)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EnableLight()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DisableLight()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyLightStateChanged(bool bNewActive)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "spot",
       "name": "USpotLightComponent",
       "kind": "Unreal base component",
-      "role": "Inherited spotlight rendering and component controls."
+      "role": "Inherited spotlight rendering and component controls.",
+      "category": "component"
     },
     {
       "id": "target",
       "name": "USceneComponent (aim target)",
       "kind": "Scene reference",
-      "role": "Provides the target world location."
+      "role": "Provides the target world location.",
+      "category": "component"
     },
     {
       "id": "basis",
       "name": "USceneComponent (rotation reference)",
       "kind": "Scene reference",
-      "role": "Provides the frame in which pitch and yaw are limited."
+      "role": "Provides the frame in which pitch and yaw are limited.",
+      "category": "component"
     }
   ],
   "edges": [
@@ -58,5 +233,13 @@
       "basis",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for AActor / APawn, USpotLightComponent, USceneComponent (aim target), USceneComponent (rotation reference).",
+  "designerTypes": [
+    {
+      "name": "UFlashlightComponent",
+      "category": "component",
+      "role": "Computes limited aim, interpolates and exposes activation."
+    }
   ]
 }

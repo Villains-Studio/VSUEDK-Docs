@@ -6,49 +6,683 @@
       "id": "flow",
       "name": "UMultiplayerSessionFlowSubsystem",
       "kind": "Subsystem",
-      "role": "Coordinates host and join workflows."
+      "role": "Coordinates host and join workflows.",
+      "members": [
+        {
+          "name": "OnHostSessionFlowComplete",
+          "type": "FOnHostSessionFlowComplete",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnJoinSessionFlowComplete",
+          "type": "FOnJoinSessionFlowComplete",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SessionSubsystem",
+          "type": "TObjectPtr<UMultiplayerSessionSubsystem>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SettingsProvider",
+          "type": "TObjectPtr<UMultiplayerSessionSettingsProvider>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PostCreateHandler",
+          "type": "TObjectPtr<UMultiplayerSessionPostCreateHandler>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "JoinTargetProvider",
+          "type": "TObjectPtr<UMultiplayerJoinTargetProvider>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PostJoinHandler",
+          "type": "TObjectPtr<UMultiplayerSessionPostJoinHandler>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ActiveSessionSettings",
+          "type": "FMultiplayerSessionSettingsData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ActiveJoinTarget",
+          "type": "FBlueprintSessionResult",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "State",
+          "type": "EMultiplayerSessionFlowState",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HostSession()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HostSessionWithSettings(const FMultiplayerSessionSettingsData& Settings)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "JoinSession()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "JoinSessionBySearchKey(const FString& SearchKeyword)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "JoinSessionWithTarget(const FBlueprintSessionResult& JoinTarget)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsHostingSession() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsJoiningSession() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsSessionFlowBusy() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateStrategies()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateSession(const FMultiplayerSessionSettingsData& Settings) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RequestJoinTarget(const FMultiplayerJoinTargetRequest& Request)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleSessionSettingsReady(bool bWasSuccessful, FMultiplayerSessionSettingsData Settings)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleCreateSessionComplete(bool bWasSuccessful)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleJoinTargetReady(bool bWasSuccessful, EMultiplayerJoinResult Result, FBlueprintSessionResult JoinTarget)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleJoinSessionComplete(bool bWasSuccessful, EMultiplayerJoinResult Result, const FString& ConnectString)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "provider",
       "name": "UMultiplayerSessionSubsystem",
       "kind": "Subsystem",
-      "role": "Wraps provider session operations."
+      "role": "Wraps provider session operations.",
+      "members": [
+        {
+          "name": "OnCreateSessionComplete",
+          "type": "FOnCreateSessionCompleteBP",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnFindSessionsComplete",
+          "type": "FOnFindSessionsCompleteBP",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnFindFriendSessionComplete",
+          "type": "FOnFindFriendSessionCompleteBP",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnJoinSessionComplete",
+          "type": "FOnJoinSessionCompleteBP",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnDestroySessionComplete",
+          "type": "FOnDestroySessionCompleteBP",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnEndSessionComplete",
+          "type": "FOnEndSessionCompleteBP",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnUpdateSessionComplete",
+          "type": "FOnUpdateSessionCompleteBP",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnSessionUserInviteAccepted",
+          "type": "FOnSessionUserInviteAcceptedBP",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CreateSessionCompleteHandle",
+          "type": "FDelegateHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "FindSessionsCompleteHandle",
+          "type": "FDelegateHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "FindFriendSessionCompleteHandle",
+          "type": "FDelegateHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "JoinSessionCompleteHandle",
+          "type": "FDelegateHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DestroySessionCompleteHandle",
+          "type": "FDelegateHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "EndSessionCompleteHandle",
+          "type": "FDelegateHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UpdateSessionCompleteHandle",
+          "type": "FDelegateHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LastSessionSettings",
+          "type": "TSharedPtr<FOnlineSessionSettings>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LastSessionSearch",
+          "type": "TSharedPtr<FOnlineSessionSearch>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CachedFindSettings",
+          "type": "FMultiplayerFindSettings",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateSession(const FMultiplayerSessionSettingsData& Settings)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindSessions(const FMultiplayerFindSettings& Settings)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindFriendSession(const FUniqueNetId& Friend)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "JoinSession(const FOnlineSessionSearchResult& SessionToJoin)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DestroySession()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EndSession()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLastSessionSearchKeyword() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSessionInterface() const",
+          "type": "IOnlineSessionPtr",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleCreateSessionComplete(FName SessionName, bool bWasSuccessful)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandlePostLoadMapWithWorld(UWorld* World)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleFindSessionsComplete(bool bWasSuccessful)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleFindFriendSessionComplete(int32 LocalUserNum, bool bWasSuccessful, const TArray<FOnlineSessionSearchResult>& SearchResults)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleJoinSessionComplete(FName SessionName, EOnJoinSessionCompleteResult::Type Result)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleDestroySessionComplete(FName SessionName, bool bWasSuccessful)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleEndSessionComplete(FName SessionName, bool bWasSuccessful)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleUpdateSessionComplete(FName SessionName, bool bWasSuccessful)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleSessionUserInviteAccepted(const bool bWasSuccessful, const int32 LocalUserNum, FUniqueNetIdPtr LocalUserId, const FOnlineSessionSearchResult& SearchResult) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "config",
       "name": "UMultiplayerSessionsSettings",
       "kind": "Project settings",
-      "role": "Selects default asset and strategies."
+      "role": "Selects default asset and strategies.",
+      "members": [
+        {
+          "name": "DefaultSessionData",
+          "type": "TSoftObjectPtr<UMultiplayerSessionData>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "HostMap",
+          "type": "TSoftObjectPtr<UWorld>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SessionSettingsProviderClass",
+          "type": "TSubclassOf<UMultiplayerSessionSettingsProvider>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PostCreateHandlerClass",
+          "type": "TSubclassOf<UMultiplayerSessionPostCreateHandler>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "JoinTargetProviderClass",
+          "type": "TSubclassOf<UMultiplayerJoinTargetProvider>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PostJoinHandlerClass",
+          "type": "TSubclassOf<UMultiplayerSessionPostJoinHandler>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UMultiplayerSessionsSettings()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "asset",
       "name": "UMultiplayerSessionData",
       "kind": "Data asset",
-      "role": "Supplies host and discovery defaults."
+      "role": "Supplies host and discovery defaults.",
+      "members": [
+        {
+          "name": "SessionSettings",
+          "type": "FMultiplayerSessionSettingsData",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "FindSettings",
+          "type": "FMultiplayerFindSettings",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "host",
       "name": "UMultiplayerSessionSettingsProvider",
       "kind": "Strategy",
-      "role": "Resolves the settings for hosting."
+      "role": "Resolves the settings for hosting.",
+      "members": [
+        {
+          "name": "OnSessionSettingsReady",
+          "type": "FOnSessionSettingsReady",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RequestSessionSettings()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestSessionSettings_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDefaultSessionSettings(FMultiplayerSessionSettingsData& OutSettings) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CompleteSessionSettingsRequest(bool bWasSuccessful, const FMultiplayerSessionSettingsData& Settings)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "join",
       "name": "UMultiplayerJoinTargetProvider",
       "kind": "Strategy",
-      "role": "Resolves a join candidate."
+      "role": "Resolves a join candidate.",
+      "members": [
+        {
+          "name": "OnJoinTargetReady",
+          "type": "FOnJoinTargetReady",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SessionSubsystem",
+          "type": "TObjectPtr<UMultiplayerSessionSubsystem>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bRequestInProgress",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RequestJoinTarget(const FMultiplayerJoinTargetRequest& Request)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestJoinTarget_Implementation(const FMultiplayerJoinTargetRequest& Request)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginDestroy()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDefaultFindSettings(FMultiplayerFindSettings& OutSettings) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SearchForJoinTarget(const FMultiplayerFindSettings& FindSettings)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CompleteJoinTargetRequest(bool bWasSuccessful, EMultiplayerJoinResult Result, const FBlueprintSessionResult& JoinTarget)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SelectJoinTarget(const TArray<FBlueprintSessionResult>& FoundSessions, FBlueprintSessionResult& OutJoinTarget) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SelectJoinTarget_Implementation(const TArray<FBlueprintSessionResult>& FoundSessions, FBlueprintSessionResult& OutJoinTarget) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "HandleFindSessionsComplete(bool bWasSuccessful, int32 NumResults, const TArray<FBlueprintSessionResult>& FoundSessions)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindFromSessionSubsystem()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "posth",
       "name": "UMultiplayerSessionPostCreateHandler",
       "kind": "Strategy",
-      "role": "Requests listen travel by default."
+      "role": "Requests listen travel by default.",
+      "members": [
+        {
+          "name": "HandleSessionCreated(const FMultiplayerSessionSettingsData& SessionSettings)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HandleSessionCreated_Implementation(const FMultiplayerSessionSettingsData& SessionSettings)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "postj",
       "name": "UMultiplayerSessionPostJoinHandler",
       "kind": "Strategy",
-      "role": "Requests client travel by default."
+      "role": "Requests client travel by default.",
+      "members": [
+        {
+          "name": "HandleSessionJoined(const FBlueprintSessionResult& JoinedSession, const FString& ConnectString)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HandleSessionJoined_Implementation(const FBlueprintSessionResult& JoinedSession, const FString& ConnectString)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -94,5 +728,7 @@
       "postj",
       "owns"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": []
 }

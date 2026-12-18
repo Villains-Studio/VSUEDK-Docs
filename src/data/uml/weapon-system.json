@@ -1,1 +1,2791 @@
-{"kind":"class","caption":"Selected virtual-equipment runtime types. Montages, behavior policies and UI are documented individually on this page.","items":[{"id":"base","name":"AWeaponBase","kind":"Actor","role":"Equipment ownership and attack lifecycle."},{"id":"ranged","name":"AWeaponFirearm","kind":"Actor","role":"Ranged virtual behavior, reload and presentation."},{"id":"melee","name":"AWeaponMelee","kind":"Actor","role":"Close-range virtual behavior and hit windows."},{"id":"shoot","name":"UShooter","kind":"Component","role":"Owns indexed shooter behaviours."},{"id":"beh","name":"UShooterBehaviourBase","kind":"Runtime object","role":"Runs one configured use of the shooter."},{"id":"data","name":"UShootData","kind":"Data Asset","role":"Configures one behaviour and its shoot-mode templates."},{"id":"mag","name":"UMagazinesManager","kind":"Runtime object","role":"Owns magazines for the Shooter."},{"id":"reload","name":"UReloadManager","kind":"Runtime object","role":"Coordinates the virtual reload lifecycle."},{"id":"boxes","name":"UMeleeHitboxesManager","kind":"Component","role":"Owns active hitbox tracing workflow."}],"edges":[["ranged","extends","base","extends"],["melee","extends","base","extends"],["ranged","owns shooter","shoot","owns"],["ranged","owns reload coordinator","reload","owns"],["melee","owns hitbox manager","boxes","owns"],["shoot","owns behaviour instances","beh","owns"],["shoot","owns magazine manager","mag","owns"],["beh","uses configured data","data","uses"]]}
+{
+  "kind": "class",
+  "caption": "Selected virtual-equipment runtime types. Montages, behavior policies and UI are documented individually on this page.",
+  "items": [
+    {
+      "id": "base",
+      "name": "AWeaponBase",
+      "kind": "Actor",
+      "role": "Equipment ownership and attack lifecycle.",
+      "members": [
+        {
+          "name": "OnWeaponAttacked",
+          "type": "FOnWeaponAttackSuccess",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWeaponAttackFailed",
+          "type": "FOnWeaponAttackFailed",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWeaponAttackEnded",
+          "type": "FOnWeaponAttackEnded",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWeaponEquippedEvent",
+          "type": "FOnWeaponEquipped",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWeaponUnequippedEvent",
+          "type": "FOnWeaponUnequipped",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "WeaponData",
+          "type": "FWeaponData",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "WeaponRoot",
+          "type": "USceneComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "WeaponMesh",
+          "type": "USkeletalMeshComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Payload",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsEquipped",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsWeaponAttacking",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AWeaponBase()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(APawn* InOwner, UObject* InPayload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponMesh() const",
+          "type": "USkeletalMeshComponent*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Equip()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Unequip()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "WeaponAttack()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EndWeaponAttack()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetPayload(UObject* InPayload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetWeaponDamage(const float NewDamage)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponDamage() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPayload() const",
+          "type": "UObject*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsEquipped() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsWeaponAttacking() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponData() const",
+          "type": "FWeaponData",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMontagesManager() const",
+          "type": "UWeaponMontagesManagerBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeDeployWeaponAttack()",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "DeployWeaponAttack()",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnEndWeaponAttack()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnWeaponAttackSuccess()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnWeaponAttackFail()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnWeaponEquipped()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnWeaponUnequipped()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
+    },
+    {
+      "id": "ranged",
+      "name": "AWeaponFirearm",
+      "kind": "Actor",
+      "role": "Ranged virtual behavior, reload and presentation.",
+      "members": [
+        {
+          "name": "OnAimEnabled",
+          "type": "FOnAimEnabled",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAimDisabled",
+          "type": "FOnAimDisabled",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Shooter",
+          "type": "UShooter*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "FirearmMontagesManager",
+          "type": "UFirearmMontagesManager*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MainShootBarrel",
+          "type": "UShootBarrel*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "WeaponFirearmData",
+          "type": "FWeaponFirearmData",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "ReloadManager",
+          "type": "UReloadManager*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsAimingDownSight",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasReloadInsertedAmmo",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AimSpread",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultRecoilStrength",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AdsRecoilStrength",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AWeaponFirearm()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnConstruction(const FTransform& Transform)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(APawn* InOwner, UObject* InPayload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMontagesManager() const",
+          "type": "UWeaponMontagesManagerBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Shoot(const int32 BehaviourIndex)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EndShootSequence(const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsMagFull(const int32 BehaviourIndex) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsMagEmpty(const int32 BehaviourIndex) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddWeaponDynamicSpread(const float AddSpread, const float ChangeRate, const float RecoveryRate, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetCooldown(const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetSpread(const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetWeaponDamage(const float NewDamage)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDamage(const float NewDamage, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetWeaponFireRate(const float NewFireRate, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetWeaponMagazineSize(const int32 NewSize, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetWeaponMaxRange(const float NewRange, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetWeaponRecoilStrength(const float NewRecoilStrength, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetWeaponReloadTime(const float NewReloadTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetCurrentAmmo(const int32 NewAmmo, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetWeaponShootType(const EShootType NewShootType, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InstantSetSpread(const float InSpread, const bool bOverrideDefault, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetWeaponSpread(const float InSpread, const bool bOverrideDefault, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetShooterBehaviour(const int32 BehaviourIndex) const",
+          "type": "UShooterBehaviourBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponMagazine(const int32 MagazineIndex) const",
+          "type": "UMagazine*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponFirearmData() const",
+          "type": "FWeaponFirearmData",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetReloadManager() const",
+          "type": "UReloadManager*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponFireRate(const int32 BehaviourIndex) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponMagSize(const int32 BehaviourIndex) const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponMaxRange(const int32 BehaviourIndex) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponRecoilStrength(const int32 BehaviourIndex) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponReloadTime() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentAmmo(const int32 BehaviourIndex) const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetNeededAmmo(const int32 BehaviourIndex) const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponAmmoType(const int32 BehaviourIndex) const",
+          "type": "UAmmoTypeData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponShootType(const int32 BehaviourIndex) const",
+          "type": "EShootType",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponMaxSpread(const int32 BehaviourIndex) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDefaultSpread(const int32 BehaviourIndex) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWeaponSpread(const int32 BehaviourIndex) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetToDefaultShootType(const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Reload(const FReloadRequest& Request) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FullReload(const EReloadMode ReloadMode) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InterruptReload(const float CharacterBlendOutTime, const float WeaponBlendOutTime) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAim(const bool bIsEnabled, const int32 BehaviourIndex)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsAiming() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsReloading() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CanShoot()",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeDeployWeaponAttack()",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnEndWeaponAttack_Implementation()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EnableAim(int32 BehaviourIndex)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "DisableAim(int32 BehaviourIndex)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "CanReload() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnEnableAim()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDisableAim()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBehaviourEnable(UShooterBehaviourBase* Behaviour)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBehaviourDisable(UShooterBehaviourBase* Behaviour)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBehaviourShootSuccess(UShooterBehaviourBase* Behaviour, UShootBarrel* ShootBarrel, int32 ShotIndex)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBehaviourShootFail(UShooterBehaviourBase* Behaviour, EShootFailReason FailReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBehaviourShootSequenceEnd(UShooterBehaviourBase* Behaviour)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBehaviourAmmoChange(UShooterBehaviourBase* Behaviour, UMagazine* Magazine, int32 CurrentAmmo, int32 MagSize)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBehaviourRefill(UShooterBehaviourBase* Behaviour, UMagazine* Magazine, int32 CurrentAmmo, int32 RefilledAmmo, int32 RemainingAmmo)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBehaviourFull(UShooterBehaviourBase* Behaviour, UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBehaviourEmpty(UShooterBehaviourBase* Behaviour, UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnMagazineRefill(const UObject* MagInstigator, const UMagazine* Magazine, int32 CurrentAmmo, int32 RefilledAmmo, int32 RemainingAmmo)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnMagazineAmmoChange(const UObject* MagInstigator, const UMagazine* Magazine, int32 CurrentAmmo, int32 MagSize)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnMagazineFull(const UObject* MagInstigator, const UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnMagazineEmpty(const UObject* MagInstigator, const UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnReloadStart(const FReloadRequest& Request)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnReloadEnd(const FReloadRequest& Request, bool bInterrupted)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnReloadInsertAmmo(UShooterBehaviourBase* Behaviour, int32 InsertedAmmo, int32 RemainingAmmo)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "BindEvents()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindEvents()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetAimSpreadModifier(const int32 BehaviourIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetAimRecoilModifier(const int32 BehaviourIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ResetAimWeaponRecoil(const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ResetAimWeaponSpread(const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AttachBarrelToSocket() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
+    },
+    {
+      "id": "melee",
+      "name": "AWeaponMelee",
+      "kind": "Actor",
+      "role": "Close-range virtual behavior and hit windows.",
+      "members": [
+        {
+          "name": "OnWeaponComboStart",
+          "type": "FOnWeaponComboStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWeaponComboEnd",
+          "type": "FOnWeaponComboEnded",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWeaponAttackStart",
+          "type": "FOnWeaponAttackStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWeaponAttackPreHit",
+          "type": "FOnWeaponAttackHit",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWeaponAttackHit",
+          "type": "FOnWeaponAttackHit",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWeaponAttackInterrupt",
+          "type": "FOnWeaponAttackInterrupted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MeleeHitboxesManager",
+          "type": "UMeleeHitboxesManager*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MeleeMontagesManager",
+          "type": "UMeleeMontagesManager*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "WeaponMeleeData",
+          "type": "FWeaponMeleeData",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsBlockActive",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ActorsCurrentlyInHitbox",
+          "type": "TSet<AActor*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AWeaponMelee()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMontagesManager() const",
+          "type": "UWeaponMontagesManagerBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsWeaponAttacking() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsWeaponBlocking() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanDefend() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartDefense() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopDefense()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EnableDamageHitbox() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DisableDamageHitbox() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetBlockActive(const bool bActive)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentAttack() const",
+          "type": "UWeaponMeleeAttackData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAttackSpeedMultiplier(const float NewMultiplier) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDefenseSpeedMultiplier(const float NewMultiplier) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetInterruptSpeedMultiplier(const float NewMultiplier) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAttackSpeedMultiplier() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDefenseSpeedMultiplier() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetInterruptSpeedMultiplier() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CallComboStartedEvent(UWeaponMeleeAttackData* AttackData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CallComboEndedEvent(UWeaponMeleeAttackData* AttackData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CallAttackStartedEvent(UWeaponMeleeAttackData* AttackData, int32 AttackIndex)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CallPreHitEvent(UMeleeHitbox* Hitbox, const FHitResult& HitResult, float Damage)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CallHitEvent(UMeleeHitbox* Hitbox, const FHitResult& HitResult, float Damage)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CallInterruptEvent(UMeleeHitbox* Hitbox, const FHitResult& HitResult)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeDeployWeaponAttack()",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnComboStarted(UWeaponMeleeAttackData* AttackData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnComboEnded(UWeaponMeleeAttackData* AttackData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnAttackStarted(UWeaponMeleeAttackData* AttackData, int32 AttackIndex)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnAttackPreHit(UMeleeHitbox* Hitbox, FHitResult HitResult, float Damage)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnAttackHit(UMeleeHitbox* Hitbox, FHitResult HitResult, float Damage)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnAttackInterrupted(UMeleeHitbox* Hitbox, FHitResult HitResult)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
+    },
+    {
+      "id": "shoot",
+      "name": "UShooter",
+      "kind": "Component",
+      "role": "Owns indexed shooter behaviours.",
+      "members": [
+        {
+          "name": "OnBehaviourEnabled",
+          "type": "FOnBehaviourEnabled",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourDisabled",
+          "type": "FOnBehaviourDisabled",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourShootSuccess",
+          "type": "FOnBehaviourShootSuccess",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourShootFail",
+          "type": "FOnBehaviourShootFail",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourShootSequenceEnded",
+          "type": "FOnEndShootSequence",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourAmmoChanged",
+          "type": "FOnBehaviourAmmoChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourRefilled",
+          "type": "FOnBehaviourRefilled",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourFull",
+          "type": "FOnBehaviourFull",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourEmpty",
+          "type": "FOnBehaviourEmpty",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnMagazineRefilled",
+          "type": "FOnMagazineRefilled",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnMagazineAmmoChanged",
+          "type": "FOnMagazineAmmoChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnMagazineFull",
+          "type": "FOnMagazineFull",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnMagazineEmpty",
+          "type": "FOnMagazineEmpty",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoInitialize",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bCanShootInParallel",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ShooterBehaviours",
+          "type": "TArray<UShooterBehaviourBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MagazinesManager",
+          "type": "UMagazinesManager*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UShooter()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(APawn* InOwner)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetupShootBarrel(UShootBarrel* InShootBarrel, const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Shoot(const int32 BehaviourIndex) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShootAll() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EndShootSequence(const int32 BehaviourIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EnableAllBehaviours() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DisableAllBehaviours() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetShooterBehaviour(const int32 BehaviourIndex) const",
+          "type": "UShooterBehaviourBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMagazine(const int32 MagazineIndex) const",
+          "type": "UMagazine*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsAnyBehaviourShooting(const int32 IgnoreBehaviourIndex) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "AutoInit()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BindEvents() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindEvents() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TickBehaviours(const float DeltaTime) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallBehaviourEnabledEvent(UShooterBehaviourBase* Behaviour)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallBehaviourDisabledEvent(UShooterBehaviourBase* Behaviour)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallBehaviourShootSuccessEvent(UShooterBehaviourBase* Behaviour, UShootBarrel* ShootBarrel, int32 ShotIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallBehaviourShootFailEvent(UShooterBehaviourBase* Behaviour, EShootFailReason FailReason)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallBehaviourShootSequenceEndedEvent(UShooterBehaviourBase* Behaviour)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallBehaviourAmmoChangedEvent(UShooterBehaviourBase* Behaviour, UMagazine* Magazine, int32 CurrentAmmo, int32 MagSize)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallBehaviourRefilledEvent(UShooterBehaviourBase* Behaviour, UMagazine* Magazine, int32 CurrentAmmo, int32 RefilledAmmo, int32 RemainingAmmo)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallBehaviourFullEvent(UShooterBehaviourBase* Behaviour, UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallBehaviourEmptyEvent(UShooterBehaviourBase* Behaviour, UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallMagazineRefilledEvent(const UObject* Instigator, const UMagazine* Magazine, int32 CurrentAmmo, int32 RefilledAmmo, int32 RemainingAmmo)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallMagazineAmmoChangedEvent(const UObject* Instigator, const UMagazine* Magazine, int32 CurrentAmmo, int32 MagSize)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallMagazineFullEvent(const UObject* Instigator, const UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallMagazineEmptyEvent(const UObject* Instigator, const UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    },
+    {
+      "id": "beh",
+      "name": "UShooterBehaviourBase",
+      "kind": "Runtime object",
+      "role": "Runs one configured use of the shooter.",
+      "members": [
+        {
+          "name": "OnBehaviourEnabled",
+          "type": "FOnBehaviourEnabled",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourDisabled",
+          "type": "FOnBehaviourDisabled",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourShootSuccess",
+          "type": "FOnBehaviourShootSuccess",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourShootFail",
+          "type": "FOnBehaviourShootFail",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourShootSequenceEnded",
+          "type": "FOnEndShootSequence",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourAmmoChanged",
+          "type": "FOnBehaviourAmmoChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourRefilled",
+          "type": "FOnBehaviourRefilled",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourFull",
+          "type": "FOnBehaviourFull",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnBehaviourEmpty",
+          "type": "FOnBehaviourEmpty",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bUseDirectionToTarget",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ShootData",
+          "type": "UShootData*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Shooter",
+          "type": "UShooter*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Owner",
+          "type": "APawn*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "ShootPoints",
+          "type": "TArray<UShootPoint*>",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "CooldownHandler",
+          "type": "UCooldownHandler*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RecoilHandler",
+          "type": "URecoilHandler*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SpreadHandler",
+          "type": "USpreadHandler*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ShootModesHandler",
+          "type": "UShootModesHandler*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ShootBarrel",
+          "type": "UShootBarrel*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentShootPointIndex",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsBehaviourActive",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentDamage",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentFireRate",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentMaxRange",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentRecoilStrength",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentDefaultSpread",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bCurrentInfiniteAmmo",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentShootType",
+          "type": "EShootType",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentMagazineIndex",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UShooter* InShooter)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetupShootBarrel(UShootBarrel* InShootBarrel)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateHandlers()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetOwner(APawn* InOwner)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetBehaviourEnabled(const bool bEnabled)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EnableBehaviour()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DisableBehaviour()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Shoot()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EndShootSequence() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetSpread(const float ChangeRate) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RefillMagazine(const int32 Ammo, int32& OutRemainingAmmo)",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RefillAllMagazine()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RefillWithAmmoType(UAmmoTypeData* AmmoType, const int32 Ammo, int32& OutRemainingAmmo)",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddDynamicSpread(const float AddSpread, const float ChangeRate, const float RecoveryRate) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetShootParams(const float NewDamage, const float NewFireRate, const float NewRange, const int32 NewMagSize, const int32 NewRecoilStrength, const float NewDefaultSpread)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDamage(const float NewDamage)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetFireRate(const float NewFireRate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetMaxRange(const float NewRange)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetMagSize(const int32 NewMagSize) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetRecoilStrength(const float NewRecoilStrength)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InstantSetSpread(const float InSpread, const bool bOverrideDefault) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetSpread(const float NewSpread, const float NewSpreadChangeRate, const bool bOverrideDefault) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDefaultSpread(const float NewDefaultSpread)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetInfiniteAmmo(const bool bEnabled)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeShootType(const EShootType NewShootType)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeMagazine(const int32 NewMagazineIndex)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeShootMode(const int32 NewShootModeIndex) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsBehaviourActive() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsShooting() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsMagazineEmpty() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsMagazineFull() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UsesAmmoOfType(const UAmmoTypeData* InAmmoType) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasInfiniteAmmo() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasEnoughAmmoToShoot() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetShooter() const",
+          "type": "UShooter*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwner() const",
+          "type": "APawn*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDamage() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetFireRate() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMaxRange() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMagazineSize() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMagazineCurrentAmmo() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRecoilStrength() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSpread() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDefaultSpread() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetReloadMontageIndex(int32& OutIndex) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetShootSuccessMontageIndex(int32& OutIndex, const int32 ShotIndex) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetShootFailMontageIndex(int32& OutIndex, const EShootFailReason FailReason) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetShootBarrel() const",
+          "type": "UShootBarrel*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetShootType() const",
+          "type": "EShootType",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRelatedMagazine() const",
+          "type": "UMagazine*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetShootModeIndex() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetShootMode() const",
+          "type": "UShootModeBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSightTraceChannel() const",
+          "type": "TEnumAsByte<ECollisionChannel>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDamageTypeClass() const",
+          "type": "TSubclassOf<UDamageType>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetShootHandledRequestsCount() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCooldownHandler() const",
+          "type": "UCooldownHandler*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRecoilHandler() const",
+          "type": "URecoilHandler*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSpreadHandler() const",
+          "type": "USpreadHandler*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetAll()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetCooldown() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetDamage()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetFireRate()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetMaxRange()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetRecoilStrength()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetDefaultSpread()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetInfiniteAmmo()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetShootType()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetMagazine()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DeployShootOfType()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetCameraPoints(FVector& OutStartPoint, FVector& OutEndPoint, FVector& OutHitPoint, FRotator& OutRotation, FVector StartPointOffset) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "IsInLineOfSight(const FVector& StartPoint, const FVector& TargetPoint, const float Tolerance) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "DeployShoot(UShootPoint* ShootPoint) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ShootSuccess(const int32 RequestIndex)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ShootFail(const EShootFailReason FailReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnTickBehaviour(const float DeltaTime)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnEnabled()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDisabled()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetShooterTargetLocation() const",
+          "type": "FVector",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetReloadMontageIndex(const UWeaponShootData* WeaponShootData) const",
+          "type": "int32",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetShootSuccessMontageIndex(const UWeaponShootData* WeaponShootData, const int32 ShotIndex) const",
+          "type": "int32",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetShootFailMontageIndex(const UWeaponShootData* WeaponShootData, const EShootFailReason FailReason) const",
+          "type": "int32",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDeployShoot(UShootPoint* ShootPoint, const FVector& TargetLocation, const FVector& DirectionToTarget, const FVector& ShootDirection) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnShootSequenceEnd()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnShootSuccess(const UShootBarrel* OutShootBarrel)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnShootFail(const EShootFailReason FailReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetShootCondition(UShootBarrel* OutShootBarrel) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnAmmoChange(UMagazine* Magazine, int32 CurrentAmmo, int32 MagSize)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnRefill(UMagazine* Magazine, int32 CurrentAmmo, int32 RefilledAmmo, int32 RemainingAmmo)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnFull(UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnEmpty(UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "TickBehaviour(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TickHandlers(const float DeltaTime) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleSimultaneousShoot()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleSequentialShoot()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NextShootPointIndex()",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TryConsumeAmmoForShoot()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallEnableEvent()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallDisableEvent()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallShootSequenceEndEvent()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallShootSuccessEvent(const int32 RequestIndex)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallShootFailEvent(EShootFailReason FailReason)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallAmmoChangeEvent(const UObject* Instigator, const UMagazine* Magazine, int32 CurrentAmmo, int32 MagSize)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallRefillEvent(const UObject* Instigator, const UMagazine* Magazine, int32 CurrentAmmo, int32 RefilledAmmo, int32 RemainingAmmo)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallFullEvent(const UObject* Instigator, const UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CallEmptyEvent(const UObject* Instigator, const UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BindMagazineEvents(UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindMagazineEvents(UMagazine* Magazine)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnHandleShootRequest(int32 RequestIndex, UShootModeBase* ShootMode, bool bDeployShoot, bool bSuccess)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "UShootData",
+      "kind": "Data Asset",
+      "role": "Configures one behaviour and its shoot-mode templates.",
+      "members": [
+        {
+          "name": "bHasInfiniteAmmo",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SightTraceChannel",
+          "type": "TEnumAsByte<ECollisionChannel>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DamageTypeClass",
+          "type": "TSubclassOf<UDamageType>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AmmoToConsumePerShot",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MagazineIndex",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Damage",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "FireRate",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ShootType",
+          "type": "EShootType",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MaxRange",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ShootModes",
+          "type": "TArray<UShootModeBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bHasRecoil",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RecoilStrength",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RecoilDuration",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RecoilCurve",
+          "type": "UCurveVector*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bHasSpread",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MaxSpread",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultSpread",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SpreadChangeRate",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SpreadRecoveryRate",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SpreadCurve",
+          "type": "UCurveFloat*",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "mag",
+      "name": "UMagazinesManager",
+      "kind": "Runtime object",
+      "role": "Owns magazines for the Shooter.",
+      "members": [
+        {
+          "name": "Magazines",
+          "type": "TArray<UMagazine*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Shooter",
+          "type": "UShooter*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UShooter* InShooter)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMagazine(const int32 Index) const",
+          "type": "UMagazine*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasMagazineOfIndex(const int32 Index) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "reload",
+      "name": "UReloadManager",
+      "kind": "Runtime object",
+      "role": "Coordinates the virtual reload lifecycle.",
+      "members": [
+        {
+          "name": "OnReloadStarted",
+          "type": "FOnReloadStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnReloadEnded",
+          "type": "FOnReloadEnded",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnReloadInsertedAmmo",
+          "type": "FOnReloadInsertedAmmo",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "WeaponFirearm",
+          "type": "AWeaponFirearm*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "FirearmMontageManager",
+          "type": "UFirearmMontagesManager*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentReloadEventData",
+          "type": "FReloadEventData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentReloadIndex",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsReloading",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(AWeaponFirearm* InWeaponFirearm)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestReload(const FReloadRequest& Request)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestFullReload(const EReloadMode ReloadMode)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InterruptReload(const float CharacterBlendOutTime, const float WeaponBlendOutTime) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InsertAmmoInBehaviourOfIndex(const int32 BehaviourIndex)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InsertAmmoInBehaviour(UShooterBehaviourBase* Behaviour)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsReloading() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetReloadEventData() const",
+          "type": "const FReloadEventData&",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartReloadEvent(const FReloadRequest& Request)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EndReloadEvent(const bool bInterrupted)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TryInstantReload(const FReloadRequest& Request, UShooterBehaviourBase* Behaviour)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TryStartReloadMontageOfBehaviourIndex(const int32 BehaviourIndex) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FindReloadableBehaviourIndex(const FReloadRequest& Request) const",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateFullReloadRequest(const EReloadMode ReloadMode) const",
+          "type": "FReloadRequest",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateReloadEvent(const FReloadRequest& Request)",
+          "type": "FReloadEventData",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ListenReloadEndedEvent() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StopListeningReloadEndedEvent()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FillRemainingMagazines()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnParallelReloadEnded(const FWeaponMontageData& WeaponMontageData, int32 MontageIndex, bool bInterrupted)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnSequentialReloadEnded(const FWeaponMontageData& WeaponMontageData, int32 MontageIndex, bool bInterrupted)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnReloadMontageEnded(const FWeaponMontageData& WeaponMontageData, int32 MontageIndex, bool bInterrupted)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "boxes",
+      "name": "UMeleeHitboxesManager",
+      "kind": "Component",
+      "role": "Owns active hitbox tracing workflow.",
+      "members": [
+        {
+          "name": "MeleeHitboxes",
+          "type": "TArray<UMeleeHitbox*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ActorsCurrentlyInside",
+          "type": "TSet<AActor*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ActorsHitCounts",
+          "type": "TMap<AActor*, int32>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WeaponMelee",
+          "type": "AWeaponMelee*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsTracingHitboxes",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TraceTimer",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UMeleeHitboxesManager()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(AWeaponMelee* InWeaponMelee)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetTracingHitboxes(bool bEnableTrace)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TraceDamageHitbox()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleHitActors(TMap<UMeleeHitbox*, TArray<FHitResult>> HitboxesHitResults)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CheckInterruptCollisions(TMap<UMeleeHitbox*, TArray<FHitResult>> HitboxesHitResults) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearHitActors()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StartTraceTimer(float IntervalSeconds)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StopTraceTimer()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnTraceTimerTick()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    }
+  ],
+  "edges": [
+    [
+      "ranged",
+      "extends",
+      "base",
+      "extends"
+    ],
+    [
+      "melee",
+      "extends",
+      "base",
+      "extends"
+    ],
+    [
+      "ranged",
+      "owns shooter",
+      "shoot",
+      "owns"
+    ],
+    [
+      "ranged",
+      "owns reload coordinator",
+      "reload",
+      "owns"
+    ],
+    [
+      "melee",
+      "owns hitbox manager",
+      "boxes",
+      "owns"
+    ],
+    [
+      "shoot",
+      "owns behaviour instances",
+      "beh",
+      "owns"
+    ],
+    [
+      "shoot",
+      "owns magazine manager",
+      "mag",
+      "owns"
+    ],
+    [
+      "beh",
+      "uses configured data",
+      "data",
+      "uses"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "AProjectileBase",
+      "category": "actor"
+    },
+    {
+      "name": "AProjectileBullet",
+      "category": "actor"
+    },
+    {
+      "name": "AProjectileExplosive",
+      "category": "actor"
+    },
+    {
+      "name": "AProjectileGrenade",
+      "category": "actor"
+    },
+    {
+      "name": "AThrowableBase",
+      "category": "actor"
+    },
+    {
+      "name": "AThrowableGrenade",
+      "category": "actor"
+    },
+    {
+      "name": "AWeaponBase",
+      "category": "actor",
+      "role": "Equipment ownership and attack lifecycle."
+    },
+    {
+      "name": "AWeaponFirearm",
+      "category": "actor",
+      "role": "Ranged virtual behavior, reload and presentation."
+    },
+    {
+      "name": "AWeaponMelee",
+      "category": "actor",
+      "role": "Close-range virtual behavior and hit windows."
+    },
+    {
+      "name": "UFirearmMontagesManager",
+      "category": "component"
+    },
+    {
+      "name": "UMeleeHitbox",
+      "category": "component"
+    },
+    {
+      "name": "UMeleeHitboxesManager",
+      "category": "component",
+      "role": "Owns active hitbox tracing workflow."
+    },
+    {
+      "name": "UMeleeMontagesManager",
+      "category": "component"
+    },
+    {
+      "name": "UShootBarrel",
+      "category": "component"
+    },
+    {
+      "name": "UShooter",
+      "category": "component",
+      "role": "Owns indexed shooter behaviours."
+    },
+    {
+      "name": "UShootPoint",
+      "category": "component"
+    },
+    {
+      "name": "UThrower",
+      "category": "component"
+    },
+    {
+      "name": "UWeaponCrosshairComponent",
+      "category": "component"
+    },
+    {
+      "name": "UWeaponMontagesManagerBase",
+      "category": "component"
+    }
+  ]
+}

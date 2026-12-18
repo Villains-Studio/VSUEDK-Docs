@@ -1,4 +1,5 @@
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/steam-achievements-system.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -8,7 +9,9 @@ import blueprintNodes from "@site/src/data/blueprints/steam-achievements-system.
 
 Send achievement progress from gameplay to the Steam Online Subsystem. The wrapper queues write requests and includes an offline local-save path; it does not define achievements in Steamworks, grant DLC, or prove that a successfully queued request reached Steam.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

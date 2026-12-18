@@ -17,3 +17,28 @@
 .types li, .edges li { overflow-wrap: anywhere; }
 .types span { display: block; color: var(--v-secondary); }
 .edges { margin: 0; padding-inline-start: 1.4rem; }
+.pick { cursor:pointer; outline:none; }
+.pick:hover .box, .pick:focus-visible .box, .pick[data-selected='true'] .box { stroke-width:2.55; }
+.pick:focus-visible .box { stroke:var(--ifm-font-color-base); }
+.canvas[data-blueprint='true'] { --v-surface:#202226; --v-accent:#a9d8ff; background-color:#181a1d; background-image:linear-gradient(#292c31 1px,transparent 1px),linear-gradient(90deg,#292c31 1px,transparent 1px); background-size:18px 18px; }
+.canvas[data-blueprint='true'] .name, .canvas[data-blueprint='true'] .stereotype { fill:#edf3f9; }
+.blueprintHeader { fill:#214c70; }
+[data-node-kind='pure'] .blueprintHeader,[data-node-kind='variable'] .blueprintHeader { fill:#24543b; }
+[data-node-kind='entry'] .blueprintHeader,[data-node-kind='return'] .blueprintHeader { fill:#6c303c; }
+.help { color:var(--v-secondary); }
+.itemChoice { background:var(--v-surface); border:1px solid var(--v-border); color:var(--ifm-font-color-base); padding:.3rem .44rem; text-align:left; font:inherit; width:100%; cursor:pointer; overflow-wrap:anywhere; }
+.itemChoice:hover,.itemChoice[aria-expanded='true'] { border-color:var(--v-accent); }
+.itemChoice:focus-visible { outline:2px solid var(--v-accent); outline-offset:2px; }
+.inspector { border:1px solid var(--v-accent); padding:.65rem .8rem; margin:.8rem 0; scroll-margin-block:5rem; overflow-wrap:anywhere; }
+.inspector h3 { margin:0 0 .45rem; }
+.inspector h4 { margin:.6rem 0 .3rem; }
+.inspector h4 small { color:var(--v-secondary); font-weight:normal; }
+.inspector ul { margin-block:.3rem; }
+.members { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:.8rem; }
+.compartment ul { padding:0; list-style:none; }
+.compartment li { display:flex; gap:.4rem; align-items:flex-start; margin:.3rem 0; }
+.compartment code,.compartment small { overflow-wrap:anywhere; }
+.compartment li small { display:block; color:var(--v-secondary); }
+.access { min-width:.8rem; text-align:center; font-weight:750; }
+.compartmentLine { stroke:var(--v-accent); stroke-width:.55; }
+.memberCount { fill:var(--v-secondary); font:10px var(--ifm-font-family-monospace); }

@@ -1,1 +1,521 @@
-{"kind":"class","caption":"Damage application and receiver processing are separate. The Local Player subsystem serves feedback only.","items":[{"id":"util","name":"UHitDetectionUtility","kind":"Function library","role":"Applies Unreal damage events."},{"id":"manager","name":"UHitBoxManager","kind":"Component","role":"Receives and processes game damage."},{"id":"bones","name":"UHitBoxBonesData","kind":"Data Asset","role":"Configures skeletal-bone processing."},{"id":"proc","name":"UDamageProcessor","kind":"Extension class","role":"Transforms virtual damage values."},{"id":"iface","name":"IHitZone","kind":"Interface","role":"Exposes the zone handler."},{"id":"zone","name":"UHitZoneSphere","kind":"Component","role":"One supplied shape implementing the zone interface."},{"id":"handler","name":"UHitZoneHandler","kind":"Runtime object","role":"Filters and processes hits on one zone."},{"id":"sys","name":"UHitDetectionSubsystem","kind":"Local Player subsystem","role":"Publishes player hit feedback."}],"edges":[["manager","reads","bones","uses"],["manager","uses processors","proc","uses"],["manager","discovers","iface","uses"],["zone","implements","iface","implements"],["zone","owns","handler","owns"],["handler","owns zone processors","proc","owns"],["manager","notifies where present","sys","uses"]]}
+{
+  "kind": "class",
+  "caption": "Damage application and receiver processing are separate. The Local Player subsystem serves feedback only.",
+  "items": [
+    {
+      "id": "util",
+      "name": "UHitDetectionUtility",
+      "kind": "Function library",
+      "role": "Applies Unreal damage events.",
+      "members": [
+        {
+          "name": "ApplyDamage(AActor* DamagedActor, const float Damage, const TSubclassOf<UDamageType> DamageType, AController* InstigatedBy, AActor* DamageCauser, const bool bServerOnly)",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyPointDamage(AActor* DamagedActor, const float Damage, const FHitResult& HitInfo, const FVector& HitFromDirection, const TSubclassOf<UDamageType> DamageType, AController* InstigatedBy, AActor* DamageCauser, const bool bServerOnly)",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsServer(const UWorld* World)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "manager",
+      "name": "UHitBoxManager",
+      "kind": "Component",
+      "role": "Receives and processes game damage.",
+      "members": [
+        {
+          "name": "OnHitBoxAnyDamage",
+          "type": "FOnHitBoxAnyDamage",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnHitBoxPointDamage",
+          "type": "FOnHitBoxPointDamage",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnHitBoxRadialDamage",
+          "type": "FOnHitBoxRadialDamage",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bUseHitBoxPerBones",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "HitBoxBonesData",
+          "type": "UHitBoxBonesData*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bNotifyPerformHit",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ReceiveDamageCooldown",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "GenericDamageProcessors",
+          "type": "TArray<UDamageProcessor*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "HitDetectionSubsystem",
+          "type": "UHitDetectionSubsystem*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RecentlyDamageInstigators",
+          "type": "TSet<TWeakObjectPtr<AActor>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasRecentlyReceivedDamage",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Timer",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AnyDamageEventData",
+          "type": "FDamageEventData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PointDamageEventData",
+          "type": "FDamageEventData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RadialDamageEventData",
+          "type": "FDamageEventData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UHitBoxManager()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasHitBoxPerBones() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanReceiveDamage() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessGenericRadialDamage(AActor* DamagedActor, float& Damage, const class UDamageType* DamageType, const FVector& Origin, const FHitResult& HitInfo, class AController* InstigatedBy, AActor* DamageCauser) const",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessRadialDamage(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, FVector Origin, const FHitResult& HitInfo, class AController* InstigatedBy, AActor* DamageCauser) const",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterHitZones()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StartReceiveDamageCooldown()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EndReceiveDamageCooldown()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyDamages()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyPerformHit(AController* InstigatedBy, AActor* DamageCauser, const FVector& HitLocation, const FVector& HitNormal, const FName& BoneName, float TotalDamage, float BaseDamage) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnTakeAnyDamage(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, class AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnTakePointDamage(AActor* DamagedActor, float Damage, class AController* InstigatedBy, FVector HitLocation, class UPrimitiveComponent* FHitComponent, FName BoneName, FVector HitFromDirection, const class UDamageType* DamageType, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnTakeRadialDamage(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, FVector Origin, const FHitResult& HitInfo, class AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnZoneHitPointDamage(float BaseDamage, float TotalDamage, FVector HitLocation, FVector HitFromDirection, FName BoneName, const class UDamageType* DamageType, AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnZoneHitRadialDamage(float BaseDamage, float TotalDamage, const class UDamageType* DamageType, FVector Origin, const FHitResult& HitInfo, AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    },
+    {
+      "id": "bones",
+      "name": "UHitBoxBonesData",
+      "kind": "Data Asset",
+      "role": "Configures skeletal-bone processing.",
+      "members": [
+        {
+          "name": "PhysicsAsset",
+          "type": "UPhysicsAsset*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DamageProcessorsPerBone",
+          "type": "TMap<FName, FBoneDamageProcessorData>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PostEditChangeProperty(struct FPropertyChangedEvent& PropertyChangedEvent)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "proc",
+      "name": "UDamageProcessor",
+      "kind": "Extension class",
+      "role": "Transforms virtual damage values.",
+      "members": [
+        {
+          "name": "ProcessAnyDamage(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, class AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessPointDamage(AActor* DamagedActor, float Damage, class AController* InstigatedBy, FVector HitLocation, class UPrimitiveComponent* FHitComponent, FName BoneName, FVector Direction, const class UDamageType* DamageType, AActor* DamageCauser)",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessRadialDamage(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, FVector Origin, const FHitResult& HitInfo, class AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "iface",
+      "name": "IHitZone",
+      "kind": "Interface",
+      "role": "Exposes the zone handler.",
+      "members": [
+        {
+          "name": "GetHitZoneHandler() const",
+          "type": "UHitZoneHandler*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "zone",
+      "name": "UHitZoneSphere",
+      "kind": "Component",
+      "role": "One supplied shape implementing the zone interface.",
+      "members": [
+        {
+          "name": "HitZoneHandler",
+          "type": "UHitZoneHandler*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UHitZoneSphere()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetHitZoneHandler_Implementation() const",
+          "type": "UHitZoneHandler*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    },
+    {
+      "id": "handler",
+      "name": "UHitZoneHandler",
+      "kind": "Runtime object",
+      "role": "Filters and processes hits on one zone.",
+      "members": [
+        {
+          "name": "OnZoneHitPointDamage",
+          "type": "FOnZoneHitPointDamage",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnZoneHitRadialDamage",
+          "type": "FOnZoneHitRadialDamage",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bReceiveRadialDamage",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DamageProcessors",
+          "type": "TArray<UDamageProcessor*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Multiplier",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BoneRedirectorMode",
+          "type": "EHitZoneRedirectorMode",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BoneRedirector",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Owner",
+          "type": "AActor*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "HitBox",
+          "type": "UPrimitiveComponent*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(AActor* InOwner, UPrimitiveComponent* InHitBox)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnTakePointDamage(AActor* DamagedActor, float Damage, class AController* InstigatedBy, FVector HitLocation, class UPrimitiveComponent* FHitComponent, FName BoneName, FVector Direction, const class UDamageType* DamageType, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnTakeRadialDamage(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, FVector Origin, const FHitResult& HitInfo, class AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetBoneName() const",
+          "type": "FName",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessPointDamage(AActor* DamagedActor, float Damage, class AController* InstigatedBy, FVector HitLocation, class UPrimitiveComponent* FHitComponent, FName BoneName, FVector Direction, const class UDamageType* DamageType, AActor* DamageCauser)",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessRadialDamage(AActor* DamagedActor, float Damage, const class UDamageType* DamageType, FVector Origin, const FHitResult& HitInfo, class AController* InstigatedBy, AActor* DamageCauser)",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "sys",
+      "name": "UHitDetectionSubsystem",
+      "kind": "Local Player subsystem",
+      "role": "Publishes player hit feedback.",
+      "members": [
+        {
+          "name": "OnPlayerPerformedHit",
+          "type": "FHitDetectionDelegate",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CallForHit(AController* InstigatedBy, AActor* DamagedActor, AActor* DamageCauser, const FVector& HitLocation, const FVector& HitNormal, const FName& BoneName, float DamageMultiplier, float TotalDamage, float BaseDamage) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "manager",
+      "reads",
+      "bones",
+      "uses"
+    ],
+    [
+      "manager",
+      "uses processors",
+      "proc",
+      "uses"
+    ],
+    [
+      "manager",
+      "discovers",
+      "iface",
+      "uses"
+    ],
+    [
+      "zone",
+      "implements",
+      "iface",
+      "implements"
+    ],
+    [
+      "zone",
+      "owns",
+      "handler",
+      "owns"
+    ],
+    [
+      "handler",
+      "owns zone processors",
+      "proc",
+      "owns"
+    ],
+    [
+      "manager",
+      "notifies where present",
+      "sys",
+      "uses"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "UHitBoxManager",
+      "category": "component",
+      "role": "Receives and processes game damage."
+    },
+    {
+      "name": "UHitZoneBox",
+      "category": "component"
+    },
+    {
+      "name": "UHitZoneCapsule",
+      "category": "component"
+    },
+    {
+      "name": "UHitZoneSphere",
+      "category": "component",
+      "role": "One supplied shape implementing the zone interface."
+    }
+  ]
+}

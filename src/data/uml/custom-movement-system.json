@@ -1,1 +1,535 @@
-{"kind":"class","caption":"The framework Character substitutes its movement subobject. The optional rail actor supplies the spline, not a second movement component.","items":[{"id":"char","name":"AGvCharacter","kind":"Character","role":"Gameplay host of custom movement."},{"id":"move","name":"UGvCharacterMovementComponent","kind":"Movement component","role":"Runs wall and rail modes and coyote eligibility."},{"id":"base","name":"UCharacterMovementComponent","kind":"Engine component","role":"Base movement and mode infrastructure."},{"id":"rail","name":"AGrindableRail","kind":"Actor","role":"Builds rail meshes and can trigger grind entry."},{"id":"spline","name":"USplineComponent","kind":"Engine component","role":"Geometry used for rail motion."}],"edges":[["char","owns movement subobject","move","owns"],["move","extends","base","extends"],["rail","owns","spline","owns"],["rail","can request grind from","move","uses"],["move","uses supplied rail route","spline","uses"]]}
+{
+  "kind": "class",
+  "caption": "The framework Character substitutes its movement subobject. The optional rail actor supplies the spline, not a second movement component.",
+  "items": [
+    {
+      "id": "char",
+      "name": "AGvCharacter",
+      "kind": "Character",
+      "role": "Gameplay host of custom movement.",
+      "members": [
+        {
+          "name": "AGvCharacter(const FObjectInitializer& ObjectInitializer)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanJumpInternal_Implementation() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CustomCharacterMovement",
+          "type": "UGvCharacterMovementComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        }
+      ],
+      "category": "actor"
+    },
+    {
+      "id": "move",
+      "name": "UGvCharacterMovementComponent",
+      "kind": "Movement component",
+      "role": "Runs wall and rail modes and coyote eligibility.",
+      "members": [
+        {
+          "name": "UGvCharacterMovementComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnWallRunStarted",
+          "type": "FWallRunStartedSignature",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnWallRunEnded",
+          "type": "FWallRunEndedSignature",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRailGrindStarted",
+          "type": "FRailGrindStartedSignature",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRailGrindEnded",
+          "type": "FRailGrindEndedSignature",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bCanWallRun",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MinWallRunSpeed",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MaxWallRunSpeed",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MaxVerticalWallRunSpeed",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WallRunPullAwayAngle",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WallAttractionForce",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MinWallRunHeight",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AccelerationToGravityScaleCurve",
+          "type": "UCurveFloat*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TimeToGravityScaleCurve",
+          "type": "UCurveFloat*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MaxWallRunDuration",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WallJumpOffNormalForce",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WallJumpOffVerticalForce",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WallDetectionChannel",
+          "type": "TEnumAsByte<ECollisionChannel>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bWallRunIsRight",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WallRunningElapsedTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bWallRunMaxDurationReached",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bWallRunEndedBroadcasted",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bCanRailGrind",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MaxRailGrindSpeed",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RailAttractionForce",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DistanceOffset",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RailSpline",
+          "type": "USplineComponent*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RailGrindStartLocation",
+          "type": "FVector",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "GrindingDirection",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bRailGrindWasStarted",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bRailGrindEndedBroadcasted",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CoyoteTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bCoyoteJumpEnabled",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CoyoteTimeElapsed",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ProcessLanded(const FHitResult& Hit, float remainingTime, int32 Iterations)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateCharacterStateBeforeMovement(float DeltaSeconds)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanAttemptJump() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DoJump(bool bReplayingMoves, float DeltaTime)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMaxSpeed() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMaxBrakingDeceleration() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsCustomMovementMode(const ECustomMovementMode InCustomMovementMode) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnMovementModeChanged(EMovementMode PreviousMovementMode, uint8 PreviousCustomMode)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsWallRunning() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsWallRunningRight() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsRailGrinding() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryRailGrind(USplineComponent* Spline)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanCoyoteJump() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PhysCustom(float deltaTime, int32 Iterations)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PhysFalling(float deltaTime, int32 Iterations)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "TryWallRun()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PhysWallRunning(float deltaTime, int32 Iterations)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PhysRailGrinding(float deltaTime, int32 Iterations)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CalcGrindDirection(const float RailDist)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CapsuleRadius() const",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CapsuleHalfHeight() const",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CapsuleBaseLocation() const",
+          "type": "FVector",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    },
+    {
+      "id": "base",
+      "name": "UCharacterMovementComponent",
+      "kind": "Engine component",
+      "role": "Base movement and mode infrastructure.",
+      "category": "component"
+    },
+    {
+      "id": "rail",
+      "name": "AGrindableRail",
+      "kind": "Actor",
+      "role": "Builds rail meshes and can trigger grind entry.",
+      "members": [
+        {
+          "name": "AGrindableRail()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSplineComponent() const",
+          "type": "USplineComponent*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RailMesh",
+          "type": "UStaticMesh*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "SplineMeshComponents",
+          "type": "TArray<USplineMeshComponent*>",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "bStretchMesh",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "MeshRelativeOffset",
+          "type": "FVector",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "bGrindOnCollision",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Spline",
+          "type": "USplineComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "OnConstruction(const FTransform& Transform)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetLastIndex() const",
+          "type": "int",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetMeshExtent() const",
+          "type": "FVector",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetStartAndEnd(const int PointIndex, FVector& StartLocation, FVector& StartTangent, FVector& EndLocation, FVector& EndTangent) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult & SweepResult)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
+    },
+    {
+      "id": "spline",
+      "name": "USplineComponent",
+      "kind": "Engine component",
+      "role": "Geometry used for rail motion.",
+      "category": "component"
+    }
+  ],
+  "edges": [
+    [
+      "char",
+      "owns movement subobject",
+      "move",
+      "owns"
+    ],
+    [
+      "move",
+      "extends",
+      "base",
+      "extends"
+    ],
+    [
+      "rail",
+      "owns",
+      "spline",
+      "owns"
+    ],
+    [
+      "rail",
+      "can request grind from",
+      "move",
+      "uses"
+    ],
+    [
+      "move",
+      "uses supplied rail route",
+      "spline",
+      "uses"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for UCharacterMovementComponent, USplineComponent.",
+  "designerTypes": [
+    {
+      "name": "AGrindableRail",
+      "category": "actor",
+      "role": "Builds rail meshes and can trigger grind entry."
+    },
+    {
+      "name": "AGvCharacter",
+      "category": "actor",
+      "role": "Gameplay host of custom movement."
+    },
+    {
+      "name": "UGvCharacterMovementComponent",
+      "category": "component",
+      "role": "Runs wall and rail modes and coyote eligibility."
+    }
+  ]
+}

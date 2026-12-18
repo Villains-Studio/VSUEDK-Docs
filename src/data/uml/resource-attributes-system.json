@@ -6,31 +6,839 @@
       "id": "owner",
       "name": "AActor",
       "kind": "Unreal actor",
-      "role": "Hosts the manager and enables replication if required."
+      "role": "Hosts the manager and enables replication if required.",
+      "category": "actor"
     },
     {
       "id": "manager",
       "name": "UResourceAttributesManager",
       "kind": "Actor component",
-      "role": "Authoritative registration and tag-based access."
+      "role": "Authoritative registration and tag-based access.",
+      "members": [
+        {
+          "name": "OnAttributeAdded",
+          "type": "FOnAttributeAdded",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAttributeRemoved",
+          "type": "FOnAttributeRemoved",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoInit",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StartingAttributes",
+          "type": "TSet<UResourceAttributeData*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentAttributes",
+          "type": "TArray<TObjectPtr<UResourceAttribute>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UResourceAttributesManager()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryAddAttribute(UResourceAttributeData* AttributeData, UResourceAttribute*& OutAttribute)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryRemoveAttributeByTag(const FGameplayTag Tag)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAttributeByTag(const FGameplayTag Tag) const",
+          "type": "UResourceAttribute*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAttributes() const",
+          "type": "TArray<UResourceAttribute*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TrySetAttributeValueByTag(const FGameplayTag Tag, const float NewValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryModifyAttributeValueByTag(const FGameplayTag Tag, const float Amount) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyAttributeAdded(UResourceAttribute* NewAttribute) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyAttributeRemoved(UResourceAttribute* RemovedAttribute) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddAttributeInternal(UResourceAttribute* NewAttribute)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveAttributeInternal(UResourceAttribute* Attribute)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnRep_CurrentAttributes(TArray<UResourceAttribute*>& OldAttributes)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "asset",
       "name": "UResourceAttributeData",
       "kind": "Data Asset",
-      "role": "Tag, bounds, starting value and timer settings."
+      "role": "Tag, bounds, starting value and timer settings.",
+      "members": [
+        {
+          "name": "AttributeTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StartingValue",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MinValue",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StartingMinValue",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MaxValue",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StartingMaxValue",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bEnableRegeneration",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bRegenOnClient",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bRegenOnInit",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bRegenAfterIncrement",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bRegenAfterDecrement",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultRegenLimit",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RegenerationDelayOnInit",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RegenerationDelayAfterIncrement",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RegenerationDelayAfterDecrement",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultRegenerationRate",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultRegenerationValue",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bEnableDecreaseOverTime",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bDecreaseOnInit",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bDecreaseOnClient",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultDecreaseRate",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultDecreaseValue",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "factory",
       "name": "UResourceAttributesFactory",
       "kind": "Factory",
-      "role": "Creates an attribute with the manager as its outer."
+      "role": "Creates an attribute with the manager as its outer.",
+      "members": [
+        {
+          "name": "CreateResourceAttribute(UResourceAttributeData* AttributeData, UResourceAttributesManager* ResourceAttributesManager)",
+          "type": "UResourceAttribute*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "attribute",
       "name": "UResourceAttribute",
       "kind": "Replicated UObject",
-      "role": "Runtime resource value, timing and notifications."
+      "role": "Runtime resource value, timing and notifications.",
+      "members": [
+        {
+          "name": "OnResourceAttributeChanged",
+          "type": "FOnResourceAttributeChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResourceAttributeIncreased",
+          "type": "FOnResourceAttributeIncreased",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResourceAttributeDecreased",
+          "type": "FOnResourceAttributeDecreased",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResourceAttributeMinValueChanged",
+          "type": "FOnResourceAttributeMinValueChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResourceAttributeMaxValueChanged",
+          "type": "FOnResourceAttributeMaxValueChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResourceAttributeReachedMinValue",
+          "type": "FOnResourceAttributeReachedMinValue",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResourceAttributeReachedMaxValue",
+          "type": "FOnResourceAttributeReachedMaxValue",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResourceAttributeRegenStarted",
+          "type": "FOnResourceAttributeRegenerationStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResourceAttributeRegenStopped",
+          "type": "FOnResourceAttributeRegenerationStopped",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResourceAttributeDecreaseStarted",
+          "type": "FOnResourceAttributeDecreaseStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResourceAttributeDecreaseStopped",
+          "type": "FOnResourceAttributeDecreaseStopped",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ResourceAttributeData",
+          "type": "TObjectPtr<UResourceAttributeData>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsRegenerating",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsDecreasing",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MinValue",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MaxValue",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RegenLimit",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RegenerationRate",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RegenerationValue",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DecreaseRate",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DecreaseValue",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentValue",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RegenAccumulator",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DecreaseAccumulator",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RegenTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DecreaseTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UResourceAttribute()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsSupportedForNetworking() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(UResourceAttributeData* InResourceAttributeData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsTickable() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStatId() const",
+          "type": "TStatId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasRegen() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasDecrease() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsAtMin() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsAtMax() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValue() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueAsPercent(const bool bAbsolute) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMaxValueAsPercent() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMinValue() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMaxValue() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRegenerationRate() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRegenerationValue() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDecreaseRate() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDecreaseValue() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValue(const float NewValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ModifyValue(const float Amount)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DrainToMin()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FillToMax()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetMinValue(const float NewMinValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ModifyMinValue(const float Amount)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetMaxValue(const float NewMaxValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ModifyMaxValue(const float Amount)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetRegenerationLimit(const float NewRegenLimit)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetRegenerationRate(const float NewRegenerationRate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetRegenerationValue(const float NewRegenerationValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDecreaseRate(const float NewDecreaseRate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDecreaseValue(const float NewDecreaseValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartRegen(const float Delay)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopRegen()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartDecrease(const float Delay)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopDecrease()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Reset()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetValue()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetMaxValue(const bool bResetCurrentValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetMinValue()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetRegenerationCap()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetRegenerationRate()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetRegenerationValue()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetDecreaseRate()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetDecreaseValue()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwner() const",
+          "type": "AActor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InitValues()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessRegen(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessDecrease(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnAttributeIncreased(const float OldValue)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnAttributeDecreased(const float OldValue)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnRegenStarted()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnDecreaseStarted()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyValueChange(const float OldValue, const float NewValue)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyMinChange(float OldValue) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyMaxChange(float OldValue) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnRep_ResourceAttributeData()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnRep_MinValue(float OldMinValue)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnRep_MaxValue(float OldMaxValue)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnRep_CurrentValue(float OldValue)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetResourceAttributesManager() const",
+          "type": "UResourceAttributesManager*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -64,5 +872,13 @@
       "asset",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for AActor.",
+  "designerTypes": [
+    {
+      "name": "UResourceAttributesManager",
+      "category": "component",
+      "role": "Authoritative registration and tag-based access."
+    }
   ]
 }

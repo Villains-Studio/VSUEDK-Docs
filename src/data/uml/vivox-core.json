@@ -6,43 +6,1005 @@
       "id": "client",
       "name": "IClient",
       "kind": "SDK interface",
-      "role": "Entry point for device and login services."
+      "role": "Entry point for device and login services.",
+      "members": [
+        {
+          "name": "~IClient()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize(VivoxConfig sdkConfig)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Uninitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InternalVersion()",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InternalVersionExtended()",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLoginSession(const AccountId &loginSessionId)",
+          "type": "ILoginSession &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoginSessions()",
+          "type": "const TMap<AccountId, TSharedPtr<ILoginSession>> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AudioInputDevices()",
+          "type": "IAudioDevices &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AudioOutputDevices()",
+          "type": "IAudioDevices &",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "account",
       "name": "AccountId",
       "kind": "SDK value type",
-      "role": "Describes the login identity."
+      "role": "Describes the login identity.",
+      "members": [
+        {
+          "name": "_domain",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_name",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_issuer",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_displayName",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_unityEnvironmentId",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_spokenLanguages",
+          "type": "TArray<FString>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CreateFromUri(const FString &uri, const TOptional<FString> &displayName, const TOptional<FString> &unityEnvironmentId)",
+          "type": "AccountId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AccountNameFromUri(const FString &uri, const TOptional<FString>& unityEnvironmentId)",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AccountId()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AccountId(const FString &issuer, const FString &name, const FString &domain, const TOptional<FString> &displayName, const TOptional<TArray<FString>>& spokenLanguages, const TOptional<FString> &unityEnvironmentId)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "~AccountId()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Issuer() const",
+          "type": "const FString &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Name() const",
+          "type": "const FString &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Domain() const",
+          "type": "const FString &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DisplayName() const",
+          "type": "const FString &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SpokenLanguages() const",
+          "type": "const TArray<FString> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnityEnvironmentId() const",
+          "type": "const FString&",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsEmpty() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsValid() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ToString() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "operator",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "IsNullOrEmpty(AccountId *id)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "login",
       "name": "ILoginSession",
       "kind": "SDK interface",
-      "role": "Manages authenticated user and channels."
+      "role": "Manages authenticated user and channels.",
+      "members": [
+        {
+          "name": "~ILoginSession()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChannelSessions() const",
+          "type": "const TMap<ChannelId, TSharedPtr<IChannelSession> > &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PresenceSubscriptions() const",
+          "type": "const TMap <AccountId, TSharedPtr<IPresenceSubscription> > &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BlockedSubscriptions() const",
+          "type": "const TSet<AccountId> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AllowedSubscriptions() const",
+          "type": "const TSet<AccountId> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CrossMutedCommunications() const",
+          "type": "const TSet<AccountId> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventSubscriptionRequestReceived",
+          "type": "SubscriptionRequestReceived",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventDirectedTextMessageReceived",
+          "type": "DirectedTextMessageReceived",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "State() const",
+          "type": "LoginState",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventStateChanged",
+          "type": "StateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventChannelJoined",
+          "type": "ChannelJoined",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventChannelLeft",
+          "type": "ChannelLeft",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentPresence()",
+          "type": "const Presence &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetCurrentPresence(const Presence &value)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoginSessionId() const",
+          "type": "const AccountId &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginLogin(const FString &server, const FString & accessToken, FOnBeginLoginCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetChannelSession(const ChannelId &channelId)",
+          "type": "IChannelSession &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DeleteChannelSession(const ChannelId &channelId)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetCrossMutedCommunications(const AccountId &accountId, const bool &muted, FOnBeginSetCrossMutedCommunicationsCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetCrossMutedCommunications(const TSet<AccountId> &accountIdSet, const bool &muted, FOnBeginSetCrossMutedCommunicationsCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginClearCrossMutedCommunications(FOnBeginClearCrossMutedCommunicationsCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginAddBlockedSubscription(const AccountId &accountId, FOnBeginAddBlockedSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginRemoveBlockedSubscription(const AccountId & accountId, FOnBeginRemoveBlockedSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginAddAllowedSubscription(const AccountId & accountId, FOnBeginAddAllowedSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginRemoveAllowedSubscription(const AccountId & accountId, FOnBeginRemoveAllowedSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginAddPresenceSubscription(const AccountId & accountId, FOnBeginAddPresenceSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginRemovePresenceSubscription(const AccountId & accountId, FOnBeginRemovePresenceSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSendSubscriptionReply(const AccountId & accountId, const SubscriptionReply & replyType, FOnBeginSendSubscriptionReplyCompletedDelegate theDelgate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSendDirectedMessage(const AccountId & accountId, const FString &language, const FString & message, const FString & applicationStanzaNamespace, const FString & applicationStanzaBody, FOnBeginSendDirectedMessageCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSendDirectedMessage(const AccountId & accountId, const FString & message, FOnBeginSendDirectedMessageCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventSendDirectedTextMessageFailed",
+          "type": "SendDirectedTextMessageFailed",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BeginStartAudioInjection(const FString &filePath, FOnBeginStartAudioInjectionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopAudioInjection()",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsAudioInjecting()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetSafeVoiceConsentStatus(const bool &consentToSet, const FString &environmentId, const FString &projectId, const FString &UASToken, FOnBeginSetSafeVoiceConsentCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginGetSafeVoiceConsentStatus(const FString& environmentId, const FString& projectId, const FString& UASToken, FOnBeginGetSafeVoiceConsentCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventAudioInjectionCompleted",
+          "type": "AudioInjectionCompleted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SetTransmissionMode(TransmissionMode mode, ChannelId singleChannel)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTransmissionMode() const",
+          "type": "TransmissionMode",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTransmittingChannels() const",
+          "type": "TArray<ChannelId>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetParticipantSpeakingUpdateRate(ParticipantSpeakingUpdateRate rate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetParticipantSpeakingUpdateRate() const",
+          "type": "ParticipantSpeakingUpdateRate",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TTS()",
+          "type": "ITextToSpeech &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Logout()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLoginToken(const FString &tokenSigningKey, FTimespan tokenExpirationDuration) const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "channel",
       "name": "IChannelSession",
       "kind": "SDK interface",
-      "role": "Connects channel audio and updates positional state."
+      "role": "Connects channel audio and updates positional state.",
+      "members": [
+        {
+          "name": "~IChannelSession()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Parent()",
+          "type": "ILoginSession &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AudioState() const",
+          "type": "ConnectionState",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventAudioStateChanged",
+          "type": "AudioStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TextState() const",
+          "type": "ConnectionState",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventTextStateChanged",
+          "type": "TextStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ChannelState() const",
+          "type": "ConnectionState",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventChannelStateChanged",
+          "type": "ChannelStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Participants() const",
+          "type": "const TMap<FString, IParticipant *> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventAfterParticipantAdded",
+          "type": "AfterParticipantAdded",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventBeforeParticipantRemoved",
+          "type": "BeforeParticipantRemoved",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventAfterParticipantUpdated",
+          "type": "AfterParticipantUpdated",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Typing() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetTyping(bool value)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventTextMessageReceived",
+          "type": "TextMessageReceived",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "IsTransmitting() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Channel() const",
+          "type": "ChannelId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginConnect(bool connectAudio, bool connectText, bool switchTransmission, const FString &accessToken, FOnBeginConnectCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Disconnect(bool deleteOnDisconnect)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetAudioConnected(bool value, bool switchTransmission, FOnBeginSetAudioConnectedCompletedDelegate callback)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetTextConnected(bool value, FOnBeginSetTextConnectedCompletedDelegate callback)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSendText(const FString &language, const FString &message, const FString &applicationStanzaNamespace, const FString &applicationStanzaBody, FOnBeginSendTextCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSendText(const FString &message, FOnBeginSendTextCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Set3DPosition(const FVector &speakerPosition, const FVector &listenerPosition, const FVector &listenerForwardVector, const FVector &listenerUpVector)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetConnectToken(const FString & tokenSigningKey, FTimespan tokenExpirationDuration) const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventTranscribedMessageReceived",
+          "type": "TranscribedMessageReceived",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "IsSessionBeingTranscribed() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetChannelTranscription(bool value, const FString &accessToken, FOnBeginSetChannelTranscriptionCompletedDelegate callback)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTranscriptionToken(const FString & tokenSigningKey, FTimespan tokenExpirationDuration) const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "id",
       "name": "ChannelId",
       "kind": "SDK value type",
-      "role": "Identifies the channel and its type."
+      "role": "Identifies the channel and its type.",
+      "members": [
+        {
+          "name": "_domain",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_name",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_issuer",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_unityEnvironmentId",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_type",
+          "type": "ChannelType",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_largeTextChannel",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_properties",
+          "type": "Channel3DProperties",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CreateFromUri(const FString &uri, const TOptional<FString>& unityEnvironmentId)",
+          "type": "ChannelId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChannelId()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChannelId(const FString& issuer, const FString& name, const FString& domain, ChannelType type, Channel3DProperties properties, const TOptional<FString>& unityEnvironmentId, bool largeTextChannel)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "~ChannelId()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Issuer() const",
+          "type": "const FString &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Name() const",
+          "type": "const FString &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Domain() const",
+          "type": "const FString &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Type() const",
+          "type": "ChannelType",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Properties() const",
+          "type": "Channel3DProperties",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LargeTextChannel() const",
+          "type": "const bool &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnityEnvironmentId() const",
+          "type": "const FString&",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsEmpty() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsValid() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ToString() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "operator",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "IsNullOrEmpty(ChannelId *id)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "props",
       "name": "Channel3DProperties",
       "kind": "SDK value type",
-      "role": "Defines positional fade and distances."
+      "role": "Defines positional fade and distances.",
+      "members": [
+        {
+          "name": "_audibleDistance",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_conversationalDistance",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_audioFadeIntensityByDistance",
+          "type": "double",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "_audioFadeModel",
+          "type": "EAudioFadeModel",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Channel3DProperties()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Channel3DProperties(int32 audibleDistance, int32 conversationalDistance, double audioFadeIntensityByDistance, EAudioFadeModel audioFadeModel)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "~Channel3DProperties()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AudibleDistance() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ConversationalDistance() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AudioFadeIntensityByDistance() const",
+          "type": "double",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AudioFadeModel() const",
+          "type": "EAudioFadeModel",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateFromString(FString propsString)",
+          "type": "Channel3DProperties",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsValid() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ToString() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "devices",
       "name": "IAudioDevices",
       "kind": "SDK interface",
-      "role": "Lists and manages endpoints for an audio direction."
+      "role": "Lists and manages endpoints for an audio direction.",
+      "members": [
+        {
+          "name": "~IAudioDevices()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SystemDevice() const",
+          "type": "const IAudioDevice &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CommunicationDevice() const",
+          "type": "const IAudioDevice &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NullDevice() const",
+          "type": "const IAudioDevice &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AvailableDevices() const",
+          "type": "const TMap<FString, IAudioDevice *> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventAfterDeviceAvailableAdded",
+          "type": "AfterAvailableDeviceAdded",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventBeforeAvailableDeviceRemoved",
+          "type": "BeforeAvailableDeviceRemoved",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SetActiveDevice(const IAudioDevice &device, const FOnSetActiveDeviceCompletedDelegate& theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ActiveDevice()",
+          "type": "const IAudioDevice &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EffectiveDevice()",
+          "type": "const IAudioDevice &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventEffectiveDeviceChanged",
+          "type": "EffectiveDeviceChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "VolumeAdjustment()",
+          "type": "int",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetVolumeAdjustment(int value)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Muted() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetMuted(bool value)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Refresh()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -82,5 +1044,7 @@
       "props",
       "owns"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": []
 }

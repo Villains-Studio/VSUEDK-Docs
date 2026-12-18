@@ -6,49 +6,1086 @@
       "id": "n0",
       "name": "USquadSubsystem",
       "kind": "subsystem",
-      "role": "Owns formation and squad lifecycle"
+      "role": "Owns formation and squad lifecycle",
+      "members": [
+        {
+          "name": "SquadSystemSettings",
+          "type": "const USquadSystemSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Squads",
+          "type": "TSet<USquad*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Evaluator",
+          "type": "USquadEvaluator*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MaxMembersPerSquad",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultJoinResolution",
+          "type": "TEnumAsByte<EDefaultResolution>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AccumulatedTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TickInterval",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "USquadSubsystem()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsTickable() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStatId() const",
+          "type": "TStatId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SimpleCreateSquad(const TArray<USquadMember*>& Members, const FName SquadId)",
+          "type": "USquad*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveSquad(const FName SquadId)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearSquads()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindSquad(const FName SquadId) const",
+          "type": "USquad*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasSquad(const FName SquadId) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResolveJoin(USquadMember* Requester, USquadMember* Receiver, const ESquadResolution Resolution)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResolveLeave(USquadMember* MemberToLeave, const ESquadResolution Resolution)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMaxMembersPerSquad() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSquadInfo(const FName SquadId) const",
+          "type": "FSquadInfo",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AssignBestLeader(USquad* Squad) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateAndAddSquad(const TArray<USquadMember*>& Members, const FName SquadId)",
+          "type": "USquad*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DirectJoin(USquadMember* Requester, USquadMember* Receiver)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DirectLeave(USquadMember* MemberToLeave) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "JoinSingleToSquad(USquadMember* Requester, USquad* TargetSquad) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "JoinTwoSquads(USquad* SquadRequester, USquad* SquadReceiver)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FormSquads(const TArray<USquadMember*>& Members)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateBestSquads(const TArray<USquadMember*>& AllMembers)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearSquads(const TArray<USquadMember*>& AllMembers)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddSquad(USquad* NewSquad, const TArray<USquadMember*>& SquadMembers)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveSquad(USquad* SquadToRemove)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddMembers(USquad* SquadToAdd, const TArray<USquadMember*>& MembersToAdd)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveMembers(USquad* SquadToRemove)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetAllMembersFrom(USquadMember* MemberA, USquadMember* MemberB)",
+          "type": "TArray<USquadMember*>",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnSquadMemberJoin(USquad* Squad, USquadMember* Member)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnSquadMemberLeave(USquad* Squad, USquadMember* Member)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n1",
       "name": "USquad",
       "kind": "runtime",
-      "role": "Tracks member collection and leader"
+      "role": "Tracks member collection and leader",
+      "members": [
+        {
+          "name": "OnSquadMemberJoined",
+          "type": "FOnSquadMemberJoined",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnSquadMemberLeft",
+          "type": "FOnSquadMemberLeft",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Leader",
+          "type": "USquadMember*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Members",
+          "type": "TArray<USquadMember*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Handlers",
+          "type": "TArray<USquadHandler*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SquadSubsystem",
+          "type": "const USquadSubsystem*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsLocked",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SquadID",
+          "type": "FName",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(const USquadSubsystem* InSquadSubsystem, const FName InSquadID, const bool bLockedState)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickSquad(const float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddHandler(USquadHandler* NewHandler)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveHandler(USquadHandler* HandlerToRemove)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearHandlers()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSquadId() const",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Lock()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Unlock()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsLocked() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSquadHandler(const TSubclassOf<USquadHandler> HandlerClass, USquadHandler*& OutHandler) const",
+          "type": "ESquadHandlerResult",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLeader() const",
+          "type": "USquadMember*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLeaderController() const",
+          "type": "ULeaderController*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasLeader() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMembers() const",
+          "type": "const TArray<USquadMember*>&",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMembersCount() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsFull() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanContainsMoreMembers(const int32 AdditionalMembers) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ContainsMember(USquadMember* Member) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AssignLeader(USquadMember* NewLeader)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveLeader()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TryAddMember(USquadMember* InMember, const bool bNotify)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TryAddMembers(const TArray<USquadMember*>& InMembers, const bool bNotify)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddMember(USquadMember* InMember, const bool bNotify)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveMember(USquadMember* InMember, const bool bNotify)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TickSquadHandlers(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlaySquadHandlers()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlaySquadHandlers()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DrawDebugSquadTrace() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n2",
       "name": "USquadMember",
       "kind": "component",
-      "role": "Owns member behavior and replicated identity"
+      "role": "Owns member behavior and replicated identity",
+      "members": [
+        {
+          "name": "OnJoinedSquad",
+          "type": "FOnJoinedSquad",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnLeftSquad",
+          "type": "FOnLeftSquad",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnLeadershipChanged",
+          "type": "FOnLeadershipChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MembershipHandler",
+          "type": "UMembershipHandler*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MemberEvaluator",
+          "type": "UMemberEvaluator*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bCanBeLeader",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LeaderController",
+          "type": "ULeaderController*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerSquad",
+          "type": "USquad*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MemberObjects",
+          "type": "TArray<UMemberObjectBase*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerSquadID",
+          "type": "FName",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsLeader",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "USquadMember()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(const float DeltaTime, const ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeLeadership(const bool bNewIsLeader)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AssignSquad(USquad* NewSquad)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearSquad()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerSquadID() const",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasSquad() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsLeader() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerSquad() const",
+          "type": "USquad*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerSquadLeader() const",
+          "type": "USquadMember*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanBeLeader() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "JoinSquad(USquadMember* Target, const TEnumAsByte<ESquadResolution> Resolution)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LeaveSquad(const TEnumAsByte<ESquadResolution> Resolution)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Init()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InitMemberObjects()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "JoinMemberObjects(USquad* NewSquad) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "LeaveMemberObjects(USquad* LeftSquad) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TickMemberObjects(float DeltaTime) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlayMemberObjects() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlayMemberObjects(EEndPlayReason::Type EndPlayReason) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnRep_SquadID() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DrawDebugMemberState() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "n3",
       "name": "USquadEvaluator",
       "kind": "strategy",
-      "role": "Evaluates formation and leader choices"
+      "role": "Evaluates formation and leader choices",
+      "members": [
+        {
+          "name": "FormationPreference",
+          "type": "EFormationPreference",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "FindBestLeader(const TArray<USquadMember*>& Members) const",
+          "type": "USquadMember*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindBestFormation(const TArray<USquadMember*>& Members, const int32 MaxMembersPerSquad)",
+          "type": "FHypotheticalFormation",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PostLeaderEvaluation(const float InitialScore, USquadMember* Leader, const TArray<USquadMember*>& Members) const",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PostSquadEvaluation(const float InitialScore, const TArray<USquadMember*>& Members) const",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "FindFewestSquadsFormation(const TArray<FHypotheticalFormation>& Formations)",
+          "type": "FHypotheticalFormation",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FindMostSquadsFormation(const TArray<FHypotheticalFormation>& Formations)",
+          "type": "FHypotheticalFormation",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FindBalancedFormation(const TArray<FHypotheticalFormation>& Formations)",
+          "type": "FHypotheticalFormation",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetRandomFormation(const TArray<FHypotheticalFormation>& Formations)",
+          "type": "FHypotheticalFormation",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FindBestFormations(const TArray<FHypotheticalSquad>& Squads, const int32 MemberCount)",
+          "type": "TArray<FHypotheticalFormation>",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GenerateHypotheticalSquads(const TArray<USquadMember*>& Members, const int32 MaxSquadSize) const",
+          "type": "TArray<FHypotheticalSquad>",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EvaluateSquad(FHypotheticalSquad& Squad) const",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n4",
       "name": "USquadHandler",
       "kind": "strategy",
-      "role": "Squad-wide lifecycle extension"
+      "role": "Squad-wide lifecycle extension",
+      "members": [
+        {
+          "name": "bCanEverTick",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoActivate",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsActive",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerSquad",
+          "type": "USquad*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(USquad* InOwnerSquad)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinit()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetActive(const bool bNewActive)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsActive() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSquad() const",
+          "type": "USquad*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(const float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit(USquad* InOwnerSquad)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnAddedToSquad(USquad* InOwnerSquad)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnRemovedFromSquad(USquad* InOwnerSquad)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveTick(float DeltaTime)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveBeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveEndPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n5",
       "name": "UMemberObjectBase",
       "kind": "strategy",
-      "role": "Member extension-object base"
+      "role": "Member extension-object base",
+      "members": [
+        {
+          "name": "OwnerMember",
+          "type": "USquadMember*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(USquadMember* InOwnerMember)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerMember() const",
+          "type": "USquadMember*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerActor() const",
+          "type": "AActor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerSquad() const",
+          "type": "USquad*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerSquadLeader() const",
+          "type": "USquadMember*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnJoinSquad(USquad* NewSquad)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnLeaveSquad(USquad* OldSquad)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit(USquadMember* InOwnerMember)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveTick(float DeltaTime)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveBeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveEndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n6",
       "name": "UMembershipHandler",
       "kind": "strategy",
-      "role": "Handles membership lifecycle"
+      "role": "Handles membership lifecycle",
+      "members": [
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SendJoinRequestTo(USquadMember* Target) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EvaluateJoinRequestFrom(USquadMember* Target, TEnumAsByte<ESquadResolution>& OutResolution)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "EvaluateMembershipValidity(TEnumAsByte<ESquadResolution>& OutResolution)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NegotiateJoinWith(USquadMember* Target, USquadMember*& OutCounterpart, TEnumAsByte<ESquadResolution>& OutResolution) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n7",
       "name": "ULeaderController",
       "kind": "strategy",
-      "role": "Coordinates leader responsibilities"
+      "role": "Coordinates leader responsibilities",
+      "members": [
+        {
+          "name": "ChangeLeadership(bool bIsLeader)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EvaluateLeadership(const TArray<USquadMember*>& Members) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnAssumeLeadership()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnRemoveLeadership()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -94,5 +1131,13 @@
       "n5",
       "extends"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "USquadMember",
+      "category": "component",
+      "role": "Owns member behavior and replicated identity"
+    }
   ]
 }

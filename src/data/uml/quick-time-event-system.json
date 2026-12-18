@@ -6,37 +6,408 @@
       "id": "n0",
       "name": "UQTESubsystem",
       "kind": "subsystem",
-      "role": "Spawns the local player's QTE"
+      "role": "Spawns the local player's QTE",
+      "members": [
+        {
+          "name": "QTEObject",
+          "type": "UQTEObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SpawnQuickTimeEvent(UQTEData* QTEData, UObject* Payload, const bool bAutoActivate)",
+          "type": "UQTEObject*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetActiveQTEObject() const",
+          "type": "UQTEObject*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n1",
       "name": "UQTEData",
       "kind": "asset",
-      "role": "Authored QTE definition"
+      "role": "Authored QTE definition",
+      "members": [
+        {
+          "name": "ObjectClass",
+          "type": "TSubclassOf<UQTEObject>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "WidgetClass",
+          "type": "TSubclassOf<UUserWidget>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoAddToViewport",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoRemoveFromViewport",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "WidgetZOrder",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TimeLimit",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UQTEData()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n2",
       "name": "UQTEObject",
       "kind": "runtime",
-      "role": "Owns activation, input and timeout"
+      "role": "Owns activation, input and timeout",
+      "members": [
+        {
+          "name": "OnQTEStarted",
+          "type": "FOnQTEStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnQTEFinished",
+          "type": "FOnQTEFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnQTEEnd",
+          "type": "FOnQTEFinishedNative",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "QTEData",
+          "type": "UQTEData*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "InputComponent",
+          "type": "UInputComponent*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PlayerController",
+          "type": "APlayerController*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Payload",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "QTEWidget",
+          "type": "UUserWidget*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoActivate",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsActive",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UQTEData* InQTEData, UInputComponent* InInputComponent, APlayerController* InPlayerController, UUserWidget* InQTEWidget, UObject* InPayload, const bool bInAutoActivate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStatId() const",
+          "type": "TStatId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsTickable() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Activate()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deactivate()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsActive() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPlayerController() const",
+          "type": "APlayerController*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetQTEData() const",
+          "type": "UQTEData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetQTEWidget() const",
+          "type": "UUserWidget*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPayload() const",
+          "type": "UObject*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTimerHandle() const",
+          "type": "const FTimerHandle&",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "class UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnStart()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveInit()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveStart()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnFinish(const EQTEResult Result)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnProcess(const float DeltaTime)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveProcess(const float DeltaTime)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveFinish(const EQTEResult Result)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "FinishExecute(const bool bSuccess)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "BindInputDelegates()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindInputDelegates()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddQTEWidgetToViewport() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveQTEWidgetFromViewport() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Start()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Process(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Finish(const EQTEResult Result)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Timeout()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearTimer()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n3",
       "name": "UQTEFactory",
       "kind": "library",
-      "role": "Constructs the configured runtime instance"
+      "role": "Constructs the configured runtime instance",
+      "members": [
+        {
+          "name": "CreateQTEObject(const UQTESubsystem* QTESubsystem, UQTEData* QTEData, UInputComponent* InputComponent, APlayerController* PlayerController, UObject* Payload, const bool bAutoActivate)",
+          "type": "UQTEObject*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateQTEWidget(UWorld* World, const UQTEData* QTEData)",
+          "type": "UUserWidget*",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n4",
       "name": "APlayerController",
       "kind": "actor",
-      "role": "Supplies local controller context"
+      "role": "Supplies local controller context",
+      "category": "actor"
     },
     {
       "id": "n5",
       "name": "IQTEHandler",
       "kind": "interface",
-      "role": "Optional widget and payload callbacks"
+      "role": "Optional widget and payload callbacks",
+      "members": [
+        {
+          "name": "OnQTEInit(UQTEObject* QTEObject)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnQTEStart(UQTEObject* QTEObject)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnQTEProcess(UQTEObject* QTEObject, const float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnQTEFinish(UQTEObject* QTEObject, EQTEResult Result)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -76,5 +447,7 @@
       "n5",
       "uses"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for APlayerController.",
+  "designerTypes": []
 }

@@ -6,25 +6,225 @@
       "id": "n0",
       "name": "USequencesManagerSettings",
       "kind": "settings",
-      "role": "Selects the configuration asset"
+      "role": "Selects the configuration asset",
+      "members": [
+        {
+          "name": "SettingsData",
+          "type": "TSoftObjectPtr<USequencesManagerData>",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n1",
       "name": "USequencesManagerData",
       "kind": "asset",
-      "role": "Authored skip keys, timing and prompt"
+      "role": "Authored skip keys, timing and prompt",
+      "members": [
+        {
+          "name": "bAddSkipSequenceWidgetIndicator",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SkipSequenceWidgetIndicator",
+          "type": "TSubclassOf<UUserWidget>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SkipSequenceWidgetZOrder",
+          "type": "int",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "KeyboardSkipKey",
+          "type": "FKey",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "GamepadSkipKey",
+          "type": "FKey",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SkipKeyHoldTime",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n2",
       "name": "USequencesHandlerUtility",
       "kind": "library",
-      "role": "Forwards playback requests"
+      "role": "Forwards playback requests",
+      "members": [
+        {
+          "name": "Initialize(USequencesHandlerSubsystem* InSequencesHandler)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PlaySequence(ULevelSequence* SequenceToPlay, FMovieSceneSequencePlaybackSettings PlaybackSettings, ALevelSequenceActor*& OutSequenceActor)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialized()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SequencesHandler",
+          "type": "USequencesHandlerSubsystem*",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n3",
       "name": "USequencesHandlerSubsystem",
       "kind": "subsystem",
-      "role": "Owns active playback and skip handling"
+      "role": "Owns active playback and skip handling",
+      "members": [
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PlaySequence(ULevelSequence* SequenceToPlay, const FMovieSceneSequencePlaybackSettings& PlaybackSettings, ALevelSequenceActor*& OutSequenceActor)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnSequenceStarted()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnSequenceStopped()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsTickable() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetStatId() const",
+          "type": "TStatId",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsTickableWhenPaused() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsTickableInEditor() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnSequenceSkipped",
+          "type": "FOnSequenceSkipped",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Settings",
+          "type": "const USequencesManagerSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentSequencePlayer",
+          "type": "ULevelSequencePlayer*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SkipSequenceWidgetClass",
+          "type": "TSubclassOf<UUserWidget>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SkipSequenceWidgetInstance",
+          "type": "UUserWidget*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "KeyboardSkipKey",
+          "type": "FKey",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "GamepadSkipKey",
+          "type": "FKey",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SkipKeyHoldTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SkipKeyStartTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SkipSequenceWidgetZOrder",
+          "type": "int",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bTickEnabled",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bAddWidgetIndicator",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n4",
@@ -70,5 +270,7 @@
       "n5",
       "owns"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for ULevelSequence, ULevelSequencePlayer.",
+  "designerTypes": []
 }

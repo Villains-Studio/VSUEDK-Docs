@@ -12,31 +12,293 @@
       "id": "beh",
       "name": "UInventorySaveBehaviour",
       "kind": "Behavior",
-      "role": "Resolves the inventory and invokes its save data."
+      "role": "Resolves the inventory and invokes its save data.",
+      "members": [
+        {
+          "name": "Inventory",
+          "type": "UInventoryBase*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateSaveDataInstance_Implementation()",
+          "type": "USaveDataBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Save_Implementation(USaveDataBase* SaveData)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Load_Implementation(USaveDataBase* SaveData)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "base",
       "name": "UInventoryBaseSaveData",
       "kind": "Save data",
-      "role": "Aggregates mapped item snapshots."
+      "role": "Aggregates mapped item snapshots.",
+      "members": [
+        {
+          "name": "SavedItemsData",
+          "type": "TArray<UItemBaseSaveData*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SavedMaxWeight",
+          "type": "double",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ItemToSaveDataMap",
+          "type": "TMap<TSubclassOf<UItemBase>, TSubclassOf<UItemBaseSaveData>>",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "InventorySaveBehaviour",
+          "type": "UInventorySaveBehaviour*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UInventorySaveBehaviour* InInventorySaveBehaviour)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterItemsNative()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterItems()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateItemSaveData(const UItemBase* Item)",
+          "type": "UItemBaseSaveData*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterItemSaveData(TSubclassOf<UItemBase> ItemClass, TSubclassOf<UItemBaseSaveData> ItemSaveDataClass)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SaveItem(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PostSaveItem(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadItem(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoadItem(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SaveItemNative(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PostSaveItemNative(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveSaveItem(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceivePostSaveItem(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "LoadItemNative(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoadItemNative(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveLoadItem(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceivePostLoadItem(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "item",
       "name": "UItemBaseSaveData",
       "kind": "Save data",
-      "role": "Records item identity, stack and equipment index."
+      "role": "Records item identity, stack and equipment index.",
+      "members": [
+        {
+          "name": "SavedItemDataID",
+          "type": "FGuid",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SavedQuantity",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SavedEquipSlotIndex",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoadObjectDataNative(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoadObjectData(UObject* ObjectToLoad)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "grid",
       "name": "UTetrisInventorySaveData",
       "kind": "Save data",
-      "role": "Restores grid item placement."
+      "role": "Restores grid item placement.",
+      "members": [
+        {
+          "name": "RegisterItemsNative()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoadItemNative(UItemBase* Item, UItemBaseSaveData* ItemSaveData)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "griditem",
       "name": "UTetrisItemSaveData",
       "kind": "Save data",
-      "role": "Adds saved rotation and position."
+      "role": "Adds saved rotation and position.",
+      "members": [
+        {
+          "name": "SlotPosition",
+          "type": "FIntPoint",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsRotated",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SaveObjectData(UObject* ObjectToSave)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -76,5 +338,7 @@
       "griditem",
       "uses"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for Saver.",
+  "designerTypes": []
 }

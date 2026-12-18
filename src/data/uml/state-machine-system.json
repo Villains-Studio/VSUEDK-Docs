@@ -6,37 +6,687 @@
       "id": "multi",
       "name": "UMultiStateMachineComponent",
       "kind": "Actor component",
-      "role": "Coordinates machines, routed input and interruptions."
+      "role": "Coordinates machines, routed input and interruptions.",
+      "members": [
+        {
+          "name": "OnStateChanged",
+          "type": "FOnStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnReplicatedDataChanged",
+          "type": "FOnReplicatedDataChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StateMachines",
+          "type": "TArray<UStateMachineConfig*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "StateMachinesMap",
+          "type": "TMap<FGameplayTag, UStateMachineComponent*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bPaused",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UMultiStateMachineComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReplicateSubobjects(class UActorChannel* Channel, class FOutBunch* Bunch, FReplicationFlags* RepFlags)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeState(const FGameplayTag NextState, const FGameplayTag RelativeStateMachine)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HandleInput(const FGameplayTag InputActionTag, const FInputActionValue& Value, const FGameplayTag RelativeStateMachine)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PauseAll(const bool bResetToEntryState)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Pause(FGameplayTag StateMachineTag, const bool bResetToEntryState)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnPauseAll()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnPause(FGameplayTag StateMachineTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddStateMachine(UStateMachineConfig* StateMachineData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetReplicatedData(FGameplayTag StateMachineTag) const",
+          "type": "FReplicatedData",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CheckStateToInterrupt(const UStateBase* Interrupter)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StateChanged(FGameplayTag StateMachineTag, FGameplayTag PreviousState, FGameplayTag NewState)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ReplicatedDataChanged(const FReplicatedData& NewData)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "single",
       "name": "UStateMachineComponent",
       "kind": "Actor component",
-      "role": "Initializes states and owns current/previous lifecycle."
+      "role": "Initializes states and owns current/previous lifecycle.",
+      "members": [
+        {
+          "name": "OnStateChanged",
+          "type": "FOnStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnReplicatedDataChanged",
+          "type": "FOnReplicatedDataChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StateMachineTag",
+          "type": "FGameplayTag",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "EntryStateClass",
+          "type": "TSubclassOf<UStateBase>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "StateClasses",
+          "type": "TArray<TSubclassOf<UStateBase>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "StatesMap",
+          "type": "TMap<FGameplayTag, UStateBase*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "EntryState",
+          "type": "UStateBase*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentState",
+          "type": "UStateBase*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PreviousState",
+          "type": "UStateBase*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ReplicatedData",
+          "type": "FReplicatedData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bReplicateData",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Context",
+          "type": "AActor*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MultiStateMachine",
+          "type": "UMultiStateMachineComponent*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsRunning",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bPaused",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UStateMachineComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsSupportedForNetworking() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStateMachineTag() const",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeState(const FGameplayTag NextState)",
+          "type": "UStateBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetState(const FGameplayTag StateTag, UStateBase*& OutState) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetState(const FGameplayTag StateTag) const",
+          "type": "UStateBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentState() const",
+          "type": "UStateBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPreviousState() const",
+          "type": "UStateBase*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentStateTag() const",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPreviousStateTag() const",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetIsRunning() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HandleInput(const FGameplayTag InputActionTag, const FInputActionValue& Value)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InterruptCurrentState(const FGameplayTag Interrupter)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Pause(const bool bResetToEntryState)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnPause()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetReplicatedData() const",
+          "type": "FReplicatedData",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "WantsReplication() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetConfigData(const UStateMachineConfig* StateMachineData)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeState(UStateBase* NextState)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsNegated(const UStateBase* StateToCheck) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnRep_ReplicatedData()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Server_ReplicateData(const FReplicatedData& InReplicatedData)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "asset",
       "name": "UStateMachineConfig",
       "kind": "Primary Data Asset",
-      "role": "Machine tag, entry/state classes and replication option."
+      "role": "Machine tag, entry/state classes and replication option.",
+      "members": [
+        {
+          "name": "StateMachineTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EntryStateClass",
+          "type": "TSubclassOf<UStateBase>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StateClasses",
+          "type": "TArray<TSubclassOf<UStateBase>>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bReplicateData",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "base",
       "name": "UStateBase",
       "kind": "Instanced state",
-      "role": "Runs state behavior and stores transition definitions."
+      "role": "Runs state behavior and stores transition definitions.",
+      "members": [
+        {
+          "name": "bReplicateState",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StateTag",
+          "type": "FGameplayTag",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Transitions",
+          "type": "TMap<FGameplayTag, FTransitionData>",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Interrupters",
+          "type": "TArray<FGameplayTag>",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Negators",
+          "type": "TArray<FGameplayTag>",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "StateContext",
+          "type": "AActor*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "RelativeStateMachine",
+          "type": "UStateMachineComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "bInitialized",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "bIsRunning",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "GetIsRunning() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStateTag() const",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRelativeStateMachine() const",
+          "type": "UStateMachineComponent*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnInitialize(AActor* Context)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnEnter()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnUpdate(const float DeltaTime)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnExit(const FGameplayTag& NextStateTag)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnHandleInput(const FGameplayTag InputActionTag, const FInputActionValue& Value)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnInterrupt(const FGameplayTag Interrupter)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnInitialize(AActor* Context)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnEnter()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnUpdate(const float DeltaTime)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnExit(const FGameplayTag& NextStateTag)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnHandleInput(const FGameplayTag InputActionTag, const FInputActionValue& Value)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnInterrupt(const FGameplayTag Interrupter)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize(AActor* Context, UStateMachineComponent* StateMachine)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Enter()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Update(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Exit(const FGameplayTag& NextStateTag)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleInput(const FGameplayTag InputActionTag, const FInputActionValue& Value)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Interrupt(const FGameplayTag Interrupter)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "events",
       "name": "UTransitionEvents",
       "kind": "Optional transition object",
-      "role": "Answers the admission check and receives a pre-change callback."
+      "role": "Answers the admission check and receives a pre-change callback.",
+      "members": [
+        {
+          "name": "TransitionCondition(AActor* StateContext, const FGameplayTag& InputAction, const FInputActionValue& Value, const UStateBase* CurrentState, const FGameplayTag& NextState)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnTransition(AActor* StateContext, const FGameplayTag& InputAction, const FInputActionValue& Value, const UStateBase* CurrentState, const FGameplayTag& NextState)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "rep",
       "name": "FReplicatedData",
       "kind": "Value struct",
-      "role": "Machine, current and previous state tags."
+      "role": "Machine, current and previous state tags.",
+      "members": [
+        {
+          "name": "FReplicatedData()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FReplicatedData(const FGameplayTag InCurrentStateTag, const FGameplayTag InPreviousStateTag, const FGameplayTag InStateMachineTag)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CurrentStateTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PreviousStateTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StateMachineTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     }
   ],
   "edges": [
@@ -70,5 +720,18 @@
       "events",
       "owns"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "UMultiStateMachineComponent",
+      "category": "component",
+      "role": "Coordinates machines, routed input and interruptions."
+    },
+    {
+      "name": "UStateMachineComponent",
+      "category": "component",
+      "role": "Initializes states and owns current/previous lifecycle."
+    }
   ]
 }

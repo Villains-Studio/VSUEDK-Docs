@@ -13,6 +13,7 @@
         {
           "type": "category",
           "label": "Common",
+          "link": {"type": "doc", "id": "plugins/categories/common"},
           "items": [
             "plugins/common/common-shaders",
             "plugins/common/custom-settings-system",
@@ -28,6 +29,7 @@
         {
           "type": "category",
           "label": "Gameplay",
+          "link": {"type": "doc", "id": "plugins/categories/gameplay"},
           "items": [
             {
               "type": "category",
@@ -114,6 +116,7 @@
         {
           "type": "category",
           "label": "Integrations",
+          "link": {"type": "doc", "id": "plugins/categories/integrations"},
           "items": [
             "plugins/integrations/gameplay-llm-suite",
             "plugins/integrations/inventory-save-bridge",
@@ -126,6 +129,7 @@
         {
           "type": "category",
           "label": "Online",
+          "link": {"type": "doc", "id": "plugins/categories/online"},
           "items": [
             "plugins/integrations/multiplayer-sessions",
             "plugins/integrations/multiplayer-voice-chat",
@@ -137,6 +141,7 @@
         {
           "type": "category",
           "label": "Presentation",
+          "link": {"type": "doc", "id": "plugins/categories/presentation"},
           "items": [
             {
               "type": "category",
@@ -180,6 +185,7 @@
         {
           "type": "category",
           "label": "ThirdParty",
+          "link": {"type": "doc", "id": "plugins/categories/thirdparty"},
           "items": [
             "plugins/integrations/vivox-core"
           ],

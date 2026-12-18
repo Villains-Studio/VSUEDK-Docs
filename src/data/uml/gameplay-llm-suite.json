@@ -6,13 +6,83 @@
       "id": "sub",
       "name": "UAICommunicationSubsystem",
       "kind": "Subsystem",
-      "role": "Validates requests and dispatches text generation."
+      "role": "Validates requests and dispatches text generation.",
+      "members": [
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ConfigureLocalProvider(const FAITextModelConfig& Config)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestAIText(const TArray<FAITextMessage>& Messages, FOnAITextCompleted OnComplete)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetProvider(TSharedPtr<IAITextProvider> NewProvider)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GenerateText(TArray<FAITextMessage> Messages, FAITextCompletion OnComplete)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Provider",
+          "type": "TSharedPtr<IAITextProvider>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Pending",
+          "type": "TMap<FGuid, FPendingRequest>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bReady",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "provider",
       "name": "IAITextProvider",
       "kind": "Interface",
-      "role": "Provider completion contract."
+      "role": "Provider completion contract.",
+      "members": [
+        {
+          "name": "~IAITextProvider()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Generate(TArray<FAITextMessage> Messages, FAITextCompletion Completion)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "local",
@@ -24,19 +94,116 @@
       "id": "component",
       "name": "UAINpcPersonaComponent",
       "kind": "Component",
-      "role": "Loads instructions and constructs a dialogue request."
+      "role": "Loads instructions and constructs a dialogue request.",
+      "members": [
+        {
+          "name": "UAINpcPersonaComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PersonaSource",
+          "type": "EAINpcPersonaSource",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PersonaAsset",
+          "type": "TObjectPtr<UAINpcPersonaAsset>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PersonaId",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ReloadPersona(FString& Error)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasLoadedPersona() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestPersonaReply(const FString& PlayerText, const FString& SceneContext, FOnAITextCompleted OnComplete)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoadedPersona",
+          "type": "FAINpcPersonaData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bPersonaLoaded",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "asset",
       "name": "UAINpcPersonaAsset",
       "kind": "Data asset",
-      "role": "Authored persona source."
+      "role": "Authored persona source.",
+      "members": [
+        {
+          "name": "Persona",
+          "type": "FAINpcPersonaData",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "data",
       "name": "FAINpcPersonaData",
       "kind": "Struct",
-      "role": "Name, personality, background and response style."
+      "role": "Name, personality, background and response style.",
+      "members": [
+        {
+          "name": "DisplayName",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Personality",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Background",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ResponseStyle",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     }
   ],
   "edges": [
@@ -70,5 +237,13 @@
       "data",
       "owns"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for Local text provider.",
+  "designerTypes": [
+    {
+      "name": "UAINpcPersonaComponent",
+      "category": "component",
+      "role": "Loads instructions and constructs a dialogue request."
+    }
   ]
 }

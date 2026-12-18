@@ -1,4 +1,5 @@
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/inventory-save-bridge.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -8,7 +9,9 @@ import blueprintNodes from "@site/src/data/blueprints/inventory-save-bridge.json
 
 Connect an `UInventoryBase` to Save System without making the inventory itself responsible for choosing or writing save slots. The bridge records item data identifiers and per-item save data; the Inventory System's item registry supplies the definitions needed when loading.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

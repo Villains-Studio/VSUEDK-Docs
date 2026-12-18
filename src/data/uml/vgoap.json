@@ -1,1 +1,1691 @@
-{"kind":"class","caption":"Agent ownership and planning data flow. Editor factories and search internals are omitted for readability.","items":[{"id":"agent","name":"UGOAPAgent","kind":"Component","role":"Runs sensors, manages plans and advances actions."},{"id":"data","name":"UGOAPAgentBehaviourData","kind":"Data Asset","role":"Tags and templates for actor behavior."},{"id":"context","name":"UAgentContext","kind":"Runtime object","role":"Maintains the current Pawn/controller and boards."},{"id":"bb","name":"UGOAPBlackboard","kind":"Runtime object","role":"Typed local or shared information."},{"id":"sensor","name":"UAgentSensor","kind":"Runtime object","role":"Updates game observations."},{"id":"belief","name":"UAgentBelief","kind":"Runtime object","role":"Evaluates a condition from current context."},{"id":"action","name":"UAgentAction","kind":"Runtime object","role":"Executes a planned gameplay action."},{"id":"goal","name":"UAgentGoal","kind":"Runtime object","role":"Describes desired effects."},{"id":"planner","name":"FPlanner","kind":"Native helper","role":"Computes and returns plans."}],"edges":[["agent","reads","data","uses"],["agent","owns","context","owns"],["context","references","bb","association"],["agent","owns","planner","owns"],["agent","owns runtime","sensor","owns"],["agent","owns runtime","belief","owns"],["agent","owns runtime","action","owns"],["agent","owns runtime","goal","owns"],["action","checks","belief","uses"],["goal","describes desired","belief","uses"]]}
+{
+  "kind": "class",
+  "caption": "Agent ownership and planning data flow. Editor factories and search internals are omitted for readability.",
+  "items": [
+    {
+      "id": "agent",
+      "name": "UGOAPAgent",
+      "kind": "Component",
+      "role": "Runs sensors, manages plans and advances actions.",
+      "members": [
+        {
+          "name": "OnRunBehaviour",
+          "type": "FOnRunBehaviour",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnStopBehaviour",
+          "type": "FOnStopBehaviour",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPauseBehaviour",
+          "type": "FOnPauseBehaviour",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnResumeBehaviour",
+          "type": "FOnResumeBehaviour",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyBeliefStateChanged",
+          "type": "FOnAnyBeliefStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyActionStarted",
+          "type": "FOnAnyActionStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyActionFinished",
+          "type": "FOnAnyActionFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnAnyGoalAchieved",
+          "type": "FOnAnyGoalAchieved",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPlanCreated",
+          "type": "FOnPlanCreated",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPlanFailed",
+          "type": "FOnPlanFailed",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BehaviourData",
+          "type": "UGOAPAgentBehaviourData*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bCanEverReplan",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoRunBehaviour",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AutoRunDelay",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BlackboardData",
+          "type": "TObjectPtr<UGOAPBlackboardData>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "GlobalBlackboard",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAsyncPlanComputation",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentPlan",
+          "type": "FPlan",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Planner",
+          "type": "FPlanner",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentGoal",
+          "type": "TObjectPtr<UAgentGoal>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentAction",
+          "type": "TObjectPtr<UAgentAction>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LastGoal",
+          "type": "TObjectPtr<UAgentGoal>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LastAction",
+          "type": "TObjectPtr<UAgentAction>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AgentContext",
+          "type": "TObjectPtr<UAgentContext>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Sensors",
+          "type": "TMap<FGameplayTag, UAgentSensor*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Beliefs",
+          "type": "TMap<FGameplayTag, UAgentBelief*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Actions",
+          "type": "TMap<FGameplayTag, UAgentAction*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Goals",
+          "type": "TMap<FGameplayTag, UAgentGoal*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsProcessingBehaviour",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UGOAPAgent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RunBehaviour()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopBehaviour(const bool bClearData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResumeBehaviour()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PauseBehaviour()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeBehaviour(UGOAPAgentBehaviourData* NewBehaviourData, const bool bRunImmediately)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeBlackboard(UGOAPBlackboardData* NewBlackboardData) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsRunning() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryAddSensor(const FGameplayTag SensorTag, UAgentSensor* Sensor, const bool bReplan)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryAddBelief(const FGameplayTag BeliefTag, UAgentBelief* Belief, const bool bReplan)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryAddAction(const FGameplayTag ActionTag, UAgentAction* Action, const bool bReplan)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryAddGoal(const FGameplayTag GoalTag, UAgentGoal* Goal, const bool bReplan)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveSensor(const FGameplayTag SensorTag)",
+          "type": "UAgentSensor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveBelief(const FGameplayTag BeliefTag)",
+          "type": "UAgentBelief*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveAction(const FGameplayTag ActionTag)",
+          "type": "UAgentAction*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveGoal(const FGameplayTag GoalTag)",
+          "type": "UAgentGoal*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSensors() const",
+          "type": "TMap<FGameplayTag, UAgentSensor*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetBeliefs() const",
+          "type": "TMap<FGameplayTag, UAgentBelief*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetActions() const",
+          "type": "TMap<FGameplayTag, UAgentAction*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetActionsStackInPlan() const",
+          "type": "TArray<UAgentAction*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetActionsMapInPlan() const",
+          "type": "TMap<FGameplayTag, UAgentAction*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetGoals() const",
+          "type": "TMap<FGameplayTag, UAgentGoal*>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnPreInit()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnSetupSensors()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnSetupBeliefs()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnSetupActions()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnSetupGoals()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasSensor(const FGameplayTag SensorTag) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasBelief(const FGameplayTag BeliefTag) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasBeliefs(const FGameplayTagContainer BeliefTags) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasAnyBelief(const FGameplayTagContainer BeliefTags) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasActionInStack(const FGameplayTag ActionTag) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasActionsInStack(const FGameplayTagContainer ActionTags) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasAnyActionInStack(const FGameplayTagContainer ActionTags) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasAction(const FGameplayTag ActionTag) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasActions(const FGameplayTagContainer ActionTags) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasAnyAction(const FGameplayTagContainer ActionTags) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasGoal(const FGameplayTag GoalTag) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasGoals(const FGameplayTagContainer GoalTags) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasAnyGoal(const FGameplayTagContainer GoalTags) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindSensor(const FGameplayTag SensorTag) const",
+          "type": "UAgentSensor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindBelief(const FGameplayTag BeliefTag) const",
+          "type": "UAgentBelief*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindAction(const FGameplayTag ActionTag) const",
+          "type": "UAgentAction*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindGoal(const FGameplayTag GoalTag) const",
+          "type": "UAgentGoal*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetContext() const",
+          "type": "UAgentContext*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAgentActor() const",
+          "type": "AActor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAgentPawn() const",
+          "type": "APawn*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAgentController() const",
+          "type": "AAIController*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAgentBlackboard() const",
+          "type": "UGOAPBlackboard*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetAgentGlobalBlackboard() const",
+          "type": "UGOAPBlackboard*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearPlan()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyRequestedPlan(const FPlan& NewPlan)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "BeginDestroy()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetupSensors()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetupBeliefs()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetupActions()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetupGoals()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Init()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AutoRunBehaviour()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Reset()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearStates()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ProcessBehaviour(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdatePlanIfNeeded()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateCurrentAction(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateSensors(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RequestNewPlan()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateContext()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddSensor(const FGameplayTag SensorTag, UAgentSensor* Sensor)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddBelief(const FGameplayTag BeliefTag, UAgentBelief* Belief)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddAction(const FGameplayTag ActionTag, UAgentAction* Action)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AddGoal(const FGameplayTag GoalTag, UAgentGoal* Goal)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetupBlackboard() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindEvents()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CanReplan() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnBeliefStateChanged(UAgentBelief* Belief, bool bNewState)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnActionStarted(UAgentContext* InAgentContext, UAgentAction* Action)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnActionFinished(UAgentContext* InAgentContext, UAgentAction* Action, bool bSuccess)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnGoalAchieved(UAgentContext* InAgentContext, UAgentGoal* Goal)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DrawDebugMentalState() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    },
+    {
+      "id": "data",
+      "name": "UGOAPAgentBehaviourData",
+      "kind": "Data Asset",
+      "role": "Tags and templates for actor behavior.",
+      "members": [
+        {
+          "name": "Sensors",
+          "type": "TMap<FGameplayTag, TObjectPtr<UAgentSensor>>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Beliefs",
+          "type": "TMap<FGameplayTag, TObjectPtr<UAgentBelief>>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Actions",
+          "type": "TMap<FGameplayTag, FGOAPActionCreationData>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Goals",
+          "type": "TMap<FGameplayTag, FGOAPGoalCreationData>",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "name": "UAgentContext",
+      "kind": "Runtime object",
+      "role": "Maintains the current Pawn/controller and boards.",
+      "members": [
+        {
+          "name": "Agent",
+          "type": "TObjectPtr<UGOAPAgent>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerActor",
+          "type": "TObjectPtr<AActor>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerPawn",
+          "type": "TObjectPtr<APawn>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerController",
+          "type": "TObjectPtr<AAIController>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Blackboard",
+          "type": "TObjectPtr<UGOAPBlackboard>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "GlobalBlackboard",
+          "type": "TObjectPtr<UGOAPBlackboard>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UGOAPAgent* InAgent, UGOAPBlackboard* InBlackboard, UGOAPBlackboard* InGlobalBlackboard)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetupContext(const UGOAPAgent* InAgent)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PawnChanged(APawn* Pawn)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "bb",
+      "name": "UGOAPBlackboard",
+      "kind": "Runtime object",
+      "role": "Typed local or shared information.",
+      "members": [
+        {
+          "name": "BlackboardData",
+          "type": "TObjectPtr<UGOAPBlackboardData>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "BlackboardProperties",
+          "type": "FInstancedPropertyBag",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UGOAPBlackboardData* InBlackboardData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Reset()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueInt32(const FName KeyName, const int32 InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueInt32(const FName KeyName, int32& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueInt64(const FName KeyName, const int64 InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueInt64(const FName KeyName, int64& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueFloat(const FName KeyName, const float InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueFloat(const FName KeyName, float& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueString(const FName KeyName, const FString InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueString(const FName KeyName, FString& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueText(const FName KeyName, const FText InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueText(const FName KeyName, FText& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueName(const FName KeyName, const FName InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueName(const FName KeyName, FName& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueVector(const FName KeyName, const FVector InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueVector(const FName KeyName, FVector& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueRotator(const FName KeyName, const FRotator InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueRotator(const FName KeyName, FRotator& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueTransform(const FName KeyName, const FTransform InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueTransform(const FName KeyName, FTransform& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueClass(const FName KeyName, const TSubclassOf<UObject> InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueClass(const FName KeyName, TSubclassOf<UObject>& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueBool(const FName KeyName, const bool InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueBool(const FName KeyName, bool& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueByte(const FName KeyName, const uint8 InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueByte(const FName KeyName, uint8& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueEnum(const FName KeyName, const uint8 InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueEnum(const FName KeyName, uint8& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueStruct(FName KeyName, int32 InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueStruct(const FName KeyName, int32& OutValue) const",
+          "type": "EBlackboardResult",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetValueObject(const FName KeyName, UObject* InValue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueObject(const FName KeyName, UObject*& OutValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetValueObjectAs(const FName KeyName, UClass* ExpectedClass, UObject*& OutValue) const",
+          "type": "EBlackboardResult",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "sensor",
+      "name": "UAgentSensor",
+      "kind": "Runtime object",
+      "role": "Updates game observations.",
+      "members": [
+        {
+          "name": "bCanEverUpdate",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UpdateInterval",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TimeSinceLastTick",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UAgentContext* InContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateSensor(const float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnUpdateSensor(const float DeltaTime, const float FixedDeltaTime, APawn* Pawn, AAIController* Controller, UGOAPBlackboard* Blackboard)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "belief",
+      "name": "UAgentBelief",
+      "kind": "Runtime object",
+      "role": "Evaluates a condition from current context.",
+      "members": [
+        {
+          "name": "OnBeliefStateChanged",
+          "type": "FOnBeliefStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bValue",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bLastState",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UAgentContext* InContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Evaluate()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLastState() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnEvaluate(APawn* Pawn, AAIController* Controller, UGOAPBlackboard* Blackboard)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetupInitialState()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CheckState(const bool NewState)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "name": "UAgentAction",
+      "kind": "Runtime object",
+      "role": "Executes a planned gameplay action.",
+      "members": [
+        {
+          "name": "OnActionStarted",
+          "type": "FOnActionStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnActionFinished",
+          "type": "FOnActionFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAllowsReplanning",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bUseTimeout",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TimeoutSeconds",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BasePriority",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PriorityRange",
+          "type": "FFloatRange",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PriorityOperation",
+          "type": "TObjectPtr<UDynamicValueOperation>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BaseCost",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CostRange",
+          "type": "FFloatRange",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CostOperation",
+          "type": "TObjectPtr<UDynamicValueOperation>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Preconditions",
+          "type": "TArray<FGOAPBeliefCondition>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Effects",
+          "type": "TArray<FGOAPBeliefCondition>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentPriority",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentCost",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsCompleted",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bWasSuccessful",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TimeoutTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UAgentContext* InContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterPrecondition(const FGameplayTag PreconditionTag, const bool bDesiredValue)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterEffect(const FGameplayTag EffectTag, const bool bDesiredValue)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterPrecondition(const FGameplayTag PreconditionTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterEffect(const FGameplayTag EffectTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterPreconditions(const TArray<FGOAPBeliefEntryData>& InPreconditions)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterEffects(const TArray<FGOAPBeliefEntryData>& InEffects)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetPriority(const float NewPriority)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetPriority()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPriority() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetCost(const float NewCost)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetCost()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCost() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPreconditions() const",
+          "type": "TArray<FGOAPBeliefCondition>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetEffects() const",
+          "type": "TArray<FGOAPBeliefCondition>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ArePreconditionsMet() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanActionPerform() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsCompleted() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "WasSuccessful() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartAction()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PerformAction(const float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopAction()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetPreconditionDesiredValue(const UAgentBelief* Belief, bool& OutDesiredValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetEffectDesiredValue(const UAgentBelief* Belief, bool& OutDesiredValue) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FinishExecute(const bool bSuccess)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnActionStart(APawn* Pawn, AAIController* Controller, UGOAPBlackboard* Blackboard)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnActionStop(APawn* Pawn, AAIController* Controller, UGOAPBlackboard* Blackboard, const bool bSuccess)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnActionPerform(const float DeltaTime, APawn* Pawn, AAIController* Controller, UGOAPBlackboard* Blackboard)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "StartTimeoutTimer()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FinishExecuteTimeout()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearTimeoutTimer()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClampValueInRange(const float InValue, const FFloatRange& InRange)",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ResetState()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "name": "UAgentGoal",
+      "kind": "Runtime object",
+      "role": "Describes desired effects.",
+      "members": [
+        {
+          "name": "OnGoalAchieved",
+          "type": "FOnGoalAchieved",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BasePriority",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PriorityRange",
+          "type": "FFloatRange",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PriorityOperation",
+          "type": "TObjectPtr<UDynamicValueOperation>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DesiredEffects",
+          "type": "TArray<FGOAPBeliefCondition>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentPriority",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DynamicPriority",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UAgentContext* InContext)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterDesiredEffect(const FGameplayTag EffectTag, const bool bDesiredValue)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterDesiredEffect(const FGameplayTag EffectTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterDesiredEffects(const TArray<FGOAPBeliefEntryData>& InDesiredEffects)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetPriority(const float NewPriority)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResetPriority()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPriority()",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDynamicPriority() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDesiredEffects() const",
+          "type": "TArray<FGOAPBeliefCondition>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsPursuable()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsSatisfied()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AchieveGoal()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanBeSatisfied()",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnGoalAchieve(APawn* Pawn, AAIController* Controller, UGOAPBlackboard* Blackboard)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ClampPriority(float InPriority) const",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EvaluateDesiredEffects() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "planner",
+      "name": "FPlanner",
+      "kind": "Native helper",
+      "role": "Computes and returns plans.",
+      "members": [
+        {
+          "name": "bPlanning",
+          "type": "std::atomic<bool>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "FPlanner()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "~FPlanner()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestPlan(UGOAPAgent* InAgent, const UAgentGoal* InCurrentGoal, UAgentGoal* InMostRecentGoal, const bool bAsync)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyPlan(FPlanner* PlannerInstance, const TWeakObjectPtr<UGOAPAgent> WeakAgent, const TSharedRef<FPlanComputationResult, ESPMode::ThreadSafe>& Result)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ReconstructActionStack(const UGOAPAgent* InAgent, const TArray<FActionSnapshot>& InActionSnapshots)",
+          "type": "TArray<UAgentAction*>",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ConvertActionsToSnapshots(const TMap<FGameplayTag, UAgentAction*>& InActions)",
+          "type": "TArray<FActionSnapshot>",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ConvertGoalsToSnapshots(const TMap<FGameplayTag, UAgentGoal*>& InGoals)",
+          "type": "TArray<FGoalSnapshot>",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "agent",
+      "reads",
+      "data",
+      "uses"
+    ],
+    [
+      "agent",
+      "owns",
+      "context",
+      "owns"
+    ],
+    [
+      "context",
+      "references",
+      "bb",
+      "association"
+    ],
+    [
+      "agent",
+      "owns",
+      "planner",
+      "owns"
+    ],
+    [
+      "agent",
+      "owns runtime",
+      "sensor",
+      "owns"
+    ],
+    [
+      "agent",
+      "owns runtime",
+      "belief",
+      "owns"
+    ],
+    [
+      "agent",
+      "owns runtime",
+      "action",
+      "owns"
+    ],
+    [
+      "agent",
+      "owns runtime",
+      "goal",
+      "owns"
+    ],
+    [
+      "action",
+      "checks",
+      "belief",
+      "uses"
+    ],
+    [
+      "goal",
+      "describes desired",
+      "belief",
+      "uses"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "UGOAPAgent",
+      "category": "component",
+      "role": "Runs sensors, manages plans and advances actions."
+    }
+  ]
+}

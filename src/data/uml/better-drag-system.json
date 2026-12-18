@@ -6,37 +6,529 @@
       "id": "fac",
       "name": "UBetterDragAndDropFactory",
       "kind": "Utility",
-      "role": "Validates inputs and starts the operation"
+      "role": "Validates inputs and starts the operation",
+      "members": [
+        {
+          "name": "CreateBetterDragDropOperation(const TSubclassOf<UBetterDragDropOperation> DragDropOperationClass, UUserWidget* OwnerWidget, UUserWidget* DragVisual, UObject* Payload, const ESlateVisibility OwnerWidgetVisibility, const bool bRemoveOnDrag)",
+          "type": "UBetterDragDropOperation*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "op",
       "name": "UBetterDragDropOperation",
       "kind": "Object",
-      "role": "Moves preview, routes drop and cleans up"
+      "role": "Moves preview, routes drop and cleans up",
+      "members": [
+        {
+          "name": "OwnerWidget",
+          "type": "UUserWidget*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "DragVisual",
+          "type": "UUserWidget*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "Payload",
+          "type": "UObject*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "PlayerController",
+          "type": "APlayerController*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "DropReceiver",
+          "type": "UUserWidget*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerWidgetVisibility",
+          "type": "ESlateVisibility",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bRemoveOwnerWidgetOnDrag",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CachedOwnerWidgetVisibility",
+          "type": "ESlateVisibility",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DropKeys",
+          "type": "TArray<FKey>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsDragging",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CachedSize",
+          "type": "FVector2D",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DropKeysBindings",
+          "type": "TArray<FInputKeyBinding>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UBetterDragDropOperation()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(UUserWidget* InOwnerWidget, UUserWidget* InDragVisual, UObject* InPayload, const ESlateVisibility InOwnerWidgetVisibility, const bool bRemoveOnDrag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDropKeys(const TArray<FKey>& InDropKeys)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EnterReceiver(UUserWidget* InDropReceiver)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LeaveReceiver()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsTickable() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStatId() const",
+          "type": "TStatId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerWidgetVisibility() const",
+          "type": "ESlateVisibility",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasRemoveOwnerWidgetOnDrag() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetDropKeys() const",
+          "type": "TArray<FKey>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CheckEndDrag()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CheckEndDragIfReleased(FKey Key)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateDrag(const FVector2D Size)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetDragVisualPosition(const FVector2D PositionInViewport) const",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnBeginDrag()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnEndDrag()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDragEnter(UUserWidget* EnteredWidget)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDragLeave(UUserWidget* LeftWidget)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDragDrop()",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDragCancelled()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "BeginDrag()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EndDrag()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CheckEndDragKeyEvent(FKey Key)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BindDropKeysEvent()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindDropKeysEvent()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "sub",
       "name": "UBetterDragDropSubsystem",
       "kind": "Subsystem",
-      "role": "Owns active operation and delegates"
+      "role": "Owns active operation and delegates",
+      "members": [
+        {
+          "name": "OnDragDropOperationStarted",
+          "type": "FBetterDragDropOperationStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnDragDropOperationEnded",
+          "type": "FBetterDragDropOperationEnded",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentOperation",
+          "type": "UBetterDragDropOperation*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDragDropOperation(UBetterDragDropOperation* InOperation)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearDragDropOperation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DetectBetterDragIfPressed(UUserWidget* InWidget, const FKeyEvent& KeyEvent, const TArray<FKey>& DragKeys) const",
+          "type": "FEventReply",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DetectBetterDrag(UUserWidget* InWidget) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EnterReceiver(UUserWidget* InDropReceiver) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LeaveReceiver() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryEndDrag() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsBetterDragDropping() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetBetterDragDropOperation() const",
+          "type": "UBetterDragDropOperation*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "util",
       "name": "UBetterDragDropUtility",
       "kind": "Utility",
-      "role": "Forwards calls to initialized subsystem"
+      "role": "Forwards calls to initialized subsystem",
+      "members": [
+        {
+          "name": "DragDropSubsystem",
+          "type": "TWeakObjectPtr<UBetterDragDropSubsystem>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UBetterDragDropSubsystem* InSubsystem)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetDragDropOperation(UBetterDragDropOperation* InOperation)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearDragDropOperation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DetectBetterDragIfPressed(UUserWidget* InWidget, const FKeyEvent& KeyEvent, const TArray<FKey>& DragKeys)",
+          "type": "FEventReply",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DetectBetterDrag(UUserWidget* InWidget)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EnterReceiver(UUserWidget* InDropReceiver)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LeaveReceiver()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryEndDrag()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsBetterDragDropping()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetBetterDragDropOperation()",
+          "type": "UBetterDragDropOperation*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetBetterDragDropSubsystem()",
+          "type": "UBetterDragDropSubsystem*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "recv",
       "name": "UBetterDropReceiverWidget",
       "kind": "Widget",
-      "role": "Pointer-entry integration and acceptance gate"
+      "role": "Pointer-entry integration and acceptance gate",
+      "members": [
+        {
+          "name": "DragDropSubsystem",
+          "type": "UBetterDragDropSubsystem*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsMouseEntered",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "NativeConstruct()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NativeDestruct()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanReceiveDrop() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnMouseMove(const FGeometry& InGeometry, const FPointerEvent& InMouseEvent)",
+          "type": "FReply",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NativeOnMouseLeave(const FPointerEvent& InMouseEvent)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnDragDropOperationEnded(UBetterDragDropOperation* DragDropOperation)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "iface",
       "name": "IBetterDragDropReceiver",
       "kind": "Interface",
-      "role": "Enter, leave and drop callbacks"
+      "role": "Enter, leave and drop callbacks",
+      "members": [
+        {
+          "name": "OnBetterDragDrop(UBetterDragDropOperation* DragOperation, UUserWidget* OwnerWidget, UUserWidget* DragVisual, UObject* Payload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnBetterDragEnter(UBetterDragDropOperation* DragOperation, UUserWidget* OwnerWidget, UUserWidget* DragVisual, UObject* Payload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnBetterDragLeave(UBetterDragDropOperation* DragOperation, UUserWidget* OwnerWidget, UUserWidget* DragVisual, UObject* Payload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "widget",
@@ -88,5 +580,7 @@
       "sub",
       "uses"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for UUserWidget.",
+  "designerTypes": []
 }

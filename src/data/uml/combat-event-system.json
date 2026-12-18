@@ -1,1 +1,106 @@
-{"kind":"class","caption":"World-local publication. The event is not replicated by this subsystem.","items":[{"id":"util","name":"UCombatEventUtility","kind":"Function library","role":"Forwards publication to its initialized subsystem."},{"id":"sys","name":"UCombatEventSubsystem","kind":"World subsystem","role":"Broadcasts the defeat event."},{"id":"payload","name":"FCombatDeathEvent","kind":"Struct","role":"Carries killer, victim and optional game damage type."},{"id":"base","name":"UWorldSubsystem","kind":"Engine class","role":"World-scoped lifetime."}],"edges":[["util","uses initialized reference","sys","uses"],["sys","broadcasts","payload","uses"],["sys","extends","base","extends"]]}
+{
+  "kind": "class",
+  "caption": "World-local publication. The event is not replicated by this subsystem.",
+  "items": [
+    {
+      "id": "util",
+      "name": "UCombatEventUtility",
+      "kind": "Function library",
+      "role": "Forwards publication to its initialized subsystem.",
+      "members": [
+        {
+          "name": "Initialize(UCombatEventSubsystem* InCombatEventSubsystem)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyCombatDeathEvent(const FCombatDeathEvent& CombatDeathEvent)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CombatEventSubsystem",
+          "type": "UCombatEventSubsystem*",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "sys",
+      "name": "UCombatEventSubsystem",
+      "kind": "World subsystem",
+      "role": "Broadcasts the defeat event.",
+      "members": [
+        {
+          "name": "OnDeathEvent",
+          "type": "FOnDeathEvent",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "payload",
+      "name": "FCombatDeathEvent",
+      "kind": "Struct",
+      "role": "Carries killer, victim and optional game damage type.",
+      "members": [
+        {
+          "name": "Killer",
+          "type": "TObjectPtr<AActor>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Victim",
+          "type": "TObjectPtr<AActor>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DamageType",
+          "type": "UDamageType*",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "name": "UWorldSubsystem",
+      "kind": "Engine class",
+      "role": "World-scoped lifetime."
+    }
+  ],
+  "edges": [
+    [
+      "util",
+      "uses initialized reference",
+      "sys",
+      "uses"
+    ],
+    [
+      "sys",
+      "broadcasts",
+      "payload",
+      "uses"
+    ],
+    [
+      "sys",
+      "extends",
+      "base",
+      "extends"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for UWorldSubsystem.",
+  "designerTypes": []
+}

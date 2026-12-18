@@ -1,4 +1,5 @@
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/multiplayer-sessions.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -8,7 +9,9 @@ import blueprintNodes from "@site/src/data/blueprints/multiplayer-sessions.json"
 
 Use Multiplayer Sessions to create, discover, join and clean up online sessions. It wraps Unreal's Online Subsystem; it does not replace your project's chosen provider, net driver or replicated gameplay.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

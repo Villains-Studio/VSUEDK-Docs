@@ -6,37 +6,884 @@
       "id": "util",
       "name": "UVoiceChatUtility",
       "kind": "Blueprint library",
-      "role": "Exposes login, join, connection checks and transmission."
+      "role": "Exposes login, join, connection checks and transmission.",
+      "members": [
+        {
+          "name": "VoiceChatSubsystem",
+          "type": "TWeakObjectPtr<UVoiceChatSubsystem>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UVoiceChatSubsystem* InVoiceChatSubsystem)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestLogin()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestJoinChannel(const FString& ChannelName, const ChannelType Type, const bool bConnectAudio, const bool bSwitchTransmission)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestLeaveChannel(const FString& ChannelName, const ChannelType Type)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAudioToChannel(const FString& ChannelName, ChannelType Type, const bool bConnectAudio, const bool bSwitchTransmission)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAudioToChannelsOfType(const ChannelType Type, const bool bConnectAudio, const bool bSwitchTransmission)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetTransmissionMode(const TransmissionMode Mode, const ChannelType Type, const FString& ChannelName)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsConnectedToAudio(const FString& ChannelName, const ChannelType Type)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsConnectedToChannel(const FString& ChannelName, const ChannelType Type)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsConnectedToAnyChannel()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetChannelSession(const FString& ChannelName, const ChannelType Type)",
+          "type": "IChannelSession*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetChannelSessions()",
+          "type": "TMap<ChannelId, TSharedPtr<IChannelSession>>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "sub",
       "name": "UVoiceChatSubsystem",
       "kind": "Subsystem",
-      "role": "Coordinates authentication and Vivox session operations."
+      "role": "Coordinates authentication and Vivox session operations.",
+      "members": [
+        {
+          "name": "VivoxClient",
+          "type": "IClient*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LoginSession",
+          "type": "ILoginSession*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "VivoxUserId",
+          "type": "AccountId",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AuthTicket",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestLogin()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestJoinChannel(const FString& ChannelName, const ChannelType Type, const bool bConnectAudio, const bool bSwitchTransmission) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LeaveChannel(const FString& ChannelName, const ChannelType Type) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LeaveAllChannels() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAudioToChannel(const FString& ChannelName, const ChannelType Type, const bool bConnectAudio, const bool bSwitchTransmission) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetAudioToChannelsOfType(const ChannelType Type, const bool bConnectAudio, const bool bSwitchTransmission) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetTransmissionMode(const TransmissionMode Mode, const ChannelType Type, const FString& ChannelName) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsConnectedToAudio(const FString& ChannelName, const ChannelType Type) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsConnectedToChannel(const FString& ChannelName, ChannelType Type) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsConnectedToAnyChannel() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetChannelSession(const FString& ChannelName, const ChannelType Type) const",
+          "type": "IChannelSession*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetChannelSessions() const",
+          "type": "TMap<ChannelId, TSharedPtr<IChannelSession>>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InitVivoxClient()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DeinitVivoxClient() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InitAuth()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InitAutoJoin() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InitAutoLeave() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "VivoxLogin(const FString& SecureToken, const bool bClientLogin)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "JoinChannel(const FString& ChannelName, const ChannelType Type, const bool bConnectAudio, const bool bSwitchTransmission, const FString& SecureToken, const bool bClientJoin) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AutoJoinChannel() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetChannelNameId(const FString& ChannelName) const",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "voip",
       "name": "UVivoxVOIP",
       "kind": "Component",
-      "role": "Provides speaker and listener position updates."
+      "role": "Provides speaker and listener position updates.",
+      "members": [
+        {
+          "name": "SpeakerTransform",
+          "type": "FTransform",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ListenerTransform",
+          "type": "FTransform",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bUpdateChannelPosition",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OwningController",
+          "type": "AController*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UVivoxVOIP()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateChannelPosition() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "settings",
       "name": "UVoiceChatSettings",
       "kind": "Project settings",
-      "role": "Controls authentication and automatic channel flow."
+      "role": "Controls authentication and automatic channel flow.",
+      "members": [
+        {
+          "name": "VivoxCredentials",
+          "type": "FVivoxCredentials",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bUseClientLogin",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "VivoxTokenServiceURL",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LoginEndpoint",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "JoinEndpoint",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LinkedAccountAuthTokenType",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoLogin",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoLeaveChannels",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoJoinChannel",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AutoJoinChannelName",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoJoinAudio",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoJoinTransmission",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AutoJoinChannelType",
+          "type": "ChannelType",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UVoiceChatSettings()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetVoiceChatSettings()",
+          "type": "UVoiceChatSettings*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetVivoxCredentials()",
+          "type": "FVivoxCredentials&",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "login",
       "name": "ILoginSession",
       "kind": "Vivox interface",
-      "role": "Owns the signed-in user’s channel sessions."
+      "role": "Owns the signed-in user’s channel sessions.",
+      "members": [
+        {
+          "name": "~ILoginSession()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChannelSessions() const",
+          "type": "const TMap<ChannelId, TSharedPtr<IChannelSession> > &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PresenceSubscriptions() const",
+          "type": "const TMap <AccountId, TSharedPtr<IPresenceSubscription> > &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BlockedSubscriptions() const",
+          "type": "const TSet<AccountId> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AllowedSubscriptions() const",
+          "type": "const TSet<AccountId> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CrossMutedCommunications() const",
+          "type": "const TSet<AccountId> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventSubscriptionRequestReceived",
+          "type": "SubscriptionRequestReceived",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventDirectedTextMessageReceived",
+          "type": "DirectedTextMessageReceived",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "State() const",
+          "type": "LoginState",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventStateChanged",
+          "type": "StateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventChannelJoined",
+          "type": "ChannelJoined",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventChannelLeft",
+          "type": "ChannelLeft",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentPresence()",
+          "type": "const Presence &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetCurrentPresence(const Presence &value)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LoginSessionId() const",
+          "type": "const AccountId &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginLogin(const FString &server, const FString & accessToken, FOnBeginLoginCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetChannelSession(const ChannelId &channelId)",
+          "type": "IChannelSession &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DeleteChannelSession(const ChannelId &channelId)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetCrossMutedCommunications(const AccountId &accountId, const bool &muted, FOnBeginSetCrossMutedCommunicationsCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetCrossMutedCommunications(const TSet<AccountId> &accountIdSet, const bool &muted, FOnBeginSetCrossMutedCommunicationsCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginClearCrossMutedCommunications(FOnBeginClearCrossMutedCommunicationsCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginAddBlockedSubscription(const AccountId &accountId, FOnBeginAddBlockedSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginRemoveBlockedSubscription(const AccountId & accountId, FOnBeginRemoveBlockedSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginAddAllowedSubscription(const AccountId & accountId, FOnBeginAddAllowedSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginRemoveAllowedSubscription(const AccountId & accountId, FOnBeginRemoveAllowedSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginAddPresenceSubscription(const AccountId & accountId, FOnBeginAddPresenceSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginRemovePresenceSubscription(const AccountId & accountId, FOnBeginRemovePresenceSubscriptionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSendSubscriptionReply(const AccountId & accountId, const SubscriptionReply & replyType, FOnBeginSendSubscriptionReplyCompletedDelegate theDelgate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSendDirectedMessage(const AccountId & accountId, const FString &language, const FString & message, const FString & applicationStanzaNamespace, const FString & applicationStanzaBody, FOnBeginSendDirectedMessageCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSendDirectedMessage(const AccountId & accountId, const FString & message, FOnBeginSendDirectedMessageCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventSendDirectedTextMessageFailed",
+          "type": "SendDirectedTextMessageFailed",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BeginStartAudioInjection(const FString &filePath, FOnBeginStartAudioInjectionCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopAudioInjection()",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsAudioInjecting()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetSafeVoiceConsentStatus(const bool &consentToSet, const FString &environmentId, const FString &projectId, const FString &UASToken, FOnBeginSetSafeVoiceConsentCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginGetSafeVoiceConsentStatus(const FString& environmentId, const FString& projectId, const FString& UASToken, FOnBeginGetSafeVoiceConsentCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventAudioInjectionCompleted",
+          "type": "AudioInjectionCompleted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SetTransmissionMode(TransmissionMode mode, ChannelId singleChannel)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTransmissionMode() const",
+          "type": "TransmissionMode",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTransmittingChannels() const",
+          "type": "TArray<ChannelId>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetParticipantSpeakingUpdateRate(ParticipantSpeakingUpdateRate rate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetParticipantSpeakingUpdateRate() const",
+          "type": "ParticipantSpeakingUpdateRate",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TTS()",
+          "type": "ITextToSpeech &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Logout()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLoginToken(const FString &tokenSigningKey, FTimespan tokenExpirationDuration) const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "channel",
       "name": "IChannelSession",
       "kind": "Vivox interface",
-      "role": "Manages connection, audio and 3D updates."
+      "role": "Manages connection, audio and 3D updates.",
+      "members": [
+        {
+          "name": "~IChannelSession()",
+          "type": "destructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Parent()",
+          "type": "ILoginSession &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AudioState() const",
+          "type": "ConnectionState",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventAudioStateChanged",
+          "type": "AudioStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "TextState() const",
+          "type": "ConnectionState",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventTextStateChanged",
+          "type": "TextStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ChannelState() const",
+          "type": "ConnectionState",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventChannelStateChanged",
+          "type": "ChannelStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Participants() const",
+          "type": "const TMap<FString, IParticipant *> &",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventAfterParticipantAdded",
+          "type": "AfterParticipantAdded",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventBeforeParticipantRemoved",
+          "type": "BeforeParticipantRemoved",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EventAfterParticipantUpdated",
+          "type": "AfterParticipantUpdated",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Typing() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetTyping(bool value)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventTextMessageReceived",
+          "type": "TextMessageReceived",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "IsTransmitting() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Channel() const",
+          "type": "ChannelId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginConnect(bool connectAudio, bool connectText, bool switchTransmission, const FString &accessToken, FOnBeginConnectCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Disconnect(bool deleteOnDisconnect)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetAudioConnected(bool value, bool switchTransmission, FOnBeginSetAudioConnectedCompletedDelegate callback)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetTextConnected(bool value, FOnBeginSetTextConnectedCompletedDelegate callback)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSendText(const FString &language, const FString &message, const FString &applicationStanzaNamespace, const FString &applicationStanzaBody, FOnBeginSendTextCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSendText(const FString &message, FOnBeginSendTextCompletedDelegate theDelegate)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Set3DPosition(const FVector &speakerPosition, const FVector &listenerPosition, const FVector &listenerForwardVector, const FVector &listenerUpVector)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetConnectToken(const FString & tokenSigningKey, FTimespan tokenExpirationDuration) const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EventTranscribedMessageReceived",
+          "type": "TranscribedMessageReceived",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "IsSessionBeingTranscribed() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSetChannelTranscription(bool value, const FString &accessToken, FOnBeginSetChannelTranscriptionCompletedDelegate callback)",
+          "type": "VivoxCoreError",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTranscriptionToken(const FString & tokenSigningKey, FTimespan tokenExpirationDuration) const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -76,5 +923,13 @@
       "channel",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "UVivoxVOIP",
+      "category": "component",
+      "role": "Provides speaker and listener position updates."
+    }
   ]
 }

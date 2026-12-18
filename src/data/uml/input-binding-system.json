@@ -1,1 +1,145 @@
-{"kind":"class","caption":"Input Binding registers Enhanced Input contexts for the first local player; activation and persistence remain separate.","items":[{"id":"comp","name":"UInputBindingComponent","kind":"Abstract component","role":"Triggers the configured Blueprint registration policy."},{"id":"local","name":"ULocalPlayer","kind":"Engine class","role":"Owns the Enhanced Input subsystem."},{"id":"enh","name":"UEnhancedInputLocalPlayerSubsystem","kind":"Engine subsystem","role":"Supplies user settings."},{"id":"settings","name":"UEnhancedInputUserSettings","kind":"Engine class","role":"Stores registered mapping contexts and settings."},{"id":"ctx","name":"UInputMappingContext","kind":"Engine asset","role":"Contains the mappings being registered."},{"id":"profile","name":"UEnhancedPlayerMappableKeyProfile","kind":"Engine class","role":"Return type of the profile override."}],"edges":[["comp","resolves first local player","local","uses"],["local","owns local subsystem","enh","owns"],["enh","provides","settings","uses"],["comp","reads","settings","uses"],["comp","passes configured contexts","ctx","uses"],["comp","declares profile override","profile","association"]]}
+{
+  "kind": "class",
+  "caption": "Input Binding registers Enhanced Input contexts for the first local player; activation and persistence remain separate.",
+  "items": [
+    {
+      "id": "comp",
+      "name": "UInputBindingComponent",
+      "kind": "Abstract component",
+      "role": "Triggers the configured Blueprint registration policy.",
+      "members": [
+        {
+          "name": "InputMappingContexts",
+          "type": "TArray<UInputMappingContext*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "InputUserSettings",
+          "type": "UEnhancedInputUserSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PlayerMappableKeySettings",
+          "type": "UPlayerMappableKeySettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UInputBindingComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsMappingContextRegistered(UInputMappingContext* IMC) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterInputMappingContext(UInputMappingContext* IMC) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentKeyProfile() const",
+          "type": "UEnhancedPlayerMappableKeyProfile*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    },
+    {
+      "id": "local",
+      "name": "ULocalPlayer",
+      "kind": "Engine class",
+      "role": "Owns the Enhanced Input subsystem."
+    },
+    {
+      "id": "enh",
+      "name": "UEnhancedInputLocalPlayerSubsystem",
+      "kind": "Engine subsystem",
+      "role": "Supplies user settings."
+    },
+    {
+      "id": "settings",
+      "name": "UEnhancedInputUserSettings",
+      "kind": "Engine class",
+      "role": "Stores registered mapping contexts and settings."
+    },
+    {
+      "id": "ctx",
+      "name": "UInputMappingContext",
+      "kind": "Engine asset",
+      "role": "Contains the mappings being registered."
+    },
+    {
+      "id": "profile",
+      "name": "UEnhancedPlayerMappableKeyProfile",
+      "kind": "Engine class",
+      "role": "Return type of the profile override."
+    }
+  ],
+  "edges": [
+    [
+      "comp",
+      "resolves first local player",
+      "local",
+      "uses"
+    ],
+    [
+      "local",
+      "owns local subsystem",
+      "enh",
+      "owns"
+    ],
+    [
+      "enh",
+      "provides",
+      "settings",
+      "uses"
+    ],
+    [
+      "comp",
+      "reads",
+      "settings",
+      "uses"
+    ],
+    [
+      "comp",
+      "passes configured contexts",
+      "ctx",
+      "uses"
+    ],
+    [
+      "comp",
+      "declares profile override",
+      "profile",
+      "association"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for ULocalPlayer, UEnhancedInputLocalPlayerSubsystem, UEnhancedInputUserSettings, UInputMappingContext, UEnhancedPlayerMappableKeyProfile.",
+  "designerTypes": [
+    {
+      "name": "UInputBindingComponent",
+      "category": "component",
+      "role": "Triggers the configured Blueprint registration policy."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.group { margin: 1.15rem 0 1.8rem; }
+.title { scroll-margin-block:5rem; }
+.columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.8rem; }
+.box { border:1px solid var(--v-border); padding:.75rem .85rem; }
+.heading { display:flex; align-items:center; gap:.45rem; }
+.heading h3 { margin:0; font-size:1.04rem; }
+.heading svg { width:1.2rem; height:1.2rem; flex:0 0 1.2rem; color:var(--v-accent); }
+.heading span { margin-inline-start:auto; font-size:.8rem; color:var(--v-secondary); }
+.box p { margin:.4rem 0; color:var(--v-secondary); font-size:.85rem; }
+.box ul { list-style:none; padding:0; margin:.6rem 0 0; }
+.box li { border-top:1px solid var(--v-border); margin:0; padding:.45rem 0; overflow-wrap:anywhere; }
+.box li small { display:block; color:var(--v-secondary); }

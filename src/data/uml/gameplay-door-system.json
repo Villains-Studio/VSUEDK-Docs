@@ -6,19 +6,550 @@
       "id": "n0",
       "name": "AGameplayDoorBase",
       "kind": "actor",
-      "role": "Replicates state and locked flag"
+      "role": "Replicates state and locked flag",
+      "members": [
+        {
+          "name": "OnOpeningStarted",
+          "type": "FOnOpeningStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnOpeningFinished",
+          "type": "FOnOpeningFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnClosingStarted",
+          "type": "FOnClosingStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnClosingFinished",
+          "type": "FOnClosingFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnDoorStateChanged",
+          "type": "FOnDoorStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentState",
+          "type": "EDoorState",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsLocked",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bCanCloseDoorOpening",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bCanOpenDoorOnClosing",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bUseBlockingBoxCollision",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RootSceneComponent",
+          "type": "USceneComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "DoorMesh",
+          "type": "USkeletalMeshComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "BlockingBoxCollision",
+          "type": "UBoxComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "OpeningTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ClosingTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AGameplayDoorBase()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InitDoorState()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Multi_ToggleDoor()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetLocked(const bool bLock)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OpenDoor()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OpenImmediately()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CloseDoor()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CloseImmediately()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ToggleDoor()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanOpen() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanClose() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsOpen() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsOpening() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsClose() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsClosing() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsLocked() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveOpenDoor()",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveOpenImmediately()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveCloseDoor()",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveCloseImmediately()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnStartOpen()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnStartClose()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnFinishOpen()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnFinishClose()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnDoorStateChange(EDoorState NewState)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeState(EDoorState NewState)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyChangeState(EDoorState NewState)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearTimerHandlers()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnRep_CurrentState(EDoorState PreviousState)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FinishOpen()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "FinishClose()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
     },
     {
       "id": "n1",
       "name": "AAnimatedDoor",
       "kind": "actor",
-      "role": "Plays authored open and close animations"
+      "role": "Plays authored open and close animations",
+      "members": [
+        {
+          "name": "AAnimatedDoor()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OpenAnimation",
+          "type": "UAnimSequenceBase*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OpenAnimPlayRate",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CloseAnimation",
+          "type": "UAnimSequenceBase*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CloseAnimPlayRate",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ReceiveOpenDoor_Implementation()",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveCloseDoor_Implementation()",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveOpenImmediately_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveCloseImmediately_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PlayAnimation(UAnimSequenceBase* Animation, float InitialPosition, float PlayRate) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
     },
     {
       "id": "n2",
       "name": "AInterpolatedDoor",
       "kind": "actor",
-      "role": "Moves mesh panels between transforms"
+      "role": "Moves mesh panels between transforms",
+      "members": [
+        {
+          "name": "OpenSpeed",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RelativeOpenTransform",
+          "type": "FTransform",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CloseSpeed",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RelativeCloseTransform",
+          "type": "FTransform",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bDoubleDoor",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SecondaryOpenSpeed",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SecondaryRelativeOpenTransform",
+          "type": "FTransform",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SecondaryCloseSpeed",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SecondaryRelativeCloseTransform",
+          "type": "FTransform",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SecondaryDoorMesh",
+          "type": "USkeletalMeshComponent*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "InterpolationAlpha",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "InterpolationSpeed",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "InterpolationStartTransform",
+          "type": "FTransform",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "InterpolationTargetTransform",
+          "type": "FTransform",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SecondaryInterpolationAlpha",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SecondaryInterpolationSpeed",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SecondaryInterpolationStartTransform",
+          "type": "FTransform",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SecondaryInterpolationTargetTransform",
+          "type": "FTransform",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AInterpolatedDoor()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveOpenDoor_Implementation()",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveCloseDoor_Implementation()",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveOpenImmediately_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveCloseImmediately_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaSeconds)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnFinishOpen_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnFinishClose_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginInterpolation(const FTransform& TargetTransform, float Speed)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BeginSecondaryInterpolation(const FTransform& TargetTransform, float Speed)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetDoorTransform(const FTransform& Transform, USkeletalMeshComponent* Mesh)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
     },
     {
       "id": "n3",
@@ -30,7 +561,8 @@
       "id": "n4",
       "name": "USkeletalMeshComponent",
       "kind": "component",
-      "role": "Rendered door panel"
+      "role": "Rendered door panel",
+      "category": "component"
     }
   ],
   "edges": [
@@ -58,5 +590,23 @@
       "n4",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for UAnimSequenceBase, USkeletalMeshComponent.",
+  "designerTypes": [
+    {
+      "name": "AAnimatedDoor",
+      "category": "actor",
+      "role": "Plays authored open and close animations"
+    },
+    {
+      "name": "AGameplayDoorBase",
+      "category": "actor",
+      "role": "Replicates state and locked flag"
+    },
+    {
+      "name": "AInterpolatedDoor",
+      "category": "actor",
+      "role": "Moves mesh panels between transforms"
+    }
   ]
 }

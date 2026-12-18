@@ -3,6 +3,7 @@ title: Common Shaders
 ---
 
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/common-shaders.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -10,7 +11,9 @@ import blueprintNodes from "@site/src/data/blueprints/common-shaders.json";
 
 Common Shaders is a content-only plugin. Its descriptor exposes no native classes, modules, Blueprint function library, Developer Settings, or C++ functions. You use its assets through Unreal's normal material, post-process and Blueprint workflows.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

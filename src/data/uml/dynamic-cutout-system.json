@@ -6,19 +6,222 @@
       "id": "cut",
       "name": "UMaterialCutoutController",
       "kind": "Component",
-      "role": "Tracks scalar, materials and transitions"
+      "role": "Tracks scalar, materials and transitions",
+      "members": [
+        {
+          "name": "OnTransitionStarted",
+          "type": "FOnTransitionStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnTransitionCompleted",
+          "type": "FOnTransitionCompleted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnTransitionStopped",
+          "type": "FOnTransitionStopped",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnTransitionResumed",
+          "type": "FOnTransitionResumed",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnTransitionPaused",
+          "type": "FOnTransitionPaused",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAutoSetDynamicMaterials",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DefaultCutoutAmount",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CutoutParameterInfo",
+          "type": "FMaterialParameterInfo",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "DynamicMaterials",
+          "type": "TArray<UMaterialInstanceDynamic*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentCutoutAmount",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "StartTransitionCutoutAmount",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TargetTransitionCutoutAmount",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TransitionDuration",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TransitionTimer",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsPerformingTransition",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UMaterialCutoutController()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "StartTransition(const float Duration, const float FromCutoutAmount, const float ToCutoutAmount)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "StopTransition()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ResumeTransition()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PauseTransition()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetMaterials(const TArray<UMaterialInstanceDynamic*>& InMaterials)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "AddMaterial(UMaterialInstanceDynamic* InMaterial)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveMaterial(UMaterialInstanceDynamic* InMaterial)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ClearMaterials()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetCutoutAmount(const float InCutoutAmount)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ModifyCutoutAmount(const float InCutoutAmount)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentCutoutAmount() const",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetMaterials() const",
+          "type": "TArray<UMaterialInstanceDynamic*>",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Init()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AutoCreateAndSetDynamicMaterials()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PerformTransition(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "owner",
       "name": "AActor",
       "kind": "Engine actor",
-      "role": "Owns the controller and mesh components"
+      "role": "Owns the controller and mesh components",
+      "category": "actor"
     },
     {
       "id": "mesh",
       "name": "UMeshComponent",
       "kind": "Engine component",
-      "role": "Provides installed material slots"
+      "role": "Provides installed material slots",
+      "category": "component"
     },
     {
       "id": "mid",
@@ -70,5 +273,13 @@
       "info",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for AActor, UMeshComponent, UMaterialInstanceDynamic, FMaterialParameterInfo.",
+  "designerTypes": [
+    {
+      "name": "UMaterialCutoutController",
+      "category": "component",
+      "role": "Tracks scalar, materials and transitions"
+    }
   ]
 }

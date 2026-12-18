@@ -1,1 +1,855 @@
-{"kind":"class","caption":"Only the behaviour hierarchies accepted by the current mode declaration are shown. Alternate GH-prefixed variants are documented separately.","items":[{"id":"comp","name":"UGrapplingHookComponent","kind":"Component","role":"Owns active mode and current target."},{"id":"mode","name":"FGrapplingHookMode","kind":"Struct","role":"Pairs tagged movement and search instances."},{"id":"movement","name":"UGrapplingHookMovementBehaviour","kind":"Base class","role":"Moves the virtual hook or Character."},{"id":"search","name":"UGrapplingHookTargetSeekingBehavior","kind":"Base class","role":"Finds a suitable grab point."},{"id":"moveto","name":"UMoveToBehaviour","kind":"Behaviour","role":"Moves the Character toward the chosen anchor."},{"id":"ontarget","name":"USphereTraceOnOwner","kind":"Search","role":"Tests candidates around the owner."},{"id":"onhook","name":"USphereTraceOnHook","kind":"Search","role":"Tests candidates from the simulated hook."},{"id":"target","name":"IGrabPoint","kind":"Interface","role":"World-position and eligibility contract."}],"edges":[["comp","owns","mode","owns"],["mode","owns","movement","owns"],["mode","owns","search","owns"],["moveto","extends","movement","extends"],["ontarget","extends","search","extends"],["onhook","extends","search","extends"],["comp","tracks current","target","association"],["search","resolves candidates as","target","uses"]]}
+{
+  "kind": "class",
+  "caption": "Only the behaviour hierarchies accepted by the current mode declaration are shown. Alternate GH-prefixed variants are documented separately.",
+  "items": [
+    {
+      "id": "comp",
+      "name": "UGrapplingHookComponent",
+      "kind": "Component",
+      "role": "Owns active mode and current target.",
+      "members": [
+        {
+          "name": "OnStartHooking",
+          "type": "FStartHooking",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnHookMotionStarted",
+          "type": "FHookMotionStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPerformHookMotion",
+          "type": "FPerformHookMotion",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnStopHooking",
+          "type": "FStopHooking",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnInterruptHooking",
+          "type": "FInterruptHooking",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnHookAttached",
+          "type": "FHookAttached",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnModeChanged",
+          "type": "FModeChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnNearGrapplePoint",
+          "type": "FNearGrapplePoint",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Modes",
+          "type": "TArray<FGrapplingHookMode>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bNearGrapplePointBroadcasted",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ModeMap",
+          "type": "TMap<FGameplayTag, FGrapplingHookMode>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentMode",
+          "type": "FGrapplingHookMode",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "OwnerCharacter",
+          "type": "ACharacter*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TargetGrabPoint",
+          "type": "IGrabPoint*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bTargetAcquired",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "HookLocation",
+          "type": "FVector",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHookHitObstacle",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bInitialized",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bOwnerIsMovingTowardTarget",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UGrapplingHookComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartHooking()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopHooking() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetElapsedTime() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStartDelay() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTargetGrabPointLocation() const",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTargetGrabPointMass() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetHookLocation() const",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ChangeMode(const FGameplayTag ModeTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentModeTag() const",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMode(const FGameplayTag ModeTag) const",
+          "type": "FGrapplingHookMode",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentMovementBehaviour() const",
+          "type": "UGrapplingHookMovementBehaviour*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentSearchBehaviour() const",
+          "type": "UGrapplingHookTargetSeekingBehavior*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwnerCharacter() const",
+          "type": "ACharacter*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTargetGrabPoint() const",
+          "type": "IGrabPoint*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetTargetGrabPoint(IGrabPoint* GrabPoint)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetHookLocation(const FVector& Location)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetHookHitObstacle(const bool Value)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsTargetAcquired() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasHookHitObstacle() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsOwnerMovingTowardTarget() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetOwnerMovingTowardTarget(const bool Value)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "InitializeModes()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    },
+    {
+      "id": "mode",
+      "name": "FGrapplingHookMode",
+      "kind": "Struct",
+      "role": "Pairs tagged movement and search instances.",
+      "members": [
+        {
+          "name": "FGrapplingHookMode()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ModeTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MovementBehaviour",
+          "type": "UGrapplingHookMovementBehaviour*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SearchBehaviour",
+          "type": "UGrapplingHookTargetSeekingBehavior*",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "movement",
+      "name": "UGrapplingHookMovementBehaviour",
+      "kind": "Base class",
+      "role": "Moves the virtual hook or Character.",
+      "members": [
+        {
+          "name": "StartHooking()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopHooking()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetElapsedTime() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStartDelay() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryCalculateMotionData()",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "StartDelay",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "NearGrapplePointDistance",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "bApplyMomentumDuringHookThrow",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "PreviousMovementMode",
+          "type": "EMovementMode",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "StartDelayTimer",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "bIsHooking",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "bMotionDataCalculated",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "name": "UGrapplingHookTargetSeekingBehavior",
+      "kind": "Base class",
+      "role": "Finds a suitable grab point.",
+      "members": [
+        {
+          "name": "bShowDebug",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "moveto",
+      "name": "UMoveToBehaviour",
+      "kind": "Behaviour",
+      "role": "Moves the Character toward the chosen anchor.",
+      "members": [
+        {
+          "name": "UMoveToBehaviour()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartHooking()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopHooking()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickMode(float DeltaTime)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTotalRelativeDistance() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetCurrentDirection() const",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryCalculateMotionData()",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PerformMotion(float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OrientRotationToMovement(float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetSpeed()",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetEndLocation() const",
+          "type": "FVector",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetDirection() const",
+          "type": "FVector",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CheckObstacles() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpeedCurve",
+          "type": "UCurveFloat*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LinearSpeed",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bOrientRotationToMovement",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ObstaclesTraceChannel",
+          "type": "TEnumAsByte<ECollisionChannel>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "StartRelativeLocation",
+          "type": "FVector",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TotalRelativeSquaredDistance",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "ontarget",
+      "name": "USphereTraceOnOwner",
+      "kind": "Search",
+      "role": "Tests candidates around the owner.",
+      "members": [
+        {
+          "name": "USphereTraceOnOwner()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize(UGrapplingHookComponent* InGrapplingHookComponent)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickMode(float DeltaTime)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ExitMode()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMaxDistance() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMinDistance() const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "LookForGrabPoints(TSet<TWeakInterfacePtr<IGrabPoint>>& OutGrabPoints) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetMostRelevantGrabPoint(TSet<TWeakInterfacePtr<IGrabPoint>> OutGrabPoints) const",
+          "type": "TWeakInterfacePtr<IGrabPoint>",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetTargetGrabPoint() const",
+          "type": "TWeakInterfacePtr<IGrabPoint>",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PerformSphereTrace(TArray<FHitResult>& HitResults) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GrabPointsChannel",
+          "type": "TEnumAsByte<ECollisionChannel>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RelevancyDistance",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MaxGrabDistance",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MinGrabDistance",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RelevantGrabPoints",
+          "type": "TSet<TWeakInterfacePtr<IGrabPoint>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LastTargetGrabPoint",
+          "type": "TWeakInterfacePtr<IGrabPoint>",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "onhook",
+      "name": "USphereTraceOnHook",
+      "kind": "Search",
+      "role": "Tests candidates from the simulated hook.",
+      "members": [
+        {
+          "name": "TickMode(float DeltaTime)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetGrabbingToleranceCurve(UCurveFloat* Curve)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PerformTargetDetection(FHitResult& HitResult, const FCollisionQueryParams& CollisionParams, const FVector& HookLocation)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PerformObstacleDetection(FHitResult& HitResult, const FCollisionQueryParams& CollisionParams, const FVector& HookLocation)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetGrabbingTolerance()",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GrabbableTraceChannel",
+          "type": "TEnumAsByte<ECollisionChannel>",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "GrabbingToleranceCurve",
+          "type": "UCurveFloat*",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "LinearGrabbingTolerance",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "HookCollisionTraceChannel",
+          "type": "TEnumAsByte<ECollisionChannel>",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "ObstacleTolerance",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "property"
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "name": "IGrabPoint",
+      "kind": "Interface",
+      "role": "World-position and eligibility contract.",
+      "members": [
+        {
+          "name": "GetActor()",
+          "type": "AActor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLandingPoint()",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLocation()",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMass()",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetLocation(const FVector& NewWorldLocation)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CanBeGrabbed(const ACharacter* Character)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnStartGrab()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnMoving()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnStopGrab()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsGrabbed()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Highlight()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Unhighlight()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnBecameRelevant()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnBecameGrabbable()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsStillRelevant()",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "comp",
+      "owns",
+      "mode",
+      "owns"
+    ],
+    [
+      "mode",
+      "owns",
+      "movement",
+      "owns"
+    ],
+    [
+      "mode",
+      "owns",
+      "search",
+      "owns"
+    ],
+    [
+      "moveto",
+      "extends",
+      "movement",
+      "extends"
+    ],
+    [
+      "ontarget",
+      "extends",
+      "search",
+      "extends"
+    ],
+    [
+      "onhook",
+      "extends",
+      "search",
+      "extends"
+    ],
+    [
+      "comp",
+      "tracks current",
+      "target",
+      "association"
+    ],
+    [
+      "search",
+      "resolves candidates as",
+      "target",
+      "uses"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "UGrapplingHookComponent",
+      "category": "component",
+      "role": "Owns active mode and current target."
+    }
+  ]
+}

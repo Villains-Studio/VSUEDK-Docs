@@ -1,4 +1,5 @@
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/vivox-core.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -8,7 +9,9 @@ import blueprintNodes from "@site/src/data/blueprints/vivox-core.json";
 
 Vivox Core is the bundled third-party Unreal SDK dependency for Multiplayer Voice Chat. It exposes the vendor SDK interfaces; application-specific identity, token issuance, channel choice and UI belong to your project or the [Multiplayer Voice Chat integration](./multiplayer-voice-chat.md). The baseline vendor descriptors restrict the bundled runtime and moderation modules to **Win64**; do not infer support on another platform from Unreal Editor compilation alone.
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

@@ -6,43 +6,647 @@
       "id": "n0",
       "name": "USmartRespawn",
       "kind": "component",
-      "role": "Checkpoint marker and registration entry point"
+      "role": "Checkpoint marker and registration entry point",
+      "members": [
+        {
+          "name": "OnRespawnStarted",
+          "type": "FOnRespawnStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRespawnFinished",
+          "type": "FOnRespawnFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "RespawnTag",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Priority",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bUseCustomRespawn",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CustomRespawnBehaviour",
+          "type": "TObjectPtr<USmartRespawnBehaviour>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "USmartRespawn()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CreateRespawnSnapshot()",
+          "type": "FSmartRespawnSnapshot",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterRespawn(const APlayerState* PlayerState, const bool bOverrideExisting)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterRespawn(const APlayerState* PlayerState) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyStartRespawn(const APlayerController* PlayerController, const FSmartRespawnSnapshot& RespawnSnapshot) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyFinishRespawn(const APlayerController* PlayerController, const FSmartRespawnSnapshot& RespawnSnapshot, const bool bSuccess) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
     },
     {
       "id": "n1",
       "name": "USmartRespawnSubsystem",
       "kind": "subsystem",
-      "role": "Owns register and respawn requests"
+      "role": "Owns register and respawn requests",
+      "members": [
+        {
+          "name": "OnRespawnRegistered",
+          "type": "FOnRespawnRegistered",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRespawnUnregistered",
+          "type": "FOnRespawnUnregistered",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRespawnStarted",
+          "type": "FOnRespawnBehaviourStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRespawnFinished",
+          "type": "FOnRespawnBehaviourFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRespawnRequested",
+          "type": "FOnRespawnRequested",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPostLoginRespawnRequested",
+          "type": "FOnRespawnRequested",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRestoreFinished",
+          "type": "FOnRestoreFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPostLoginRestoreFinished",
+          "type": "FOnRestoreFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Register",
+          "type": "FSmartRespawnRegister",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RegisterSaver",
+          "type": "USmartRespawnRegisterSaverBase*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RespawningPlayer",
+          "type": "APlayerController*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetRegister(const FSmartRespawnRegister& NewRegister)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRegister() const",
+          "type": "const FSmartRespawnRegister&",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterPlayerRespawn(const APlayerState* Player, const FGameplayTag& RespawnTag, FSmartRespawnSnapshot& RespawnSnapshot, const bool bOverrideExisting)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterPlayerRespawn(const APlayerState* Player, const FGameplayTag& RespawnTag)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindPlayerRespawn(const APlayerState* Player, const TSubclassOf<USmartRespawnSelectorBase> SelectorClass, FGameplayTag& OutRespawnTag, FSmartRespawnSnapshot& OutRespawnSnapshot)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPlayerRespawn(const APlayerState* Player, const FGameplayTag& RespawnTag, FSmartRespawnSnapshot& OutRespawnSnapshot) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPlayerRespawns(const APlayerState* Player, TMap<FGameplayTag, FSmartRespawnSnapshot>& OutRespawns) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearPlayerRespawns(const APlayerState* Player)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearRegister()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SaveRegister() const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RestoreRegister()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestRespawnPlayer(APlayerController* PlayerController, TSubclassOf<USmartRespawnSelectorBase> InSelectorClass)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RequestRespawnPlayerAt(APlayerController* PlayerController, const FGameplayTag& RespawnTag)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyRespawnStart(const APlayerController* PlayerController, const FGameplayTag& RespawnTag, const FSmartRespawnSnapshot& RespawnSnapshot, USmartRespawnBehaviour* RespawnBehaviour) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyRespawnFinish(const APlayerController* PlayerController, const FGameplayTag& RespawnTag, const FSmartRespawnSnapshot& RespawnSnapshot, const bool bSuccess) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HandleRespawnPlayer(APlayerController* PlayerController, TSubclassOf<USmartRespawnSelectorBase> InSelectorClass)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "HandleRespawnPlayerAt(APlayerController* PlayerController, const FGameplayTag& RespawnTag)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "StartStreamingSourceRespawn(APlayerController* PlayerController, const FGameplayTag RespawnTag, const FSmartRespawnSnapshot& RespawnSnapshot, FName PlayerId)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnPostLogin(AGameModeBase* GameModeBase, APlayerController* PlayerController)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnPossessedPawnChanged(APawn* OldPawn, APawn* NewPawn)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "InitStartRespawnPlayer(APlayerController* PlayerController)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NewEntrySave() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterFinishRestore(const bool bSuccess) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoginRegisterFinishRestore(const bool bSuccess)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoginRespawnPlayer()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoginRestore()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PostLoginShouldRespawnPlayer() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EnableInput(APlayerController* PlayerController)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DisableInput(APlayerController* PlayerController)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetPlayerId(const APlayerState* Player)",
+          "type": "FName",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsPlayFromHere(APlayerController* PlayerController)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnRespawnStreamingSourceCompleted(APlayerController* PlayerController, const FGameplayTag& RespawnTag, const FSmartRespawnSnapshot& RespawnSnapshot)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n2",
       "name": "FSmartRespawnRegister",
       "kind": "record",
-      "role": "Stored checkpoint entries"
+      "role": "Stored checkpoint entries",
+      "members": [
+        {
+          "name": "PlayerRespawns",
+          "type": "TMap<FName, FRespawnRegisterValue>",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "n3",
       "name": "USmartRespawnSelectorBase",
       "kind": "strategy",
-      "role": "Selects among eligible entries"
+      "role": "Selects among eligible entries",
+      "members": [
+        {
+          "name": "ChoosePlayerRespawn(const TMap<FGameplayTag, FSmartRespawnSnapshot>& Respawns, FGameplayTag& OutRespawnTag, FSmartRespawnSnapshot& OutRespawnSnapshot)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindBestRespawnByPriority(const TMap<FGameplayTag, FSmartRespawnSnapshot>& Respawns, FGameplayTag& OutRespawnTag, FSmartRespawnSnapshot& OutRespawnSnapshot)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "FindBestRespawnMostRecent(const TMap<FGameplayTag, FSmartRespawnSnapshot>& Respawns, FGameplayTag& OutRespawnTag, FSmartRespawnSnapshot& OutRespawnSnapshot)",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n4",
       "name": "USmartRespawnRegisterSaverBase",
       "kind": "strategy",
-      "role": "Saves and restores register"
+      "role": "Saves and restores register",
+      "members": [
+        {
+          "name": "OnRegisterRestored",
+          "type": "FOnRegisterRestored",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsRestored",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsRestoring",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SaveRegister(const FSmartRespawnRegister& RespawnsRegister)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RestoreRegister()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsRestored() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsRestoring() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnSaveRegister(const FSmartRespawnRegister& RespawnsRegister)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnRestoreRegister()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnRestoreFinish(const bool bSuccess)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "FinishRestore(const bool bSuccess)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetRegister(const FSmartRespawnRegister& RespawnsRegister)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n5",
       "name": "ARespawnStreamingSource",
       "kind": "actor",
-      "role": "Waits for relevant streamed readiness"
+      "role": "Waits for relevant streamed readiness",
+      "members": [
+        {
+          "name": "OnRespawnStreamingSourceCompleted",
+          "type": "FOnRespawnStreamingSourceCompleted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StreamingSource",
+          "type": "TObjectPtr<UWorldPartitionStreamingSourceComponent>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PlayerController",
+          "type": "TObjectPtr<APlayerController>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RespawnTag",
+          "type": "FGameplayTag",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RespawnSnapshot",
+          "type": "FSmartRespawnSnapshot",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ARespawnStreamingSource()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(APlayerController* InPlayerController, FGameplayTag InRespawnTag, const FSmartRespawnSnapshot& InRespawnSnapshot)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsStreamingCompleted() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaSeconds)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
     },
     {
       "id": "n6",
       "name": "USmartRespawnBehaviour",
       "kind": "strategy",
-      "role": "Applies an accepted snapshot"
+      "role": "Applies an accepted snapshot",
+      "members": [
+        {
+          "name": "OnRespawnStarted",
+          "type": "FOnRespawnStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnRespawnFinished",
+          "type": "FOnRespawnFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PlayerController",
+          "type": "APlayerController*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RespawnTag",
+          "type": "FGameplayTag",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RespawnSnapshot",
+          "type": "FSmartRespawnSnapshot",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "SmartRespawn",
+          "type": "USmartRespawn*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Owner",
+          "type": "AActor*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "StartRespawn(APlayerController* InPlayerController, FGameplayTag InRespawnTag, const FSmartRespawnSnapshot& InRespawnSnapshot)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetSmartRespawn() const",
+          "type": "USmartRespawn*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetOwner() const",
+          "type": "AActor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnRespawnStart(const APlayerController* InPlayerController, const FGameplayTag& InRespawnTag, const FSmartRespawnSnapshot& InRespawnSnapshot)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnRespawnFinish(const APlayerController* InPlayerController, const FGameplayTag& InRespawnTag, const FSmartRespawnSnapshot& InRespawnSnapshot, const bool bSuccess)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyRespawnSnapshot(const FSmartRespawnSnapshot& InRespawnSnapshot, const bool bFinish, const bool bSuccess)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "FinishExecute(const bool bSuccess)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyStartRespawn()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyFinishRespawn(bool bSuccess)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -82,5 +686,18 @@
       "n6",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "ARespawnStreamingSource",
+      "category": "actor",
+      "role": "Waits for relevant streamed readiness"
+    },
+    {
+      "name": "USmartRespawn",
+      "category": "component",
+      "role": "Checkpoint marker and registration entry point"
+    }
   ]
 }

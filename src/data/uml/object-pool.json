@@ -6,49 +6,468 @@
       "id": "sub",
       "name": "UObjectPoolSubsystem",
       "kind": "World subsystem",
-      "role": "Creates the configured manager in allowed authoritative worlds."
+      "role": "Creates the configured manager in allowed authoritative worlds.",
+      "members": [
+        {
+          "name": "ObjectPoolSettings",
+          "type": "const UObjectPoolSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentPoolsManager",
+          "type": "UPoolsManager*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UObjectPoolSubsystem()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnWorldBeginPlay(UWorld& InWorld)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindPoolsManagersDataForGamemode(const AGameModeBase* GameMode) const",
+          "type": "const FPoolsManagersData*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "cfg",
       "name": "UObjectPoolSettings",
       "kind": "Config object",
-      "role": "Groups pool definitions by allowed GameMode."
+      "role": "Groups pool definitions by allowed GameMode.",
+      "members": [
+        {
+          "name": "PoolsManagers",
+          "type": "TArray<FPoolsManagersData>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UObjectPoolSettings(const FObjectInitializer& ObjectInitializer)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "manager",
       "name": "UPoolsManager",
       "kind": "Manager",
-      "role": "Initializes pools and resolves them by tag or class."
+      "role": "Initializes pools and resolves them by tag or class.",
+      "members": [
+        {
+          "name": "PoolsData",
+          "type": "TArray<FActorPoolData>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ActorPools",
+          "type": "TArray<UActorPool*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WorldContextObject",
+          "type": "UWorld*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UPoolsManager()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Init(UWorld* InWorldContextObject, const TArray<FActorPoolData>& InPoolsData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPoolByTag(FGameplayTag PoolTag) const",
+          "type": "UActorPool*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPoolByClass(const TSubclassOf<AActor> ActorClass) const",
+          "type": "UActorPool*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginDestroy()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "InitPools()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DestroyPools()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsValidPool(const FActorPoolData& PoolData) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "factory",
       "name": "UObjectPoolFactory",
       "kind": "Blueprint library",
-      "role": "Constructs and initializes actor pools."
+      "role": "Constructs and initializes actor pools.",
+      "members": [
+        {
+          "name": "CreatePool(UWorld* WorldContextObject, const FActorPoolData& PoolData)",
+          "type": "UActorPool*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "pool",
       "name": "UActorPool",
       "kind": "Pool",
-      "role": "Tracks reusable actors and dispatches reuse hooks."
+      "role": "Tracks reusable actors and dispatches reuse hooks.",
+      "members": [
+        {
+          "name": "AvailableActors",
+          "type": "TArray<AActor*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UsedActors",
+          "type": "TArray<AActor*>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PooledActorClass",
+          "type": "TSubclassOf<AActor>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "WorldContextObject",
+          "type": "TObjectPtr<UWorld>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PoolData",
+          "type": "FActorPoolData",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(const TObjectPtr<UWorld>& InWorldContextObject, const FActorPoolData& InPoolData)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DestroyPool()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPoolTag() const",
+          "type": "FGameplayTag",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetActorClass() const",
+          "type": "TSubclassOf<AActor>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AcquireActorAtLocation(const FVector Location)",
+          "type": "AActor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AcquireActorAtLocationAndRotation(const FVector Location, const FRotator Rotation)",
+          "type": "AActor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AcquireActor(const FTransform& SpawnTransform, const bool bApplyScale)",
+          "type": "AActor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReceiveAcquireActor(const FTransform SpawnTransform, const bool bApplyScale)",
+          "type": "AActor*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReleaseActor(AActor* InActor)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetActorClass(const TSubclassOf<AActor>& InActorClass)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnInstances(const int32 InCount)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SpawnInstance(const FTransform& SpawnTransform, const bool bApplyScale)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PushActor(AActor* Actor)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "PopActor(const FTransform& SpawnTransform, const bool bApplyScale)",
+          "type": "AActor*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsFull() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "IsEmpty() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetActorEnabled(AActor* Actor, bool bIsEnabled) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearActor(AActor* Actor)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "iface",
       "name": "IPooledActor",
       "kind": "Interface",
-      "role": "Contract for assignment, activation, return and cleanup."
+      "role": "Contract for assignment, activation, return and cleanup.",
+      "members": [
+        {
+          "name": "OnPooledActorBeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnPooledActorEndPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AssignActorPool(UActorPool* InActorPool)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetActorPool() const",
+          "type": "UActorPool*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReleasePooledActor()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClearPooledActor()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "base",
       "name": "APooledActorBase",
       "kind": "Actor base",
-      "role": "Optional built-in implementation of the pooling interface."
+      "role": "Optional built-in implementation of the pooling interface.",
+      "members": [
+        {
+          "name": "ActorPool",
+          "type": "UActorPool*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "APooledActorBase()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NativeReleasePooledActor()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NativeGetActorPool() const",
+          "type": "UActorPool*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "AssignActorPool_Implementation(UActorPool* InActorPool)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetActorPool_Implementation() const",
+          "type": "UActorPool*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ReleasePooledActor_Implementation()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ClearPooledActor_Implementation()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
     },
     {
       "id": "helpers",
       "name": "UPoolsUtility",
       "kind": "Blueprint library",
-      "role": "Resolves pools through the active manager."
+      "role": "Resolves pools through the active manager.",
+      "members": [
+        {
+          "name": "PoolsManager",
+          "type": "TWeakObjectPtr<UPoolsManager>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UPoolsManager* InPoolsManager)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPoolByTag(FGameplayTag PoolTag)",
+          "type": "UActorPool*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPoolByClass(const TSubclassOf<AActor> ActorClass)",
+          "type": "UActorPool*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -100,5 +519,13 @@
       "manager",
       "uses"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "APooledActorBase",
+      "category": "actor",
+      "role": "Optional built-in implementation of the pooling interface."
+    }
   ]
 }

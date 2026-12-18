@@ -1,1 +1,555 @@
-{"kind":"class","caption":"Providers generate virtual positions and own their reservations. Validators gate them, evaluators score them.","items":[{"id":"comp","name":"UCombatAllocator","kind":"Component","role":"Selects providers by Gameplay Tag."},{"id":"p","name":"UCombatSlotsProviderBase","kind":"Base class","role":"Generates, validates and reserves slots."},{"id":"circle","name":"UCombatSlotsProvider_Circle","kind":"Provider","role":"Generates a ring of virtual positions."},{"id":"square","name":"UCombatSlotsProvider_Square","kind":"Provider","role":"Generates a ground grid."},{"id":"cube","name":"UCombatSlotsProvider_Cube","kind":"Provider","role":"Generates layers of virtual positions."},{"id":"val","name":"UCombatSlotValidatorBase","kind":"Base class","role":"Checks whether a slot is usable."},{"id":"eval","name":"UCombatSlotEvaluatorBase","kind":"Base class","role":"Scores an eligible slot."},{"id":"slot","name":"FCombatSlot","kind":"Struct","role":"Location, occupant, validity."}],"edges":[["comp","owns providers","p","owns"],["p","owns validators","val","owns"],["p","uses evaluators","eval","uses"],["p","stores slots","slot","owns"],["circle","extends","p","extends"],["square","extends","p","extends"],["cube","extends","p","extends"]]}
+{
+  "kind": "class",
+  "caption": "Providers generate virtual positions and own their reservations. Validators gate them, evaluators score them.",
+  "items": [
+    {
+      "id": "comp",
+      "name": "UCombatAllocator",
+      "kind": "Component",
+      "role": "Selects providers by Gameplay Tag.",
+      "members": [
+        {
+          "name": "SlotsProviders",
+          "type": "TMap<FGameplayTag, UCombatSlotsProviderBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UCombatAllocator()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deactivate()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetSlot(const FGameplayTag ProviderTag, const AActor* Requester, FCombatSlot& OutSlot)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetSlotAt(const FGameplayTag ProviderTag, const int32 SlotIndex, FCombatSlot& OutSlot)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClaimSlot(const FGameplayTag ProviderTag, AActor* Requester, int32& OutSlotIndex)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClaimSlotAt(const FGameplayTag ProviderTag, AActor* Requester, const int32 SlotIndex)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReleaseSlot(const FGameplayTag ProviderTag, const AActor* Requester)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReleaseSlotAt(const FGameplayTag ProviderTag, const int32 SlotIndex)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReleaseAllSlots(const FGameplayTag ProviderTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReleaseSlotFromAllProviders(const AActor* Requester)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasSlot(const FGameplayTag ProviderTag, const AActor* Requester, int32& OutSlotIndex) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasAvailableSlots(const FGameplayTag ProviderTag) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FindUsingProviders(const AActor* Requester, TArray<FGameplayTag>& OutProviderTags) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "InitProviders()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "TickProviders(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    },
+    {
+      "id": "p",
+      "name": "UCombatSlotsProviderBase",
+      "kind": "Base class",
+      "role": "Generates, validates and reserves slots.",
+      "members": [
+        {
+          "name": "NumSlots",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SlotValidators",
+          "type": "TArray<TObjectPtr<UCombatSlotValidatorBase>>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SlotEvaluators",
+          "type": "TArray<TObjectPtr<UCombatSlotEvaluatorBase>>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bProjectToNavMesh",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bProjectValidate",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "NavMeshProjectionExtent",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CombatSlots",
+          "type": "TArray<FCombatSlot>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "OccupantsLookupMap",
+          "type": "TMap<TWeakObjectPtr<const AActor>, int32>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetSlot(const AActor* Requester, FCombatSlot& OutSlot) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TryGetSlotAt(const int32 SlotIndex, FCombatSlot& OutSlot) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClaimSlot(AActor* Requester, int32& OutSlotIndex)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ClaimSlotAt(AActor* Requester, const int32 SlotIndex)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReleaseSlot(const AActor* Requester)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReleaseSlotAt(const int32 SlotIndex)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ReleaseAllSlots()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasSlot(const AActor* Requester, int32& OutSlotIndex) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasAvailableSlots() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ComputeSlotLocation(const int32& SlotIndex, const FVector& ProviderLocation, FVector& OutLocation)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ChooseBestSlot(const AActor* Requester, int32& OutBestSlotIndex) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EvaluateSlot(const FCombatSlot& Slot, const FVector& ProviderLocation, const AActor* Requester) const",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateSlots()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ComputeSlotValidation(FCombatSlot& Slot, const FVector& ProviderLocation)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OccupySlot(AActor* Requester, const int32 SlotIndex)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateSlots()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ComputeSlot(const int32 SlotIndex, const FVector& ProviderLocation)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ProjectSlotOnNavMesh(FVector& Location) const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearSlotAt(int32 SlotIndex)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearSlot(FCombatSlot& Slot)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearSlotIfNeeded(FCombatSlot& Slot)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetProviderLocation() const",
+          "type": "FVector",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "RemoveInvalidOccupantsKeys()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DebugDrawSlots()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "circle",
+      "name": "UCombatSlotsProvider_Circle",
+      "kind": "Provider",
+      "role": "Generates a ring of virtual positions.",
+      "members": [
+        {
+          "name": "Radius",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Angle",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ComputeSlotLocation_Implementation(const int32& SlotIndex, const FVector& ProviderLocation, FVector& OutLocation)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "square",
+      "name": "UCombatSlotsProvider_Square",
+      "kind": "Provider",
+      "role": "Generates a ground grid.",
+      "members": [
+        {
+          "name": "SlotSpacing",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ComputeSlotLocation_Implementation(const int32& SlotIndex, const FVector& ProviderLocation, FVector& OutLocation)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "cube",
+      "name": "UCombatSlotsProvider_Cube",
+      "kind": "Provider",
+      "role": "Generates layers of virtual positions.",
+      "members": [
+        {
+          "name": "HalfGridSize",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SlotSpacing",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UCombatSlotsProvider_Cube()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ComputeSlotLocation_Implementation(const int32& SlotIndex, const FVector& ProviderLocation, FVector& OutLocation)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "val",
+      "name": "UCombatSlotValidatorBase",
+      "kind": "Base class",
+      "role": "Checks whether a slot is usable.",
+      "members": [
+        {
+          "name": "bValue",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ValidateSlot(const FCombatSlot& CombatSlot, const FVector& ProviderLocation) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsSlotValid(const FVector& ProviderLocation, const FVector& SlotLocation, AActor* Occupant) const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "eval",
+      "name": "UCombatSlotEvaluatorBase",
+      "kind": "Base class",
+      "role": "Scores an eligible slot.",
+      "members": [
+        {
+          "name": "ScoreMultiplier",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Evaluate(const FCombatSlot& Slot, const FVector& ProviderLocation, const AActor* Requester) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EvaluateSlot(const FCombatSlot& Slot, const FVector& ProviderLocation, const AActor* Requester) const",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "id": "slot",
+      "name": "FCombatSlot",
+      "kind": "Struct",
+      "role": "Location, occupant, validity.",
+      "members": [
+        {
+          "name": "Location",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Occupant",
+          "type": "TWeakObjectPtr<AActor>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsValid",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "IsAvailable() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "comp",
+      "owns providers",
+      "p",
+      "owns"
+    ],
+    [
+      "p",
+      "owns validators",
+      "val",
+      "owns"
+    ],
+    [
+      "p",
+      "uses evaluators",
+      "eval",
+      "uses"
+    ],
+    [
+      "p",
+      "stores slots",
+      "slot",
+      "owns"
+    ],
+    [
+      "circle",
+      "extends",
+      "p",
+      "extends"
+    ],
+    [
+      "square",
+      "extends",
+      "p",
+      "extends"
+    ],
+    [
+      "cube",
+      "extends",
+      "p",
+      "extends"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "UCombatAllocator",
+      "category": "component",
+      "role": "Selects providers by Gameplay Tag."
+    }
+  ]
+}

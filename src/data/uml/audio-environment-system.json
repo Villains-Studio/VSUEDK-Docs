@@ -6,55 +6,710 @@
       "id": "sub",
       "name": "UAudioEnvironmentSubsystem",
       "kind": "Subsystem",
-      "role": "Coordinates world evaluation and registration"
+      "role": "Coordinates world evaluation and registration",
+      "members": [
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShouldCreateSubsystem(UObject* Outer) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStatId() const",
+          "type": "TStatId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterVolume(AAudioEnvironmentVolume* InVolume)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterVolume(AAudioEnvironmentVolume* InVolume)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRegisteredVolumeCount() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterListener(TScriptInterface<IAudioEnvironmentListener> InListener)",
+          "type": "FGuid",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterPlayerListener(APlayerController* InController)",
+          "type": "FGuid",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterListener(const FGuid& InListenerID)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetRegisteredListenerCount() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "RegisterBackend(UObject* InBackendObject)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterBackend(UObject* InBackendObject)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetListenerState(const FGuid& InListenerID, FAudioEnvironmentListenerState& OutState) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPrimaryListenerState(FAudioEnvironmentListenerState& OutState) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetActiveVolumesForListener(const FGuid& InListenerID) const",
+          "type": "TArray<FAudioEnvironmentVolumeWeight>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ForceEvaluate()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnEnvironmentStateChanged",
+          "type": "FOnAudioEnvironmentStateChanged",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnEnvironmentTick",
+          "type": "FOnAudioEnvironmentTick",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "SetDebugVisualizationEnabled(bool bInEnabled)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsDebugVisualizationEnabled() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Evaluator",
+          "type": "TObjectPtr<UAudioEnvironmentEvaluator>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "OwnedPlayerListeners",
+          "type": "TArray<TObjectPtr<UAudioEnvironmentPlayerListener>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RegisteredVolumes",
+          "type": "TArray<TWeakObjectPtr<AAudioEnvironmentVolume>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RegisteredListeners",
+          "type": "TArray<FListenerEntry>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RegisteredBackends",
+          "type": "TArray<TWeakObjectPtr<UObject>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TimeSinceLastEvaluation",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bDebugVisualizationEnabled",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "EvaluateAllListeners()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "EvaluateListener(FListenerEntry& InOutEntry)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyStateChanged(const FAudioEnvironmentListenerState& InPrev, const FAudioEnvironmentListenerState& InNew)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "NotifyStateTick(const FAudioEnvironmentListenerState& InState)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "DrawDebug() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CleanupStaleVolumes()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CleanupStaleListeners()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CleanupStaleBackends()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "eval",
       "name": "UAudioEnvironmentEvaluator",
       "kind": "Helper",
-      "role": "Gathers candidates and evaluates listener state"
+      "role": "Gathers candidates and evaluates listener state",
+      "members": [
+        {
+          "name": "Evaluate(const FGuid& InListenerID, const FVector& InListenerLocation, const TArray<TWeakObjectPtr<AAudioEnvironmentVolume>>& InVolumes, int32 InMaxVolumes, EAudioEnvironmentPriorityMode InPriorityMode, float InCurrentTime) const",
+          "type": "FAudioEnvironmentListenerState",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "HasStateChangedSignificantly(const FAudioEnvironmentListenerState& InPrev, const FAudioEnvironmentListenerState& InNext, float InThreshold) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GatherVolumeWeights(const FVector& InLocation, const TArray<TWeakObjectPtr<AAudioEnvironmentVolume>>& InVolumes, int32 InMaxVolumes) const",
+          "type": "TArray<FAudioEnvironmentVolumeWeight>",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "blend",
       "name": "UAudioEnvironmentBlender",
       "kind": "Utility",
-      "role": "Combines effective volume parameters"
+      "role": "Combines effective volume parameters",
+      "members": [
+        {
+          "name": "Blend(const TArray<FAudioEnvironmentVolumeWeight>& InVolumeWeights, EAudioEnvironmentPriorityMode InPriorityMode)",
+          "type": "FAudioEnvironmentParameters",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AdditiveBlend(const TArray<FAudioEnvironmentVolumeWeight>& InVolumeWeights)",
+          "type": "FAudioEnvironmentParameters",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OverrideBlend(const TArray<FAudioEnvironmentVolumeWeight>& InVolumeWeights)",
+          "type": "FAudioEnvironmentParameters",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Smoothstep(float InT)",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyBlendMode(float InNormalizedDepth, EAudioEnvironmentBlendMode InMode)",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "WeightedSum(const TArray<FWeightedParamEntry>& InEntries)",
+          "type": "FAudioEnvironmentParameters",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "volume",
       "name": "AAudioEnvironmentVolume",
       "kind": "Actor",
-      "role": "Box influence and weight curve"
+      "role": "Box influence and weight curve",
+      "members": [
+        {
+          "name": "AAudioEnvironmentVolume()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BoxComponent",
+          "type": "TObjectPtr<UBoxComponent>",
+          "visibility": "protected",
+          "kind": "property"
+        },
+        {
+          "name": "GetBoxComponent() const",
+          "type": "UBoxComponent*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Preset",
+          "type": "TObjectPtr<UAudioEnvironmentPreset>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Priority",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bEnabled",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BlendDistance",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BlendMode",
+          "type": "EAudioEnvironmentBlendMode",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BlendCurve",
+          "type": "TObjectPtr<UCurveFloat>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LayerTag",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EvaluateWeightAtLocation(const FVector& InWorldLocation) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetParameters() const",
+          "type": "FAudioEnvironmentParameters",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetPriority() const",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsEnabled() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsLocationInside(const FVector& InWorldLocation) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetNormalizedDepth(const FVector& InWorldLocation, float InBlendDistance) const",
+          "type": "float",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetClosestSurfacePoint(const FVector& InWorldLocation) const",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetShapeBounds() const",
+          "type": "FBoxSphereBounds",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BeginPlay()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EndPlay(const EEndPlayReason::Type EndPlayReason)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnConstruction(const FTransform& Transform)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ApplyBlendCurve(float InNormalizedDepth) const",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SyncLayerTagFromPreset()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ],
+      "category": "actor"
     },
     {
       "id": "preset",
       "name": "UAudioEnvironmentPreset",
       "kind": "Data asset",
-      "role": "Named audio values and layer"
+      "role": "Named audio values and layer",
+      "members": [
+        {
+          "name": "UAudioEnvironmentPreset()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EnvironmentName",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "LayerTag",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Parameters",
+          "type": "FAudioEnvironmentParameters",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "GetParameters() const",
+          "type": "FAudioEnvironmentParameters",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetLayerTag() const",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetEnvironmentName() const",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsDataValid(FDataValidationContext& Context) const",
+          "type": "EDataValidationResult",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "listener",
       "name": "UAudioEnvironmentPlayerListener",
       "kind": "Adapter",
-      "role": "Local controller/pawn position"
+      "role": "Local controller/pawn position",
+      "members": [
+        {
+          "name": "Initialize(APlayerController* InController, const FGuid& InListenerID)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetListenerID() const",
+          "type": "FGuid",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetListenerLocation() const",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsListenerActive() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetListenerDebugName() const",
+          "type": "FString",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "WeakController",
+          "type": "TWeakObjectPtr<APlayerController>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "ListenerID",
+          "type": "FGuid",
+          "visibility": "private",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "backend",
       "name": "UAudioEnvironmentBackendObject",
       "kind": "Adapter",
-      "role": "Blueprint-compatible output hooks"
+      "role": "Blueprint-compatible output hooks",
+      "members": [
+        {
+          "name": "OnListenerEnvironmentChanged(const FGuid& InListenerID, const FAudioEnvironmentListenerState& InPrevState, const FAudioEnvironmentListenerState& InNewState)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnListenerEnvironmentTick(const FGuid& InListenerID, const FAudioEnvironmentListenerState& InCurrentState)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Shutdown()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BP_OnListenerEnvironmentChanged(const FGuid& InListenerID, const FAudioEnvironmentListenerState& InPrevState, const FAudioEnvironmentListenerState& InNewState)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "BP_OnListenerEnvironmentTick(const FGuid& InListenerID, const FAudioEnvironmentListenerState& InCurrentState)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "BP_Initialize()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "BP_Shutdown()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "iface",
       "name": "IAudioEnvironmentBackend",
       "kind": "Interface",
-      "role": "Native backend callback contract"
+      "role": "Native backend callback contract",
+      "members": [
+        {
+          "name": "OnListenerEnvironmentChanged(const FGuid& InListenerID, const FAudioEnvironmentListenerState& InPrevState, const FAudioEnvironmentListenerState& InNewState)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnListenerEnvironmentTick(const FGuid& InListenerID, const FAudioEnvironmentListenerState& InCurrentState)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Shutdown()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "state",
       "name": "FAudioEnvironmentListenerState",
       "kind": "Struct",
-      "role": "Snapshot of listener and blended values"
+      "role": "Snapshot of listener and blended values",
+      "members": [
+        {
+          "name": "ListenerID",
+          "type": "FGuid",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Location",
+          "type": "FVector",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "BlendedParameters",
+          "type": "FAudioEnvironmentParameters",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ActiveVolumes",
+          "type": "TArray<FAudioEnvironmentVolumeWeight>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EvaluationTime",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "IsValid() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -106,5 +761,13 @@
       "iface",
       "implements"
     ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": [
+    {
+      "name": "AAudioEnvironmentVolume",
+      "category": "actor",
+      "role": "Box influence and weight curve"
+    }
   ]
 }

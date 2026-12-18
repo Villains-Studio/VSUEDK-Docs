@@ -6,19 +6,187 @@
       "id": "facade",
       "name": "USteamAchievementsUtility",
       "kind": "Blueprint library",
-      "role": "Offers the request and meta ID calls."
+      "role": "Offers the request and meta ID calls.",
+      "members": [
+        {
+          "name": "SteamAchievementsSubsystem",
+          "type": "USteamAchievementsSubsystem*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UnlockAchievementRequest(const FName AchName, const float Progress)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "SetMetaAchievementName(const FName& InMetaName)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Initialize(USteamAchievementsSubsystem* Subsystem)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Initialized()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "sub",
       "name": "USteamAchievementsSubsystem",
       "kind": "Subsystem",
-      "role": "Processes and replays queued requests."
+      "role": "Processes and replays queued requests.",
+      "members": [
+        {
+          "name": "AchievementsQueue",
+          "type": "TArray<FAchievementRequest>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsProcessingQueue",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MetaAchievementId",
+          "type": "FName",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LastAchievementRequested",
+          "type": "FName",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsSteamOnline",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnlockAchievementRequest(const FName AchName, const float Progress)",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateAchievementsQueue()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnAchievementWritten(const FUniqueNetId& UserId, bool bWasSuccessful)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ReadAchievements()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "OnAchievementsRead(const FUniqueNetId& UserId, bool bWasSuccessful)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AllAchievementUnlockedCheck()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetMetaAchievementName(const FName& InMetaName)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetLocalAchievementsFilePath() const",
+          "type": "FString",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SaveLocalAchievement(const FName& AchievementId, const float Progress) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "LoadLocalAchievements(TArray<FAchievementRequest>& OutAchievements) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SyncLocalAchievements()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "entry",
       "name": "FAchievementRequest",
       "kind": "Internal struct",
-      "role": "Holds achievement API ID and progress."
+      "role": "Holds achievement API ID and progress.",
+      "members": [
+        {
+          "name": "AchievementName",
+          "type": "FName",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AchievementProgress",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "FAchievementRequest()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FAchievementRequest(const FName AchName, const float Progress)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "operator",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "provider",
@@ -58,5 +226,7 @@
       "local",
       "uses"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for IOnlineAchievements, Local pending records.",
+  "designerTypes": []
 }

@@ -8,6 +8,10 @@ sidebar_position: 1
 
 Every listed descriptor has a guide anchored to the UE 5.7 preview baseline. Each guide covers setup, a usage example and checks to run in your own project. Vivox Core is a bundled third-party SDK, not a separately maintained VSUEDK feature.
 
+## Browse by category
+
+[Common](./categories/common.md) · [Gameplay](./categories/gameplay.md) · [Presentation](./categories/presentation.md) · [Integrations](./categories/integrations.md) · [Online](./categories/online.md) · [ThirdParty](./categories/thirdparty.md)
+
 ## Common
 
 | Plugin | Documentation |

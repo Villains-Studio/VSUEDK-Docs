@@ -12,7 +12,21 @@
       "id": "module",
       "name": "FVSUEDKCoreModule",
       "kind": "Runtime module",
-      "role": "Unreal loading entry point, without gameplay initialization."
+      "role": "Unreal loading entry point, without gameplay initialization.",
+      "members": [
+        {
+          "name": "StartupModule()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ShutdownModule()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "native",
@@ -58,5 +72,7 @@
       "dll",
       "dependency"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for VSUEDKCore, VSDKCore, VSDK.dll, PythonScriptPlugin.",
+  "designerTypes": []
 }

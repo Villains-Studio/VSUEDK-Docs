@@ -1,4 +1,5 @@
 import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import DesignerTypes from "@site/src/components/DesignerTypes";
 import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
 import architectureDiagram from "@site/src/data/uml/multiplayer-voice-chat.json";
 import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
@@ -10,7 +11,9 @@ import BlueprintGraph from "@site/src/components/BlueprintGraph";
 
 Multiplayer Voice Chat uses Vivox for session-scoped voice. Its Blueprint helpers let your UI request joins, connect audio, query connection state and choose how a client transmits. The bundled Vivox SDK is described in the [Vivox Core reference](./vivox-core.md).
 
-<GuideJumpLinks />
+<GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
+
+<DesignerTypes data={architectureDiagram} />
 
 ## Blueprint node reference
 

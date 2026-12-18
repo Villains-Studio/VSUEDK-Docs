@@ -1,1 +1,262 @@
-{"kind":"class","caption":"Aim adjustment is on the local input and view path. It does not own hit resolution.","items":[{"id":"assist","name":"UAimAssistComponent","kind":"Component","role":"Finds virtual candidates and adjusts view control rotation."},{"id":"actor","name":"AActor","kind":"Engine class","role":"Owns the component or represents a candidate."},{"id":"pc","name":"AController","kind":"Engine class","role":"Receives control rotation adjustment."},{"id":"cam","name":"APlayerCameraManager","kind":"Engine class","role":"Provides camera origin and direction."},{"id":"curve","name":"UCurveVector","kind":"Engine asset","role":"Optional acquisition and release response."}],"edges":[["actor","owns component","assist","owns"],["assist","adjusts control rotation on","pc","uses"],["assist","reads view from","cam","uses"],["assist","optionally reads","curve","uses"]]}
+{
+  "kind": "class",
+  "caption": "Aim adjustment is on the local input and view path. It does not own hit resolution.",
+  "items": [
+    {
+      "id": "assist",
+      "name": "UAimAssistComponent",
+      "kind": "Component",
+      "role": "Finds virtual candidates and adjusts view control rotation.",
+      "members": [
+        {
+          "name": "OnNewTargetDetected",
+          "type": "FNewTargetDetected",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnTargetLost",
+          "type": "FTargetLost",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MaxDetectionDistance",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MinDetectionDistance",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DetectionRadius",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AimAssistMinAngle",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AdjustAimCurve",
+          "type": "UCurveVector*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "AdjustAimForce",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TargetsObjectChannel",
+          "type": "TEnumAsByte<ECollisionChannel>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "BoneToAim",
+          "type": "FName",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bShowDebug",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Controller",
+          "type": "AController*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CameraManager",
+          "type": "APlayerCameraManager*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentTarget",
+          "type": "AActor*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "PreviousTarget",
+          "type": "AActor*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LastValidTarget",
+          "type": "AActor*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TargetDetectionTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "TargetLostTime",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "LastAjustAimForceOut",
+          "type": "float",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bHasTarget",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "UAimAssistComponent()",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "EnableAimAssist()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "DisableAimAssist()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "TickComponent(float DeltaTime, enum ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdateCurrentTarget(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UpdatePreviousTarget(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AdjustAim(const float DeltaTime, const AActor* TargetToAim, const float AimAdjustmentForce) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "AdjustAimSmooth(const float DeltaTime)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetMostPointedTarget(const TArray<FHitResult>& Targets, const FVector& AimDirection, const FVector& EyeLocation) const",
+          "type": "AActor*",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetAdjustAimForceIn(const float Time) const",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "GetAdjustAimForceOut(const float Time) const",
+          "type": "float",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ],
+      "category": "component"
+    },
+    {
+      "id": "actor",
+      "name": "AActor",
+      "kind": "Engine class",
+      "role": "Owns the component or represents a candidate.",
+      "category": "actor"
+    },
+    {
+      "id": "pc",
+      "name": "AController",
+      "kind": "Engine class",
+      "role": "Receives control rotation adjustment.",
+      "category": "actor"
+    },
+    {
+      "id": "cam",
+      "name": "APlayerCameraManager",
+      "kind": "Engine class",
+      "role": "Provides camera origin and direction.",
+      "category": "actor"
+    },
+    {
+      "id": "curve",
+      "name": "UCurveVector",
+      "kind": "Engine asset",
+      "role": "Optional acquisition and release response."
+    }
+  ],
+  "edges": [
+    [
+      "actor",
+      "owns component",
+      "assist",
+      "owns"
+    ],
+    [
+      "assist",
+      "adjusts control rotation on",
+      "pc",
+      "uses"
+    ],
+    [
+      "assist",
+      "reads view from",
+      "cam",
+      "uses"
+    ],
+    [
+      "assist",
+      "optionally reads",
+      "curve",
+      "uses"
+    ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for AActor, AController, APlayerCameraManager, UCurveVector.",
+  "designerTypes": [
+    {
+      "name": "UAimAssistComponent",
+      "category": "component",
+      "role": "Finds virtual candidates and adjusts view control rotation."
+    }
+  ]
+}

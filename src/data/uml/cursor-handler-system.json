@@ -6,13 +6,191 @@
       "id": "sub",
       "name": "UCursorHandlerSubsystem",
       "kind": "Subsystem",
-      "role": "Tracks device and drives pointer"
+      "role": "Tracks device and drives pointer",
+      "members": [
+        {
+          "name": "PlayerController",
+          "type": "APlayerController*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "InputDeviceSubsystem",
+          "type": "UInputDeviceSubsystem*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CursorHandlerSystemSettings",
+          "type": "const UCursorHandlerSystemSettings*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "GamepadCursorWidget",
+          "type": "UUserWidget*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "MouseCursorWidget",
+          "type": "UUserWidget*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsUsingGamepad",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsTickEnabled",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PlayerControllerChanged(APlayerController* NewPlayerController)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsTickable() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStatId() const",
+          "type": "TStatId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "MoveCursorWithAnalog(float DeltaTime) const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "BindCheckGamepad()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindCheckGamepad()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CreateCursorsWidgets()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "CheckUsingGamepad(const FPlatformUserId UserId, const FInputDeviceId DeviceId)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetGamepadCursorWidget() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetMouseCursorWidget() const",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "settings",
       "name": "UCursorHandlerSystemSettings",
       "kind": "Settings",
-      "role": "Optional visuals plus stick, speed and deadzone"
+      "role": "Optional visuals plus stick, speed and deadzone",
+      "members": [
+        {
+          "name": "GamepadCursorWidget",
+          "type": "TSoftClassPtr<UUserWidget>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "MouseCursorWidget",
+          "type": "TSoftClassPtr<UUserWidget>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "CursorStick",
+          "type": "TEnumAsByte<EControllerAnalogStick::Type>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AnalogSensitivity",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AnalogDeadzone",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "UCursorHandlerSystemSettings(const FObjectInitializer& ObjectInitializer)",
+          "type": "constructor",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetGamepadCursorClass() const",
+          "type": "TSubclassOf<UUserWidget>",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMouseCursorClass() const",
+          "type": "TSubclassOf<UUserWidget>",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "device",
@@ -24,7 +202,8 @@
       "id": "pc",
       "name": "APlayerController",
       "kind": "Engine actor",
-      "role": "Reads analog stick and updates mouse"
+      "role": "Reads analog stick and updates mouse",
+      "category": "actor"
     },
     {
       "id": "widget",
@@ -70,5 +249,7 @@
       "widget",
       "association"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for UInputDeviceSubsystem, APlayerController, UUserWidget.",
+  "designerTypes": []
 }

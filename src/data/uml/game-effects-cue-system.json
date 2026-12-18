@@ -6,49 +6,611 @@
       "id": "data",
       "name": "UGameEffectsCueData",
       "kind": "Data asset",
-      "role": "Instanced cue template"
+      "role": "Instanced cue template",
+      "members": [
+        {
+          "name": "GameEffectsCue",
+          "type": "UGameEffectsCue*",
+          "visibility": "public",
+          "kind": "property"
+        }
+      ]
     },
     {
       "id": "factory",
       "name": "UGameEffectsCueFactory",
       "kind": "Utility",
-      "role": "Creates/starts configured runtime cues"
+      "role": "Creates/starts configured runtime cues",
+      "members": [
+        {
+          "name": "CreateGameEffectsCue(AActor* Instigator, UGameEffectsCueData* GameEffectsCueData, UObject* Payload)",
+          "type": "UGameEffectsCue*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartGameEffectsCue(AActor* Instigator, UGameEffectsCueData* GameEffectsCueData, UObject* Payload)",
+          "type": "UGameEffectsCue*",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "cue",
       "name": "UGameEffectsCue",
       "kind": "Object",
-      "role": "Orders, pauses and completes steps"
+      "role": "Orders, pauses and completes steps",
+      "members": [
+        {
+          "name": "OnCueStarted",
+          "type": "FOnCueStarted",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCueStopped",
+          "type": "FOnCueStopped",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCuePaused",
+          "type": "FOnCuePaused",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCueResumed",
+          "type": "FOnCueResumed",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCueFinished",
+          "type": "FOnCueFinished",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "EffectStartIndex",
+          "type": "int32",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Effects",
+          "type": "TArray<UGameEffectBase*>",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnCueCompleted",
+          "type": "FOnCueCompleted",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Instigator",
+          "type": "AActor*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsPlaying",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "CurrentIndex",
+          "type": "int32",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(AActor* InInstigator, UObject* Payload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartCue(const bool bSkipIfPlaying)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StartCueAtIndex(const int32 Index, const bool bSkipIfPlaying)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "StopCue()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PauseCue()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ResumeCue()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "NextEffect()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "PreviousEffect()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsPlaying() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "class UWorld*",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "FinishCue()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "PlayEffectAtIndex(const int32 Index)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "base",
       "name": "UGameEffectBase",
       "kind": "Base class",
-      "role": "Effect context, delays and completion"
+      "role": "Effect context, delays and completion",
+      "members": [
+        {
+          "name": "InDelay",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OutDelay",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Instigator",
+          "type": "TObjectPtr<AActor>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Payload",
+          "type": "UObject*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RelatedCue",
+          "type": "UGameEffectsCue*",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "bIsPlaying",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "DelayTimerHandle",
+          "type": "FTimerHandle",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(AActor* InInstigator, UObject* InPayload, UGameEffectsCue* InRelatedCue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Play()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Stop()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Pause()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CueStart()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CueStop()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CueResume()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CuePause()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Tick(float DeltaTime)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsTickable() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsTickableInEditor() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetStatId() const",
+          "type": "TStatId",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ImplementsGetWorld() const",
+          "type": "bool",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetWorld() const",
+          "type": "UWorld*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "FinishExecute()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "NextEffect()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetInstigator() const",
+          "type": "AActor*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetPayload() const",
+          "type": "UObject*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetRelatedCue() const",
+          "type": "UGameEffectsCue*",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetOutDelay() const",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "GetInDelay() const",
+          "type": "float",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnInit()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnPlay()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnStop()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnPause()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCueStart()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCueStop()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCuePause()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnCueResume()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnTick(float DeltaTime)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "OnFinish()",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        },
+        {
+          "name": "SetPlay()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetFinish()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetStop()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "SetPause()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "ClearTimer()",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        },
+        {
+          "name": "Check() const",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "sound",
       "name": "USoundFeedback",
       "kind": "Effect",
-      "role": "Starts 2D or spatial audio"
+      "role": "Starts 2D or spatial audio",
+      "members": [
+        {
+          "name": "bIs2D",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bIsUISound",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bAttachToInstigator",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Sound",
+          "type": "USoundBase*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "VolumeMultiplier",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PitchMultiplier",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StartTime",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "AttenuationSettings",
+          "type": "USoundAttenuation*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ConcurrencySettings",
+          "type": "USoundConcurrency*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPlay_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "montage",
       "name": "UPlayMontage",
       "kind": "Effect",
-      "role": "Starts a montage on the mesh payload"
+      "role": "Starts a montage on the mesh payload",
+      "members": [
+        {
+          "name": "MontageToPlay",
+          "type": "UAnimMontage*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "PlayRate",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "StartTime",
+          "type": "float",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "bStopAllMontages",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "OnPlay_Implementation()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "notify",
       "name": "UGameEffectsCueNotify",
       "kind": "Anim notify",
-      "role": "Triggers a cue from animation timing"
+      "role": "Triggers a cue from animation timing",
+      "members": [
+        {
+          "name": "CueData",
+          "type": "UGameEffectsCueData*",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation, const FAnimNotifyEventReference& EventReference)",
+          "type": "void",
+          "visibility": "protected",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "world",
       "name": "UGameEffectsSubsystem",
       "kind": "Subsystem",
-      "role": "Tracks live cues until completion"
+      "role": "Tracks live cues until completion",
+      "members": [
+        {
+          "name": "ActiveCues",
+          "type": "TArray<TObjectPtr<UGameEffectsCue>>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "RegisterCue(UGameEffectsCue* Cue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnregisterCue(UGameEffectsCue* Cue)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "OnCueCompleted(UGameEffectsCue* GameEffectsCue)",
+          "type": "void",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     }
   ],
   "edges": [
@@ -106,5 +668,7 @@
       "cue",
       "owns"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted.",
+  "designerTypes": []
 }

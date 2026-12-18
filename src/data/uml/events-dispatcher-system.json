@@ -6,25 +6,255 @@
       "id": "n0",
       "name": "UEventsDispatcherSubsystem",
       "kind": "subsystem",
-      "role": "Dispatches events within the world"
+      "role": "Dispatches events within the world",
+      "members": [
+        {
+          "name": "EventsMap",
+          "type": "TMap<FGameplayTag, FEventEntry>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Initialize(FSubsystemCollectionBase& Collection)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Deinitialize()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CallEvent(const FGameplayTag& EventTag, const bool bUsePayload, const bool bStrictDispatch, UObject* Payload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BindEventTo(const FGameplayTag& EventTag, const FEventDelegate& EventDelegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BindPayloadEventTo(const FGameplayTag& EventTag, const FEventDelegatePayload& EventDelegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindEventFrom(const FGameplayTag& EventTag, const FEventDelegate& EventDelegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindPayloadEventFrom(const FGameplayTag& EventTag, const FEventDelegatePayload& EventDelegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindAllEventsFrom(const FGameplayTag& EventTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindAllEvents()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsBound(const FGameplayTag& EventTag) const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n1",
       "name": "FEventEntry",
       "kind": "record",
-      "role": "Stores callbacks for one tag"
+      "role": "Stores callbacks for one tag",
+      "members": [
+        {
+          "name": "Events",
+          "type": "FEventMulticastDelegate",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "ObjectEvents",
+          "type": "FEventMulticastDelegateObject",
+          "visibility": "public",
+          "kind": "property"
+        },
+        {
+          "name": "Broadcast(const bool bUsePayload, const bool bStrictDispatch, UObject* Payload) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddUnique(const FEventDelegate& Delegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AddUnique(const FEventDelegatePayload& Delegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Remove(const FEventDelegate& Delegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Remove(const FEventDelegatePayload& Delegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsBound() const",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Clear()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n2",
       "name": "UEventsDispatcherUtility",
       "kind": "library",
-      "role": "Blueprint-facing dispatcher access"
+      "role": "Blueprint-facing dispatcher access",
+      "members": [
+        {
+          "name": "EventsDispatcherSubsystem",
+          "type": "TWeakObjectPtr<UEventsDispatcherSubsystem>",
+          "visibility": "private",
+          "kind": "property"
+        },
+        {
+          "name": "Init(UEventsDispatcherSubsystem* InEventsDispatcherSubsystem)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "CallEvent(const FGameplayTag EventTag, const bool bUsePayload, const bool bStrictDispatch, UObject* Payload)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BindEventTo(const FGameplayTag EventTag, const FEventDelegate& EventDelegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "BindPayloadEventTo(const FGameplayTag EventTag, const FEventDelegatePayload& EventDelegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindEventFrom(const FGameplayTag EventTag, const FEventDelegate& EventDelegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindPayloadEventFrom(const FGameplayTag EventTag, const FEventDelegatePayload& EventDelegate)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindAllEventsFrom(const FGameplayTag EventTag)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "UnbindAllEvents()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "IsBound(const FGameplayTag EventTag)",
+          "type": "bool",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "Check()",
+          "type": "bool",
+          "visibility": "private",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n3",
       "name": "UUK2Node_CallEvent",
       "kind": "editor",
-      "role": "Custom authoring node"
+      "role": "Custom authoring node",
+      "members": [
+        {
+          "name": "GetNodeTitle(ENodeTitleType::Type TitleType) const",
+          "type": "FText",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetTooltipText() const",
+          "type": "FText",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMenuCategory() const",
+          "type": "FText",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "GetMenuActions(FBlueprintActionDatabaseRegistrar& ActionRegistrar) const",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "AllocateDefaultPins()",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        },
+        {
+          "name": "ExpandNode(class FKismetCompilerContext& CompilerContext, UEdGraph* SourceGraph)",
+          "type": "void",
+          "visibility": "public",
+          "kind": "method"
+        }
+      ]
     },
     {
       "id": "n4",
@@ -64,5 +294,7 @@
       "n4",
       "association"
     ]
-  ]
+  ],
+  "memberCoverage": "Members are shown for exact native declaration matches. Defaults, implementation bodies and unmatched engine, vendor or Blueprint members are intentionally omitted. No member list for FGameplayTag.",
+  "designerTypes": []
 }
