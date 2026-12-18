@@ -38,3 +38,34 @@ For a real pickup, test **Active** before calling the quest-specific API: that m
 Illustrative Blueprint flow: **Confirmed Pickup → Branch (Is In Active Quests List) → Achieve Task In Quest**. Connect the exact quest and task data assets from the log, then read the updated task from the manager when refreshing the journal. If the event should deliberately progress several quests, route it through `AchieveTaskInActiveQuests` instead.
 
 Resetting the quest log discards the manager's current lists and tracked quest, then reinitializes from authored data. Treat that as a reset, not a save/load operation. In co-op, choose explicitly whether each player gets a separate log or the party shares one, and synchronize that chosen state in the project layer. No network or persistence guarantee follows from mounting this component.
+
+## Authoring settings and class reference
+
+The baseline module has no dedicated Project Settings panel. Select the owner Blueprint's component defaults and assign **Quest Log Data** there. On the log asset, **Quest Entries** is a map keyed by the exact quest assets and **First Tracked Quest** is optional. Its **`FQuestEntryData`** values choose **Quest Type** (Parallel by default) and **Initial Quest Status** (Active by default). For an unlock-gated quest choose Inactive before testing. The sound, UI, and saving policy are project responsibilities.
+
+- **`UQuestLogData`** is the authored catalog and initial state; create one asset and assign it to **`UQuestManager`**, the component that owns the live quest instances and status lists. Reuse an authored log across owners only when your architecture deliberately creates separate runtime managers.
+- **`UQuestData`** carries name, description, optional filter and ordered task references. **`UQuestFilterData`** is the category asset; reuse the same reference on quests that should be returned by one filter query, rather than matching display labels.
+- **`UTaskData`** is the ordinary one-shot task definition with a title and description. **`UCountTaskData`** chooses a repeated-event task; set **Count To Achieve** explicitly to the intended positive value. A single event should be signaled only once per confirmed gameplay occurrence.
+- **`UQuestBase`** is a manager-created runtime quest; read its tasks and state for the journal. **`UQuestParallel`** accepts objectives without a prescribed sequence. **`UQuestSequencial`** (native spelling) uses the task order in the data asset; the current index advances after the current objective is achieved. Query `GetCurrentTaskIndex` for current-step UI rather than incrementing the widget's index when a notification arrives.
+- **`UTaskBase`** is the runtime task common to both flavors. **`USingleTask`** marks completion from one valid achievement; **`UCountTask`** exposes the current count and progress event. Query or bind the runtime task when building a counter; the Data Asset expresses the target, not the current value.
+- **`UTaskAchiever`** is the optional emitter component; assign **Task To Achieve** and call its achievement method only from the successful gameplay event. It delegates to **`UQSUtility`**, which uses the most recently initialized manager reference; prefer an explicit manager for multiple players, worlds or quest owners.
+- **`UQSFactory`** selects and initializes quest/task classes from definitions. Do not construct them in a widget; doing so creates an object outside the manager's status and completion flow. **`FQuestSystemModule`** is module plumbing, not a component or quest entry.
+
+## Blueprint: staged objective and UI refresh
+
+Author **Restore the Archive** with a normal task **Insert fuse** and a count task **Scan two shelves**. Put them in that order, select Sequential for the entry and start it Inactive. On entering the archive, **Add To Active Quests** and **Track Quest** using the same quest asset. On an authorized gameplay event, use the manager's **Achieve Task In Quest** with the corresponding task asset. Try scanning before inserting the fuse; the sequential quest should stay on its first step. After inserting the fuse, verify that two valid scans are needed. Repaint from `GetQuest` and the task's state/count instead of assuming each manager callback implies a changed step. At the final scan, verify the quest moves to Completed and check whether your UI chooses to clear or retain tracking.
+
+Use **Get Quests By Filter** with an exact filter asset reference. The result is a collection of matching runtime quests, not only active quests. A missing quest lookup returns null; a task that does not exist or is already achieved does not advance through the manager. For manual completion, **Add To Completed Quests** takes the quest asset with optional **Achieve All Tasks** (defaults false). That path changes status directly and should not be used to fake the usual gameplay notification sequence.
+
+## C++: explicit owner, ordinary progression
+
+Illustrative handler body; `QuestManager` is the authoritative/bound component of the correct player or party, and both asset references are the authored ones:
+
+```cpp
+if (QuestManager && QuestManager->IsInActiveQuestsList(ArchiveQuest))
+{
+    QuestManager->AchieveTaskInQuest(ArchiveQuest, ScanShelfTask);
+}
+```
+
+Include the quest manager header from the `QuestSystem` module. The method is void, so verify outcome with runtime task/count queries and delegates. In native code, `GetQuestByFName` looks up the authored object's name rather than the translated label; asset-reference lookup is more robust when renaming assets. If testing a new quest catalog, `ResetQuestLog` restores authored initial state; do not call it to hide a stale journal widget, because it discards current progress.
