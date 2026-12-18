@@ -51,3 +51,43 @@ if (UGameEffectsCue* Cue = UGameEffectsCueFactory::CreateGameEffectsCue(
 ~~~
 
 This flag is about the specific cue instance, not a global duplicate-trigger filter. Repeated factory calls create separate instances; guard an event at its source if it must play only once.
+
+## Class reference: assets and orchestration
+
+- **UGameEffectsCueData** is the Primary Data Asset you reference from a game event or animation notify. Create it in the Content Browser, select its inline Game Effects Cue object, and author that object's **Effects** array. Keep an artist-authored cue asset reusable; don't put a runtime actor pointer or per-player state in it.
+- **UGameEffectsCueFactory** is the Blueprint/C++ entry point. **Create Game Effects Cue(Instigator, Data, Payload)** returns a new initialized cue or null on invalid creation input. Use it when you must bind listeners before anything runs, then start the returned cue. **Start Game Effects Cue** creates and starts in one call. It can finish synchronously, so it is too late to bind a completion event after calling the convenience node when the steps have zero delay. The instigator supplies world context and owns the created object. Use a valid game-world actor, and ensure the data asset contains a useful instanced cue rather than leaving its object field empty.
+- **UGameEffectsCue** controls the runtime sequence. Pass the desired zero-based effect position to **Start Cue At Index**, or use **Start Cue** for the selected start index (0 by default). Invalid positions enter the finish path. **Skip If Playing** defaults false and only applies to this instance. Avoid manually reusing a finished cue: the world subsystem no longer tracks it after completion. For repeated independent reactions, create a fresh runtime instance.
+- **UGameEffectsSubsystem** is the engine-owned world subsystem. Cue initialization registers each live cue and binds its completion; the subsystem removes it when finished. Do not manually spawn the subsystem or replace its tracking delegate with unrelated code. The underlying world and actor must still be valid for delayed actions.
+- **UGameEffectsCueNotify** is an animation notify, not a component. Place on the animation timeline and assign **Cue Data**. It passes the mesh's **owner** as instigator, but does **not** pass the mesh as payload. Use it for simple effects such as sound; use a different trigger that supplies a mesh for Play Montage. Avoid a cue that restarts the same notify-producing montage unless the game deliberately prevents recursion.
+- **FGameEffectsCueSystemModule** loads the plugin for Unreal and owns its logging/module hookup. Enable it and declare the module dependency for native integration. It is not a game object to create.
+
+## Class reference: effect types and settings
+
+### UGameEffectBase
+
+Derive from this base for custom cue steps, assign your effect subclass as an instanced entry, and implement **On Init** or **On Play** rather than constructing one manually in a Level Blueprint. The factory gives every step the same instigator, optional payload and owning cue. **Get Instigator**, **Get Payload** and **Get Related Cue** read that context. **In Delay** and **Out Delay** default to 0 seconds. A step with an input delay schedules play; **Finish Execute** uses the output delay before the finish hook and next step. For asynchronous Blueprint work, call **Finish Execute** from the completion callback and ensure failure paths call it or deliberately stop the cue.
+
+Implement **On Pause**, **On Stop** and the cue-wide events only when a custom step must react to them. **On Tick** is available for active effects; do not make a per-frame effect solely to detect a timer callback. If you override **Next Effect**, take responsibility for continuing or ending the sequence; forgetting to advance is a common reason for a stalled cue.
+
+### USoundFeedback
+
+Assign **Sound** (not set by default). **Is 2D** and **Is UI Sound** default on. Set Volume Multiplier and Pitch Multiplier (1 each) and Start Time (0) as needed. Non-2D lets you choose to attach to the instigator's root or play at its location. Attenuation and Concurrency settings default unassigned; configure the authored sound or these overrides for expected spatial behavior. The step signals completion after scheduling sound playback. An invalid sound returns without signaling completion, so configure it before testing a multi-step cue.
+
+### UCameraShakeFeedback
+
+Assign a Camera Shake Class, choose Scale (default 1) and Play Space (default Camera Local), and set User Play Space Rot when using a custom play space. The native implementation addresses the first player's camera manager. Run a shake cue only where an appropriate local camera exists; do not depend on a null camera manager or assume every player's camera is selected. The cue proceeds after starting the shake, not after it has visually finished.
+
+### UHitStopFeedback
+
+Set **Time Dilation** explicitly in the effect entry. The effect saves the current world's dilation when played and restores it when this step finishes or is stopped. Set a meaningful **Out Delay** if you expect a held change; the default no-delay finish may revert it immediately. Since this touches world time dilation, avoid concurrent cues or other world systems racing to restore their own previous dilation. For an isolated pause, implement a more local effect rather than using this world-wide setting.
+
+### UPlayMontage
+
+Assign Montage To Play, give the target mesh a compatible Anim Instance and montage slot, and pass that mesh itself as the common cue payload. Play Rate defaults 1, Start Time 0, and Stop All Montages defaults true; turn that off when existing slots should remain untouched. This class requests montage playback and then signals completion. It does not await the animation's end, and an incompatible payload or missing Anim Instance can stall the sequence.
+
+## Blueprint cue control and troubleshooting
+
+- **Pause Cue** marks the cue non-playing and pauses the current effect. The implementation of **Resume Cue** goes to the **next effect**, not back into interrupted playback. Use your own project control if you require exact resume on a sound or montage.
+- **Stop Cue** stops the current effect, notifies the other steps and finishes the cue, which also fires **On Cue Finished**. **On Cue Stopped** and **On Cue Finished** are not the same reason for cleanup. If rewards or other gameplay should occur only after a normal outcome, track that explicitly outside presentation delegates.
+- **Next Effect** or **Previous Effect** moves the index of a playing cue and can finish when it runs out of entries. Do not use manual navigation while another active step still has its own pending callback unless you coordinate the cancellation path.
+- There is no separate project settings panel: settings live on the cue asset, its entries, or the notify. Test a zero-delay cue, one with an output delay, one with invalid input and one cancelled in flight, then test actual audio and camera behavior on the intended local client.
