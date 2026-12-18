@@ -1,0 +1,104 @@
+{
+  "kind": "class",
+  "caption": "Authority-side subsystem and manager coordinate actor reuse. The interface lets any compatible actor participate without deriving from the optional base.",
+  "items": [
+    {
+      "id": "sub",
+      "name": "UObjectPoolSubsystem",
+      "kind": "World subsystem",
+      "role": "Creates the configured manager in allowed authoritative worlds."
+    },
+    {
+      "id": "cfg",
+      "name": "UObjectPoolSettings",
+      "kind": "Config object",
+      "role": "Groups pool definitions by allowed GameMode."
+    },
+    {
+      "id": "manager",
+      "name": "UPoolsManager",
+      "kind": "Manager",
+      "role": "Initializes pools and resolves them by tag or class."
+    },
+    {
+      "id": "factory",
+      "name": "UObjectPoolFactory",
+      "kind": "Blueprint library",
+      "role": "Constructs and initializes actor pools."
+    },
+    {
+      "id": "pool",
+      "name": "UActorPool",
+      "kind": "Pool",
+      "role": "Tracks reusable actors and dispatches reuse hooks."
+    },
+    {
+      "id": "iface",
+      "name": "IPooledActor",
+      "kind": "Interface",
+      "role": "Contract for assignment, activation, return and cleanup."
+    },
+    {
+      "id": "base",
+      "name": "APooledActorBase",
+      "kind": "Actor base",
+      "role": "Optional built-in implementation of the pooling interface."
+    },
+    {
+      "id": "helpers",
+      "name": "UPoolsUtility",
+      "kind": "Blueprint library",
+      "role": "Resolves pools through the active manager."
+    }
+  ],
+  "edges": [
+    [
+      "sub",
+      "reads",
+      "cfg",
+      "uses"
+    ],
+    [
+      "sub",
+      "creates",
+      "manager",
+      "owns"
+    ],
+    [
+      "manager",
+      "creates through",
+      "factory",
+      "uses"
+    ],
+    [
+      "manager",
+      "manages",
+      "pool",
+      "owns"
+    ],
+    [
+      "factory",
+      "initializes",
+      "pool",
+      "uses"
+    ],
+    [
+      "pool",
+      "calls hooks through",
+      "iface",
+      "uses"
+    ],
+    [
+      "base",
+      "implements",
+      "iface",
+      "implements"
+    ],
+    [
+      "helpers",
+      "looks up through",
+      "manager",
+      "uses"
+    ]
+  ]
+}

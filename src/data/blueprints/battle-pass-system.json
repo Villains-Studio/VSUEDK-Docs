@@ -1,0 +1,744 @@
+{
+  "nodes": [
+    {
+      "name": "On Battle Passes Loaded",
+      "owner": "UBattlePassSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Successful",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Load Error",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for battle passes loaded; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Is Unlocked",
+      "owner": "IBattlePassUnlockable",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether unlocked permits the next step."
+    },
+    {
+      "name": "Is Locked",
+      "owner": "IBattlePassUnlockable",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether locked permits the next step."
+    },
+    {
+      "name": "On Unlockable State Changed",
+      "owner": "UUnlockableBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Is Locked",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for unlockable state changed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Is Unlocked",
+      "owner": "UUnlockableBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether unlocked permits the next step."
+    },
+    {
+      "name": "Is Locked",
+      "owner": "UUnlockableBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether locked permits the next step."
+    },
+    {
+      "name": "Get Battle Pass Data",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "BattlePassData",
+          "object"
+        ]
+      ],
+      "note": "Read battle pass data from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Find Tier",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [
+        [
+          "In Tier",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "BattlePassTier",
+          "object"
+        ]
+      ],
+      "note": "Read tier from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Tiers",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Map<int32, BattlePassTier>",
+          "object"
+        ]
+      ],
+      "note": "Read tiers from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Is Active",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether active permits the next step."
+    },
+    {
+      "name": "Unlock Tier",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [
+        [
+          "In Tier",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to unlock tier in the active gameplay context."
+    },
+    {
+      "name": "Lock Tier",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [
+        [
+          "In Tier",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to lock tier in the active gameplay context."
+    },
+    {
+      "name": "Add Level Experience",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Experience",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [],
+      "note": "Award positive XP after confirming the objective and pass are eligible; the runtime can advance across more than one level."
+    },
+    {
+      "name": "Remove Level Experience",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Experience",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to remove level experience in the active gameplay context."
+    },
+    {
+      "name": "Get Level Experience",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read the XP remaining in the current level, not the overall lifetime XP."
+    },
+    {
+      "name": "Get Total Experience",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read total experience from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Experience For Next Level",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read experience for next level from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Experience For Level",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Level",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read experience for level from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Level",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read level from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Progression",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "BattlePassProgression",
+          "object"
+        ]
+      ],
+      "note": "Read progression from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Battle Pass Tag",
+      "owner": "UBattlePass",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "GameplayTag",
+          "value"
+        ]
+      ],
+      "note": "Read battle pass tag from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Level Changed",
+      "owner": "UBattlePassProgression",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "New Level",
+          "Integer",
+          "value"
+        ],
+        [
+          "Old Level",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for level changed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Experience Set",
+      "owner": "UBattlePassProgression",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "New Experience",
+          "Float",
+          "value"
+        ],
+        [
+          "New Level",
+          "Integer",
+          "value"
+        ],
+        [
+          "Old Level",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for experience set; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Experience Added",
+      "owner": "UBattlePassProgression",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Added Experience",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for experience added; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Experience Removed",
+      "owner": "UBattlePassProgression",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Removed Experience",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for experience removed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Reward Data",
+      "owner": "UBattlePassReward",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "BattlePassRewardData",
+          "object"
+        ]
+      ],
+      "note": "Read reward data from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Related Tier",
+      "owner": "UBattlePassReward",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "BattlePassTier",
+          "object"
+        ]
+      ],
+      "note": "Read related tier from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Unlock",
+      "owner": "UBattlePassTier",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unlock in the active gameplay context."
+    },
+    {
+      "name": "Lock",
+      "owner": "UBattlePassTier",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to lock in the active gameplay context."
+    },
+    {
+      "name": "Set Locked State",
+      "owner": "UBattlePassTier",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Locked",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Notify",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure locked state on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Get Battle Pass Tier Data",
+      "owner": "UBattlePassTier",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "BattlePassTierData",
+          "value"
+        ]
+      ],
+      "note": "Read battle pass tier data from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Find Reward",
+      "owner": "UBattlePassTier",
+      "kind": "pure",
+      "inputs": [
+        [
+          "In Reward Data",
+          "BattlePassRewardData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "BattlePassReward",
+          "object"
+        ]
+      ],
+      "note": "Read reward from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Find Rewards By Tag",
+      "owner": "UBattlePassTier",
+      "kind": "pure",
+      "inputs": [
+        [
+          "In Tag",
+          "GameplayTag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Array<BattlePassReward>",
+          "object"
+        ]
+      ],
+      "note": "Read rewards by tag from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Rewards",
+      "owner": "UBattlePassTier",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Map<BattlePassRewardData, BattlePassReward>",
+          "object"
+        ]
+      ],
+      "note": "Read rewards from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Related Battle Pass",
+      "owner": "UBattlePassTier",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "BattlePass",
+          "object"
+        ]
+      ],
+      "note": "Read related battle pass from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Tier Index",
+      "owner": "UBattlePassTier",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read tier index from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Create Save Data",
+      "owner": "UBattlePassSaveModeBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "BattlePassesSaveData",
+          "value"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create save data in the active gameplay context."
+    },
+    {
+      "name": "Complete Load",
+      "owner": "UBattlePassSaveModeBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Loaded Data",
+          "BattlePassesSaveData",
+          "value"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to complete load in the active gameplay context."
+    },
+    {
+      "name": "Fail Load",
+      "owner": "UBattlePassSaveModeBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Is Error",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to fail load in the active gameplay context."
+    },
+    {
+      "name": "Get Battle Pass",
+      "owner": "UBattlePassUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Battle Pass Tag",
+          "GameplayTag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "BattlePass",
+          "object"
+        ]
+      ],
+      "note": "Look up a registered pass by gameplay tag; guard a null return before reading or awarding XP."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides.",
+  "flow": {
+    "title": "From objective to XP display",
+    "caption": "Use the same registered pass object throughout. Check for a valid result and an active pass before awarding confirmed XP. These cards are a reading order, not a literal Blueprint export.",
+    "nodes": [
+      {
+        "name": "Get Battle Pass",
+        "owner": "UBattlePassUtility",
+        "kind": "pure",
+        "inputs": [
+          [
+            "Battle Pass Tag",
+            "GameplayTag",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Return Value",
+            "BattlePass",
+            "object"
+          ]
+        ],
+        "note": "Look up a registered pass by gameplay tag; guard a null return before reading or awarding XP.",
+        "link": "Use the returned pass as the target of the next checks."
+      },
+      {
+        "name": "Is Active",
+        "owner": "UBattlePass",
+        "kind": "pure",
+        "inputs": [],
+        "outputs": [
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Use this result to decide whether active permits the next step.",
+        "link": "Only continue when valid and active."
+      },
+      {
+        "name": "Add Level Experience",
+        "owner": "UBattlePass",
+        "kind": "pure",
+        "inputs": [
+          [
+            "Experience",
+            "Float",
+            "value"
+          ]
+        ],
+        "outputs": [],
+        "note": "Award positive XP after confirming the objective and pass are eligible; the runtime can advance across more than one level.",
+        "link": "After the grant, read the current level."
+      },
+      {
+        "name": "Get Level",
+        "owner": "UBattlePass",
+        "kind": "pure",
+        "inputs": [],
+        "outputs": [
+          [
+            "Return Value",
+            "Integer",
+            "value"
+          ]
+        ],
+        "note": "Read level from the configured runtime object before updating dependent gameplay or UI."
+      }
+    ]
+  }
+}

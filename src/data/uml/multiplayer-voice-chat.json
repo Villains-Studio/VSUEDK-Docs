@@ -1,0 +1,80 @@
+{
+  "kind": "class",
+  "caption": "Gameplay calls the voice utility; channel session state and the local transform source remain separate.",
+  "items": [
+    {
+      "id": "util",
+      "name": "UVoiceChatUtility",
+      "kind": "Blueprint library",
+      "role": "Exposes login, join, connection checks and transmission."
+    },
+    {
+      "id": "sub",
+      "name": "UVoiceChatSubsystem",
+      "kind": "Subsystem",
+      "role": "Coordinates authentication and Vivox session operations."
+    },
+    {
+      "id": "voip",
+      "name": "UVivoxVOIP",
+      "kind": "Component",
+      "role": "Provides speaker and listener position updates."
+    },
+    {
+      "id": "settings",
+      "name": "UVoiceChatSettings",
+      "kind": "Project settings",
+      "role": "Controls authentication and automatic channel flow."
+    },
+    {
+      "id": "login",
+      "name": "ILoginSession",
+      "kind": "Vivox interface",
+      "role": "Owns the signed-in user’s channel sessions."
+    },
+    {
+      "id": "channel",
+      "name": "IChannelSession",
+      "kind": "Vivox interface",
+      "role": "Manages connection, audio and 3D updates."
+    }
+  ],
+  "edges": [
+    [
+      "util",
+      "forwards calls",
+      "sub",
+      "uses"
+    ],
+    [
+      "sub",
+      "reads defaults",
+      "settings",
+      "uses"
+    ],
+    [
+      "sub",
+      "coordinates login",
+      "login",
+      "uses"
+    ],
+    [
+      "login",
+      "owns channel sessions",
+      "channel",
+      "owns"
+    ],
+    [
+      "voip",
+      "obtains channel sessions through",
+      "util",
+      "uses"
+    ],
+    [
+      "voip",
+      "sets positional transform",
+      "channel",
+      "uses"
+    ]
+  ]
+}

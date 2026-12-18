@@ -2,9 +2,21 @@
 title: Quick Time Event System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/quick-time-event-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/quick-time-event-system.json";
+
 # Quick Time Event System
 
 Run a short, per-local-player reaction challenge with a timeout, optional UI, and a result.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -46,3 +58,7 @@ Test input success, timeout and replacement by a second request. Once the first 
 ## Blueprint and native sequence
 
 Spawn one event for the pawn's actual local player with the QTE data and optional payload. To attach external bindings first, spawn with auto-activation off, validate the returned object, bind its started/finished events and explicitly activate. In C++ the subsystem entry is `SpawnQuickTimeEvent(QTEData, Payload, bAutoActivate)`, which can return null when player/creation setup is unavailable. Send the resulting outcome to your project code, then verify no lingering input bindings by starting a second event with a different required key.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-quick-time-event-system" />

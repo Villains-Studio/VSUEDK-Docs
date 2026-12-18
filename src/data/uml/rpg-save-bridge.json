@@ -1,0 +1,74 @@
+{
+  "kind": "class",
+  "caption": "Gear item snapshots and the actor stats snapshot are separate persistence paths.",
+  "items": [
+    {
+      "id": "inv",
+      "name": "URPGInventorySaveData",
+      "kind": "Save data",
+      "role": "Registers RPG item and gear mappings."
+    },
+    {
+      "id": "grid",
+      "name": "UTetrisInventorySaveData",
+      "kind": "Inventory bridge adapter",
+      "role": "Provides inherited grid handling."
+    },
+    {
+      "id": "item",
+      "name": "URPGItemSaveData",
+      "kind": "Save data",
+      "role": "Adds a rarity ID to item records."
+    },
+    {
+      "id": "gear",
+      "name": "URPGGearItemSaveData",
+      "kind": "Save data",
+      "role": "Adds gear modifier IDs and values."
+    },
+    {
+      "id": "stats",
+      "name": "UStatsSaveData",
+      "kind": "Save data",
+      "role": "Snapshots core and special actor values."
+    },
+    {
+      "id": "bridge",
+      "name": "UStatsBridgeBase",
+      "kind": "RPG System adapter",
+      "role": "Provides actor stat containers and definition lookup."
+    }
+  ],
+  "edges": [
+    [
+      "inv",
+      "specializes grid adapter",
+      "grid",
+      "extends"
+    ],
+    [
+      "inv",
+      "registers item data",
+      "item",
+      "uses"
+    ],
+    [
+      "inv",
+      "registers gear data",
+      "gear",
+      "uses"
+    ],
+    [
+      "gear",
+      "specializes RPG item data",
+      "item",
+      "extends"
+    ],
+    [
+      "stats",
+      "reads and restores through",
+      "bridge",
+      "uses"
+    ]
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "kind": "class",
+  "caption": "The world dispatcher stores listeners by tag; the editor node is an authoring entry point, not runtime network transport.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "UEventsDispatcherSubsystem",
+      "kind": "subsystem",
+      "role": "Dispatches events within the world"
+    },
+    {
+      "id": "n1",
+      "name": "FEventEntry",
+      "kind": "record",
+      "role": "Stores callbacks for one tag"
+    },
+    {
+      "id": "n2",
+      "name": "UEventsDispatcherUtility",
+      "kind": "library",
+      "role": "Blueprint-facing dispatcher access"
+    },
+    {
+      "id": "n3",
+      "name": "UUK2Node_CallEvent",
+      "kind": "editor",
+      "role": "Custom authoring node"
+    },
+    {
+      "id": "n4",
+      "name": "FGameplayTag",
+      "kind": "value",
+      "role": "Identifies the event"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "holds tag entries",
+      "n1",
+      "owns"
+    ],
+    [
+      "n1",
+      "keyed by",
+      "n4",
+      "association"
+    ],
+    [
+      "n2",
+      "routes calls",
+      "n0",
+      "uses"
+    ],
+    [
+      "n3",
+      "exposes dispatch in Blueprint",
+      "n2",
+      "dependency"
+    ],
+    [
+      "n3",
+      "authors event identifier",
+      "n4",
+      "association"
+    ]
+  ]
+}

@@ -2,9 +2,21 @@
 title: Simple Flying System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/simple-flying-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/simple-flying-system.json";
+
 # Simple Flying System
 
 Use this content-only plugin to prototype pawn-driven flight and repulse volumes. The plugin does not include a pawn, controller, native runtime module, or demonstrated navigation/replication layer. The flight component assumes its host can consume movement input.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up a minimal flying pawn
 
@@ -48,3 +60,7 @@ There is no native plugin module to add to a C++ dependency list. If the Pawn it
 Start at one marker and fly to a second marker at a different height. Check that the component reaches the correct altitude and reports its outcome once. Put a wall between the markers to test avoidance on the configured trace channel; then repeat with the wall ignoring that channel. Finally add one repulse volume and compare its overlap and motion in two otherwise identical runs.
 
 If the pawn does not move, check possession and native pawn movement first. If movement works but no result appears, inspect active destination, actual distance and completion graph. If only repulse fails, log overlap and interface dispatch separately. The presence of avoidance logic does not establish full 3D pathfinding. Verify actual motion and ownership separately in multiplayer PIE before relying on it in a replicated game.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-simple-flying-system" />

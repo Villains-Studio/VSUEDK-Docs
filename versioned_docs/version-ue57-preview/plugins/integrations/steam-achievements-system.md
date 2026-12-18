@@ -1,6 +1,18 @@
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/steam-achievements-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/steam-achievements-system.json";
+
 # Steam Achievements System
 
 Send achievement progress from gameplay to the Steam Online Subsystem. The wrapper queues write requests and includes an offline local-save path; it does not define achievements in Steamworks, grant DLC, or prove that a successfully queued request reached Steam.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites and setup
 
@@ -51,3 +63,7 @@ The plugin adds no Steam configuration panel. Configure the application, online 
 - **FSteamAchievementsSystemModule** is the engine-owned module bootstrap and has no gameplay methods.
 
 When diagnosing partial progress, queue two different progress values on a disposable account, then compare Steam's reported value after each online write. Repeat using the offline path separately: success admitting both online requests does not imply both will survive the local deduplication policy.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-steam-achievements-system" />

@@ -1,0 +1,1125 @@
+{
+  "nodes": [
+    {
+      "name": "Set Payload",
+      "owner": "UCrosshairComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Component",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Store a payload for the next component-driven crosshair choice."
+    },
+    {
+      "name": "Set General Crosshair",
+      "owner": "UCrosshairComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Select the project’s general crosshair class."
+    },
+    {
+      "name": "Set Default Crosshair",
+      "owner": "UCrosshairComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Restore the player’s current fallback crosshair class."
+    },
+    {
+      "name": "Set Crosshair",
+      "owner": "UCrosshairComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Choose the class configured on this component."
+    },
+    {
+      "name": "Show Crosshair",
+      "owner": "UCrosshairComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Make the current reticle visible without reopening it."
+    },
+    {
+      "name": "Hide Crosshair",
+      "owner": "UCrosshairComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Hide the reticle without removing it."
+    },
+    {
+      "name": "Close Crosshair In Viewport",
+      "owner": "UCrosshairComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start closing the current open widget; the component wrapper requests removal."
+    },
+    {
+      "name": "Set General Crosshair In Viewport",
+      "owner": "UCrosshairSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ],
+        [
+          "Override Default",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Apply the configured general reticle and optionally make it the current default."
+    },
+    {
+      "name": "Set Default Crosshair In Viewport",
+      "owner": "UCrosshairSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Restore the current default class, optionally with a new payload."
+    },
+    {
+      "name": "Set Crosshair In Viewport",
+      "owner": "UCrosshairSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ],
+        [
+          "Crosshair Widget Class",
+          "Crosshair Widget Class",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ],
+        [
+          "Override Default",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Switch to a different class; optionally store it as the default."
+    },
+    {
+      "name": "Open Crosshair In Viewport",
+      "owner": "UCrosshairSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start opening the existing widget without creating a new one."
+    },
+    {
+      "name": "Close Crosshair In Viewport",
+      "owner": "UCrosshairSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ],
+        [
+          "Remove From Viewport",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start closing the current open widget; the component wrapper requests removal."
+    },
+    {
+      "name": "Remove Crosshair From Viewport",
+      "owner": "UCrosshairSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Remove the current widget and clear tracked class/payload immediately."
+    },
+    {
+      "name": "Get Current Crosshair Widget",
+      "owner": "UCrosshairSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "User Widget",
+          "object"
+        ]
+      ],
+      "note": "Get the reticle instance for a project-specific UI update."
+    },
+    {
+      "name": "Show Crosshair",
+      "owner": "UCrosshairSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Make the current reticle visible without reopening it."
+    },
+    {
+      "name": "Hide Crosshair",
+      "owner": "UCrosshairSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Hide the reticle without removing it."
+    },
+    {
+      "name": "Is Switching Crosshairs",
+      "owner": "UCrosshairSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Inspect tracked switching state; do not make it the sole completion signal."
+    },
+    {
+      "name": "Is Crosshair Visible",
+      "owner": "UCrosshairSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Crosshair Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read visual visibility independently of logical open state."
+    },
+    {
+      "name": "Set General Crosshair In Viewport",
+      "owner": "UCrosshairsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ],
+        [
+          "Override Default",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Apply the configured general reticle and optionally make it the current default."
+    },
+    {
+      "name": "Set Default Crosshair In Viewport",
+      "owner": "UCrosshairsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Restore the current default class, optionally with a new payload."
+    },
+    {
+      "name": "Set Crosshair In Viewport",
+      "owner": "UCrosshairsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Crosshair Widget Class",
+          "Crosshair Widget Class",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ],
+        [
+          "Override Default",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Switch to a different class; optionally store it as the default."
+    },
+    {
+      "name": "Open Crosshair In Viewport",
+      "owner": "UCrosshairsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start opening the existing widget without creating a new one."
+    },
+    {
+      "name": "Close Crosshair In Viewport",
+      "owner": "UCrosshairsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Remove From Viewport",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start closing the current open widget; the component wrapper requests removal."
+    },
+    {
+      "name": "Remove Crosshair From Viewport",
+      "owner": "UCrosshairsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Remove the current widget and clear tracked class/payload immediately."
+    },
+    {
+      "name": "Get Current Crosshair Widget",
+      "owner": "UCrosshairsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "User Widget",
+          "object"
+        ]
+      ],
+      "note": "Get the reticle instance for a project-specific UI update."
+    },
+    {
+      "name": "Show Crosshair",
+      "owner": "UCrosshairsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Make the current reticle visible without reopening it."
+    },
+    {
+      "name": "Hide Crosshair",
+      "owner": "UCrosshairsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Hide the reticle without removing it."
+    },
+    {
+      "name": "Is Switching Crosshairs",
+      "owner": "UCrosshairsUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Inspect tracked switching state; do not make it the sole completion signal."
+    },
+    {
+      "name": "Is Crosshair Visible",
+      "owner": "UCrosshairsUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read visual visibility independently of logical open state."
+    },
+    {
+      "name": "Start Opening",
+      "owner": "UCrosshairWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start the opening hook and its optional animation."
+    },
+    {
+      "name": "Start Closing",
+      "owner": "UCrosshairWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start the closing hook and its optional animation."
+    },
+    {
+      "name": "Complete Opening",
+      "owner": "UCrosshairWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Finish opening after the animation or synchronous update."
+    },
+    {
+      "name": "Complete Closing",
+      "owner": "UCrosshairWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Finish closing so replacement/removal can continue."
+    },
+    {
+      "name": "Is Open",
+      "owner": "UCrosshairWidget",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Crosshair Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read logical open state separately from Slate visibility."
+    },
+    {
+      "name": "Get Payload",
+      "owner": "UCrosshairWidget",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Crosshair Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Get the optional payload used to initialize this reticle."
+    },
+    {
+      "name": "Event On Init",
+      "owner": "UCrosshairWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Read the context payload when the reticle instance initializes."
+    },
+    {
+      "name": "Event On Start Opening",
+      "owner": "UCrosshairWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Drive custom opening; call Complete Opening when it finishes."
+    },
+    {
+      "name": "Event On Start Closing",
+      "owner": "UCrosshairWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Drive custom closing; call Complete Closing when it finishes."
+    },
+    {
+      "name": "Event On Complete Opening",
+      "owner": "UCrosshairWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Apply final visual state when opening completes."
+    },
+    {
+      "name": "Event On Complete Closing",
+      "owner": "UCrosshairWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Apply final visual state when closing completes."
+    },
+    {
+      "name": "Bind Event to On Start Opening Event",
+      "owner": "UCrosshairWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Widget",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for start opening."
+    },
+    {
+      "name": "Bind Event to On Start Closing Event",
+      "owner": "UCrosshairWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Widget",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for start closing."
+    },
+    {
+      "name": "Bind Event to On Complete Opening Event",
+      "owner": "UCrosshairWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Widget",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for complete opening."
+    },
+    {
+      "name": "Bind Event to On Complete Closing Event",
+      "owner": "UCrosshairWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Crosshair Widget",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for complete closing."
+    }
+  ],
+  "flow": {
+    "title": "Swap to the scanner reticle",
+    "caption": "The contextual and default setters run on separate game events. Keep override disabled for a temporary swap.",
+    "nodes": [
+      {
+        "name": "Set Crosshair In Viewport",
+        "owner": "UCrosshairsUtility",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Crosshair Widget Class",
+            "Crosshair Widget Class",
+            "object"
+          ],
+          [
+            "Payload",
+            "Object",
+            "object"
+          ],
+          [
+            "Override Default",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Switch to a different class; optionally store it as the default."
+      },
+      {
+        "name": "Set Default Crosshair In Viewport",
+        "owner": "UCrosshairsUtility",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Payload",
+            "Object",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Restore the current default class, optionally with a new payload.",
+        "link": "When leaving scanner mode"
+      }
+    ]
+  },
+  "coverage": "Native Blueprint declarations are shown with simplified type labels; target wiring and advanced pins depend on graph context. Bundled Widget Blueprint internals are not inferred. The shared utility and Local Player subsystem intentionally expose equivalent controls."
+}

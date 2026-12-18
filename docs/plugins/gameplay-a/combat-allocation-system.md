@@ -2,9 +2,21 @@
 title: Combat Allocation System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/combat-allocation-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/combat-allocation-system.json";
+
 # Combat Allocation System
 
 Allocates spots around virtual game actors. It does not pathfind or guarantee the location is reachable.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -67,3 +79,7 @@ All examples concern virtual NPC positions in Unreal.
 Use a provider tag and requesting Actor. **Try Get Slot** returns whether the query produced a record (with an Out Slot); **Try Get Slot At** addresses a specific index. Neither reserves. **Claim Slot** returns success plus the chosen index; **Claim Slot At** requests a specific index and returns success. On failure, select another behaviour, wait or requery rather than using the output. **Release Slot** takes a provider tag and requester; **Release Slot At** takes a provider tag and index. Use **Release Slot From All Providers** during requester teardown if ownership spans several providers; reserve **Release All Slots** for an intentional reset of that provider. **Has Slot**, **Has Available Slots** and **Find Using Providers** help distinguish no provider, no valid positions and positions occupied.
 
 The native API has the same inputs and outputs. In a networked game keep a single authority for reservations; this component's queries and mutations are not network synchronization. For verification, make a round training room with two virtual NPCs and one valid slot, then make the slot invalid before moving the center. Check reservation, movement failure cleanup, reuse, and that your client indicators follow the authoritative result.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-combat-allocation-system" />

@@ -2,9 +2,21 @@
 title: Hit Detection System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/hit-detection-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/hit-detection-system.json";
+
 # Hit Detection System
 
 Routes virtual game damage and hit details through configurable processors and listeners. It does not replace your health model.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -51,3 +63,7 @@ Use **Apply Damage** (target, amount, damage type, instigator and causer) for a 
 ## C++ usage and verification
 
 **`UHitDetectionUtility`** is the Blueprint/static C++ library for applying these Unreal damage forms. Depend on the runtime `HitDetectionSystem` module, check the target pointer before any/point calls, and preserve the original Hit Result for skeletal processing. Use the existing native trial example above for a baseline, then hit two virtual target zones with known differences in their multipliers. Confirm base and total damage separately, compare collision responses, and repeat with a nonzero cooldown to verify the second nearby event is blocked as intended. A client feedback event should not mutate the target's authoritative health or be required to confirm a dedicated-server hit.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-hit-detection-system" />

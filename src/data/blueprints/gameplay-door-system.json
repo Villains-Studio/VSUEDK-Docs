@@ -1,0 +1,474 @@
+{
+  "nodes": [
+    {
+      "name": "On Opening Started",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for opening started; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Opening Finished",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for opening finished; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Closing Started",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for closing started; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Closing Finished",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for closing finished; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Door State Changed",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "New State",
+          "DoorState",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for door state changed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Init Door State",
+      "owner": "AGameplayDoorBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to init door state in the active gameplay context."
+    },
+    {
+      "name": "Multi Toggle Door",
+      "owner": "AGameplayDoorBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to multi toggle door in the active gameplay context."
+    },
+    {
+      "name": "Set Locked",
+      "owner": "AGameplayDoorBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Lock",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure locked on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Open Door",
+      "owner": "AGameplayDoorBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to open door in the active gameplay context."
+    },
+    {
+      "name": "Open Immediately",
+      "owner": "AGameplayDoorBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to open immediately in the active gameplay context."
+    },
+    {
+      "name": "Close Door",
+      "owner": "AGameplayDoorBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to close door in the active gameplay context."
+    },
+    {
+      "name": "Close Immediately",
+      "owner": "AGameplayDoorBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to close immediately in the active gameplay context."
+    },
+    {
+      "name": "Toggle Door",
+      "owner": "AGameplayDoorBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to toggle door in the active gameplay context."
+    },
+    {
+      "name": "Can Open",
+      "owner": "AGameplayDoorBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether open permits the next step."
+    },
+    {
+      "name": "Can Close",
+      "owner": "AGameplayDoorBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether close permits the next step."
+    },
+    {
+      "name": "Is Open",
+      "owner": "AGameplayDoorBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether open permits the next step."
+    },
+    {
+      "name": "Is Opening",
+      "owner": "AGameplayDoorBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether opening permits the next step."
+    },
+    {
+      "name": "Is Close",
+      "owner": "AGameplayDoorBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether close permits the next step."
+    },
+    {
+      "name": "Is Closing",
+      "owner": "AGameplayDoorBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether closing permits the next step."
+    },
+    {
+      "name": "Is Locked",
+      "owner": "AGameplayDoorBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether locked permits the next step."
+    },
+    {
+      "name": "OpenDoor",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive open door; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "OpenImmediately",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive open immediately; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "CloseDoor",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive close door; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "CloseImmediately",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive close immediately; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Start Open",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for start open; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Start Close",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for start close; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Finish Open",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for finish open; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Finish Close",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for finish close; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Door State Change",
+      "owner": "AGameplayDoorBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "New State",
+          "DoorState",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for door state change; use its declared data rather than polling every frame."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides."
+}

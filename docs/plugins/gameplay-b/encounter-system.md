@@ -2,9 +2,21 @@
 title: Encounter System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/encounter-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/encounter-system.json";
+
 # Encounter System
 
 Configure virtual encounters in waves, with independently chosen spawn, execution, and completion behavior.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -62,3 +74,7 @@ In Encounter System settings, **Default Spawn Operation** defaults to `USpawnOpe
 **`FEncounterSystemEditorModule`** registers editor support. **`FEnemyGroupDataCustomization`** customizes group asset editing; **`FStaticSpawnPointEdMode`** is an editor mode for placement; **`SWaveGraph`**, **`SWaveGraphPanel`**, and graph curve records belong to visualization, not a packaged game's runtime. Use PIE and runtime logs to prove that authored content actually runs.
 
 In Blueprint, use **Start Wave** with a valid wave asset and initial index, then bind to **On Wave Started**, **On All Enemies Spawned**, **On Wave Completed**, and **On All Waves Completed** as separate events. Stop or advance via the manager when the project explicitly chooses manual progression. Native code can retrieve the world manager and call `StartWave(WaveAsset, 0)`; this is void, so verify progress through events and manager state. Use `GetCurrentWaveAliveEnemiesCount` versus `GetGlobalAliveEnemiesCount` before diagnosing a blocked condition. Manager signals and spawn actor validity are stronger evidence than timeline length or UI animation.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-encounter-system" />

@@ -1,6 +1,18 @@
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/gameplay-llm-suite.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/gameplay-llm-suite.json";
+
 # Gameplay LLM Suite
 
 Gameplay LLM Suite separates asynchronous text generation from in-world presentation. On the UE 5.7 preview baseline, the plugin contains the `AICommunicationSystem` transport module and the `AINpcPersona` adapter. It does not own your dialogue UI, synthesized voice, gameplay decisions, model downloads, or persistent conversation history.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites and setup
 
@@ -91,3 +103,7 @@ On the actor component, **Persona Source** defaults to **Data Asset**. **Persona
 - **UAINpcPersonaComponent** is attached to the actor through Blueprint or created as a component in C++. It loads its persona at authoritative Begin Play, then translates each request into messages for the game-instance subsystem. It neither owns a model nor provides conversation memory.
 
 To test a C++ consumer independently, install a fake provider that returns “The fuse is in the left drawer.” Test display, one empty reply and one explicit provider error. Restore the normal provider after the test. The internal automation fixtures validate message and JSON acceptance; they are not integration APIs or model smoke tests.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-gameplay-llm-suite" />

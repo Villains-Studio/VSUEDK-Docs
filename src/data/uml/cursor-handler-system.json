@@ -1,0 +1,74 @@
+{
+  "kind": "class",
+  "caption": "The Local Player subsystem updates cursor visuals and position. Your game still manages the active input mode, cursor visibility and click actions.",
+  "items": [
+    {
+      "id": "sub",
+      "name": "UCursorHandlerSubsystem",
+      "kind": "Subsystem",
+      "role": "Tracks device and drives pointer"
+    },
+    {
+      "id": "settings",
+      "name": "UCursorHandlerSystemSettings",
+      "kind": "Settings",
+      "role": "Optional visuals plus stick, speed and deadzone"
+    },
+    {
+      "id": "device",
+      "name": "UInputDeviceSubsystem",
+      "kind": "Engine subsystem",
+      "role": "Reports current input hardware type"
+    },
+    {
+      "id": "pc",
+      "name": "APlayerController",
+      "kind": "Engine actor",
+      "role": "Reads analog stick and updates mouse"
+    },
+    {
+      "id": "widget",
+      "name": "UUserWidget",
+      "kind": "Engine widget",
+      "role": "Mouse or gamepad cursor visual"
+    }
+  ],
+  "edges": [
+    [
+      "sub",
+      "loads cursor configuration",
+      "settings",
+      "uses"
+    ],
+    [
+      "sub",
+      "listens to device changes",
+      "device",
+      "uses"
+    ],
+    [
+      "sub",
+      "uses controller input and position",
+      "pc",
+      "uses"
+    ],
+    [
+      "sub",
+      "creates and tracks visuals",
+      "widget",
+      "owns"
+    ],
+    [
+      "settings",
+      "references widget classes",
+      "widget",
+      "association"
+    ],
+    [
+      "pc",
+      "hosts default cursor visual",
+      "widget",
+      "association"
+    ]
+  ]
+}

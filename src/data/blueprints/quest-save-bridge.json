@@ -1,0 +1,1 @@
+{"nodes":[],"coverage":"The bridge exposes saved fields for inspection but adds no dedicated callable Blueprint nodes. Its quest, log and task adapters use the native save-object lifecycle."}

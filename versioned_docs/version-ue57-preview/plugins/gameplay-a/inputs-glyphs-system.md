@@ -2,9 +2,21 @@
 title: Inputs Glyphs System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/inputs-glyphs-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/inputs-glyphs-system.json";
+
 # Inputs Glyphs System
 
 Blueprint and content package for input prompts. It includes keyboard/mouse and gamepad glyph data and example widgets.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -48,3 +60,7 @@ This is a content-only plugin. The following roles are grounded in the imported 
 ## C++ usage and verification
 
 No native plugin dependency is exposed. Host the UMG widgets in a game-owned Blueprint or refer to a configured Widget class from the C++ HUD; refresh based on your game's input-profile change signal if the live widget does not refresh on rebind. In a simple interaction prompt, check keyboard, gamepad, rebind, then an unmapped key in that order. Change device without reconfiguring the action to distinguish profile support from device refresh. Check both local players independently before enabling the same widget in split-screen.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-inputs-glyphs-system" />

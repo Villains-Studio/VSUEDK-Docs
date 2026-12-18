@@ -1,0 +1,1055 @@
+{
+  "nodes": [
+    {
+      "name": "On Enemy Spawned",
+      "owner": "USpawnManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Spawned Enemy",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for enemy spawned; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Spawn Actor",
+      "owner": "USpawnOperation",
+      "kind": "event",
+      "inputs": [
+        [
+          "World",
+          "World",
+          "object"
+        ],
+        [
+          "Actor Class",
+          "SubclassOf<Actor>",
+          "object"
+        ],
+        [
+          "Location",
+          "Vector",
+          "value"
+        ],
+        [
+          "Rotation",
+          "Rotator",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for spawn actor; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Start Wave",
+      "owner": "UEncounterSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to start wave in the active gameplay context."
+    },
+    {
+      "name": "Stop Current Wave",
+      "owner": "UEncounterSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to stop current wave in the active gameplay context."
+    },
+    {
+      "name": "Start Next Wave",
+      "owner": "UEncounterSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to start next wave in the active gameplay context."
+    },
+    {
+      "name": "Spawn Wave",
+      "owner": "UEncounterSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Enemy Group Data",
+          "EnemyGroupData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to spawn wave in the active gameplay context."
+    },
+    {
+      "name": "Spawn Group",
+      "owner": "UEncounterSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Enemy Group",
+          "EnemyGroup",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to spawn group in the active gameplay context."
+    },
+    {
+      "name": "Spawn Enemy At Location",
+      "owner": "UEncounterSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Enemy Class",
+          "SubclassOf<Actor>",
+          "object"
+        ],
+        [
+          "Location",
+          "Vector",
+          "value"
+        ],
+        [
+          "Rotation",
+          "Rotator",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to spawn enemy at location in the active gameplay context."
+    },
+    {
+      "name": "Stop Pending Async Spawns",
+      "owner": "UEncounterSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to stop pending async spawns in the active gameplay context."
+    },
+    {
+      "name": "Get Global Alive Enemies Count",
+      "owner": "UEncounterSystemUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read global alive enemies count from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Wave Remaining Time",
+      "owner": "UEncounterSystemUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read wave remaining time from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get All Waves Remaining Time",
+      "owner": "UEncounterSystemUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read all waves remaining time from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Is Any Wave Active",
+      "owner": "UEncounterSystemUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether any wave active permits the next step."
+    },
+    {
+      "name": "Unregister Actor",
+      "owner": "UTrackerComponent",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to unregister actor in the active gameplay context."
+    },
+    {
+      "name": "Is Wave Complete",
+      "owner": "UCompletionCondition",
+      "kind": "event",
+      "inputs": [
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "Current Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "Current Wave Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Meta",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for is wave complete; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Register Target",
+      "owner": "UKillTargetComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Target",
+          "Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to register target in the active gameplay context."
+    },
+    {
+      "name": "Unregister Target",
+      "owner": "UKillTargetComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Target",
+          "Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unregister target in the active gameplay context."
+    },
+    {
+      "name": "On Initialize",
+      "owner": "UWaveEventsHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for initialize; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On First Wave Started",
+      "owner": "UWaveEventsHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for first wave started; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Wave Started",
+      "owner": "UWaveEventsHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for wave started; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Wave Completed",
+      "owner": "UWaveEventsHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for wave completed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Wave Canceled",
+      "owner": "UWaveEventsHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for wave canceled; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On All Waves Completed",
+      "owner": "UWaveEventsHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for all waves completed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On All Enemies Spawned",
+      "owner": "UWaveEventsHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for all enemies spawned; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Enemy Dead",
+      "owner": "UWaveEventsHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Wave Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Dead Enemy",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for enemy dead; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Init",
+      "owner": "UNextWaveCondition",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Evaluate",
+      "owner": "UNextWaveCondition",
+      "kind": "event",
+      "inputs": [
+        [
+          "Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "Current Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "Current Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for evaluate; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Has Next Wave",
+      "owner": "UNextWaveCondition",
+      "kind": "event",
+      "inputs": [
+        [
+          "Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "Current Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "Current Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for has next wave; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Init",
+      "owner": "UCustomExecutionMode",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Template",
+          "WaveExecutionMode",
+          "object"
+        ],
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Owning Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Current Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Execute Wave",
+      "owner": "UCustomExecutionMode",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Owning Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Current Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for execute wave; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Next Wave Data",
+      "owner": "UCustomExecutionMode",
+      "kind": "event",
+      "inputs": [
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Owning Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Current Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "WaveData",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for get next wave data; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Next Wave Index",
+      "owner": "UCustomExecutionMode",
+      "kind": "event",
+      "inputs": [
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Owning Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Current Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for get next wave index; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Has Next Wave",
+      "owner": "UCustomExecutionMode",
+      "kind": "event",
+      "inputs": [
+        [
+          "In Wave Manager",
+          "WaveManager",
+          "object"
+        ],
+        [
+          "In Owning Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "In Current Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for has next wave; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Float Evaluate",
+      "owner": "UCustomIncrement",
+      "kind": "event",
+      "inputs": [
+        [
+          "Wave Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Base Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for float evaluate; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Int Evaluate",
+      "owner": "UCustomIncrement",
+      "kind": "event",
+      "inputs": [
+        [
+          "Wave Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Base Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for int evaluate; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On First Wave Started",
+      "owner": "UWaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for first wave started; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Wave Started",
+      "owner": "UWaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for wave started; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Wave Completed",
+      "owner": "UWaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for wave completed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Wave Canceled",
+      "owner": "UWaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for wave canceled; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On All Waves Completed",
+      "owner": "UWaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Wave Data",
+          "WaveData",
+          "object"
+        ],
+        [
+          "Last Wave Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for all waves completed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On All Enemies Spawned",
+      "owner": "UWaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for all enemies spawned; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Enemy Dead",
+      "owner": "UWaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Dead Enemy",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for enemy dead; use its declared data rather than polling every frame."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides."
+}

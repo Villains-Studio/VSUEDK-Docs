@@ -2,7 +2,19 @@
 title: State Machine System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/state-machine-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/state-machine-system.json";
+
 Use State Machine System when an actor should have one active state at a time, or several independent state machines with distinct jobs. It gives each state explicit lifecycle hooks rather than putting every transition in the actor's Tick.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up one state machine
 
@@ -68,3 +80,7 @@ if (Machine && Machine->ChangeState(LoadingTag))
 Replicate the owning actor and opt in where necessary on the machine and destination state; in the replication callback, a known destination is applied as a transition only when its **Replicate State** flag is enabled. The data-changed event still reports the snapshot. Test a late join and verify what should be local-only on the host and client. Do not put authoritative grants or one-time effects inside an event that can replay due to network state.
 
 In non-Shipping builds use `sms.Debug 1` (defaults off), `sms.DebugMode 1` for screen output (default), `2` for logs or `3` for both. `sms.DebugFilter` is an optional owner-name substring and starts empty. The private **`EDebugStateMachine`** selects display mode; do not make a gameplay dependency on it. Use a short test session when logging all machines. The sequence and defaults above were verified statically; the Blueprint workflow and network replication were not run in Unreal.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-state-machine-system" />

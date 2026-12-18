@@ -1,0 +1,7 @@
+.jump { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .55rem; margin-block: 1.1rem 1.6rem; }
+.jump a { display:flex; gap:.65rem; align-items:center; min-width:0; padding:.65rem .75rem; border: 1px solid var(--v-border); color: var(--ifm-font-color-base); text-decoration: none; }
+.jump a:hover { background:var(--v-surface); border-color:var(--v-accent); }
+.jump a:focus-visible { outline:2px solid var(--v-accent); outline-offset:3px; }
+.jump svg { width:1.35rem; height:1.35rem; flex:0 0 1.35rem; color:var(--v-accent); }
+.jump small { display:block; color:var(--v-secondary); }
+.jump i { margin-inline-start:auto; color:var(--v-accent); font-style:normal; }

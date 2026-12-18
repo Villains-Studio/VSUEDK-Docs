@@ -2,9 +2,21 @@
 title: Dynamic Camera System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/dynamic-camera-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/dynamic-camera-system.json";
+
 # Dynamic Camera System
 
 Provides a player camera manager, tagged modifiers and an optional spring-arm implementation.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -48,3 +60,7 @@ Use a Blueprint derived from Blueprint Camera Modifier and implement **Apply Mod
 ## C++ usage and verification
 
 Copy the same architecture from native game code with a `DynamicCameraSystem` dependency. Retrieve the modifier from the correct player's `AGvPlayerCameraManager` by tag, null-check it and use inherited camera modifier controls. Test a tiny virtual demo with a +5-degree FOV offset first, then an arm-length change. If only arm length is ignored, confirm the view target contains a GV spring arm and configure its base length; a stock Spring Arm is not the custom-offset receiver. Finally test moving behind a wall and recovering from obstruction before enabling compound modifiers.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-dynamic-camera-system" />

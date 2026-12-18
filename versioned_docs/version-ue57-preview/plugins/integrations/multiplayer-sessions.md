@@ -1,6 +1,18 @@
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/multiplayer-sessions.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/multiplayer-sessions.json";
+
 # Multiplayer Sessions
 
 Use Multiplayer Sessions to create, discover, join and clean up online sessions. It wraps Unreal's Online Subsystem; it does not replace your project's chosen provider, net driver or replicated gameplay.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites and setup
 
@@ -86,3 +98,7 @@ In the **Default Session Data** asset:
 - **UMultiplayerSessionPostCreateHandler** receives resolved host settings in **HandleSessionCreated**, usually requests listen travel and returns whether that action was accepted. Override for custom travel; return false if required configuration is missing.
 - **UMultiplayerSessionPostJoinHandler** receives the target and resolved address in **HandleSessionJoined** and normally issues client travel. A blank address or missing controller fails. Override if your UI needs a different documented handoff.
 - **FMultiplayerSessionsModule** is Unreal's module bootstrap, not a session service to instantiate yourself.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-multiplayer-sessions" />

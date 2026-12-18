@@ -2,7 +2,19 @@
 title: Compass System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/compass-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/compass-system.json";
+
 Display direction and world targets on a player's HUD. Use a Compass Component to manage targets and a Compass Widget to present them.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Configure a HUD compass
 
@@ -59,3 +71,7 @@ On the **target component**, Target Icon starts unassigned and both **Hide Icon 
 4. In C++, include the component and marker headers and use these same instance calls. The widget's explicit Add/Remove mark rendering only and do not update a controller's set of tracked components. Use the component for normal gameplay; use the widget-only calls only for a deliberate display-only layer.
 
 **Verification:** position one objective directly ahead, another 90° to the side and a third behind. Rotate slowly and compare marker placement with the geometry above. Toggle the hide flag, remove one objective, rebuild the HUD and explicitly register intended survivors. In a split-screen or concurrent PIE case, validate player ownership separately before relying on the static utility or existing first-controller behavior.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-compass-system" />

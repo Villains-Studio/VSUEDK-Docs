@@ -1,0 +1,230 @@
+{
+  "nodes": [
+    {
+      "name": "Call Event",
+      "owner": "UEventsDispatcherUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Event Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Use Payload",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Strict Dispatch",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to call event in the active gameplay context."
+    },
+    {
+      "name": "Bind Event To",
+      "owner": "UEventsDispatcherUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Event Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Event Delegate",
+          "EventDelegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to bind event to in the active gameplay context."
+    },
+    {
+      "name": "Bind Payload Event To",
+      "owner": "UEventsDispatcherUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Event Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Event Delegate",
+          "EventDelegatePayload",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to bind payload event to in the active gameplay context."
+    },
+    {
+      "name": "Unbind Event From",
+      "owner": "UEventsDispatcherUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Event Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Event Delegate",
+          "EventDelegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unbind event from in the active gameplay context."
+    },
+    {
+      "name": "Unbind Payload Event From",
+      "owner": "UEventsDispatcherUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Event Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Event Delegate",
+          "EventDelegatePayload",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unbind payload event from in the active gameplay context."
+    },
+    {
+      "name": "Unbind All Events From",
+      "owner": "UEventsDispatcherUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Event Tag",
+          "GameplayTag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unbind all events from in the active gameplay context."
+    },
+    {
+      "name": "Unbind All Events",
+      "owner": "UEventsDispatcherUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unbind all events in the active gameplay context."
+    },
+    {
+      "name": "Is Bound",
+      "owner": "UEventsDispatcherUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Event Tag",
+          "GameplayTag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether bound permits the next step."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides."
+}

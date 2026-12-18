@@ -2,7 +2,19 @@
 title: Dynamic Cutout System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/dynamic-cutout-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/dynamic-cutout-system.json";
+
 Animate a cutout value on an actor's materials without hard-coding material instance updates in every Blueprint. The material still determines what the value looks like.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Configure the material and actor
 
@@ -76,3 +88,7 @@ The event delegates and configurable properties are available to native callers 
 3. For a pooled preview actor, call **Stop Transition** during reset and set the intended baseline explicitly. Remove or clear tracked materials only if you mean to set them to 1 as described above.
 
 Test no mesh, wrong scalar association, manual and automatic bindings, mid-transition reversal, and a material swap after Begin Play. Replicate your authoritative event or state separately if multiple clients should see the same fade.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-dynamic-cutout-system" />

@@ -1,0 +1,68 @@
+{
+  "kind": "class",
+  "caption": "A replicated manager owns the resource objects. Attributes are initialized from authoring assets, then updated and observed at runtime.",
+  "items": [
+    {
+      "id": "owner",
+      "name": "AActor",
+      "kind": "Unreal actor",
+      "role": "Hosts the manager and enables replication if required."
+    },
+    {
+      "id": "manager",
+      "name": "UResourceAttributesManager",
+      "kind": "Actor component",
+      "role": "Authoritative registration and tag-based access."
+    },
+    {
+      "id": "asset",
+      "name": "UResourceAttributeData",
+      "kind": "Data Asset",
+      "role": "Tag, bounds, starting value and timer settings."
+    },
+    {
+      "id": "factory",
+      "name": "UResourceAttributesFactory",
+      "kind": "Factory",
+      "role": "Creates an attribute with the manager as its outer."
+    },
+    {
+      "id": "attribute",
+      "name": "UResourceAttribute",
+      "kind": "Replicated UObject",
+      "role": "Runtime resource value, timing and notifications."
+    }
+  ],
+  "edges": [
+    [
+      "owner",
+      "hosts",
+      "manager",
+      "owns"
+    ],
+    [
+      "manager",
+      "owns and registers",
+      "attribute",
+      "owns"
+    ],
+    [
+      "manager",
+      "creates through",
+      "factory",
+      "uses"
+    ],
+    [
+      "factory",
+      "initializes",
+      "attribute",
+      "uses"
+    ],
+    [
+      "attribute",
+      "is initialized from",
+      "asset",
+      "uses"
+    ]
+  ]
+}

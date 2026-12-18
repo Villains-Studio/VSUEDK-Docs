@@ -1,0 +1,74 @@
+{
+  "kind": "class",
+  "caption": "The controller drives a scalar on mesh material instances. The material graph decides what the scalar looks like; actor state and visibility are not automatically replicated.",
+  "items": [
+    {
+      "id": "cut",
+      "name": "UMaterialCutoutController",
+      "kind": "Component",
+      "role": "Tracks scalar, materials and transitions"
+    },
+    {
+      "id": "owner",
+      "name": "AActor",
+      "kind": "Engine actor",
+      "role": "Owns the controller and mesh components"
+    },
+    {
+      "id": "mesh",
+      "name": "UMeshComponent",
+      "kind": "Engine component",
+      "role": "Provides installed material slots"
+    },
+    {
+      "id": "mid",
+      "name": "UMaterialInstanceDynamic",
+      "kind": "Engine material",
+      "role": "Receives scalar updates per instance"
+    },
+    {
+      "id": "info",
+      "name": "FMaterialParameterInfo",
+      "kind": "Engine struct",
+      "role": "Names scalar and identifies association/index"
+    }
+  ],
+  "edges": [
+    [
+      "owner",
+      "owns attached component",
+      "cut",
+      "owns"
+    ],
+    [
+      "owner",
+      "owns mesh components",
+      "mesh",
+      "owns"
+    ],
+    [
+      "cut",
+      "discovers owner mesh slots",
+      "mesh",
+      "uses"
+    ],
+    [
+      "mesh",
+      "hosts dynamic instance",
+      "mid",
+      "association"
+    ],
+    [
+      "cut",
+      "writes current amount",
+      "mid",
+      "uses"
+    ],
+    [
+      "cut",
+      "identifies scalar",
+      "info",
+      "uses"
+    ]
+  ]
+}

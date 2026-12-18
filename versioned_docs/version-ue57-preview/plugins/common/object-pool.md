@@ -2,11 +2,23 @@
 title: Object Pool
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/object-pool.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/object-pool.json";
+
 import BlueprintGraph from "@site/src/components/BlueprintGraph";
 
 # Object Pool
 
 Object Pool reuses actor instances. Use it for short-lived markers, effects, and other actors whose state you can reset when they return to the pool. Releasing is not the same as destroying: a later request can receive the same instance.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Configure a pool
 
@@ -164,3 +176,7 @@ Return the actor to the same pool when its job is done. Returning an actor ends 
 - Release a marker, reacquire it, and verify that custom state, collision, and active effects behave as intended. Clear timers on release so stale callbacks cannot affect the next lease.
 - If lookup returns null, check the exact GameMode class in World Settings, the pool tag or queried actor class, and the order of world initialization.
 - If multiple PIE worlds are open, inspect which world or server your caller is running in. Do not carry a pooled actor reference across map loads.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-object-pool" />

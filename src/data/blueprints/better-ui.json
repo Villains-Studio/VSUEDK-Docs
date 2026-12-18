@@ -1,0 +1,1538 @@
+{
+  "nodes": [
+    {
+      "name": "Request Back",
+      "owner": "UBetterUIEventsHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better UI Events Handler Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Broadcast the current local player’s back intent to bound UI listeners."
+    },
+    {
+      "name": "Request Confirm",
+      "owner": "UBetterUIEventsHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better UI Events Handler Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Broadcast confirm intent without choosing an action itself."
+    },
+    {
+      "name": "Request Right Select",
+      "owner": "UBetterUIEventsHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better UI Events Handler Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Broadcast right-select intent to the active UI listeners."
+    },
+    {
+      "name": "Request Left Select",
+      "owner": "UBetterUIEventsHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better UI Events Handler Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Broadcast left-select intent to the active UI listeners."
+    },
+    {
+      "name": "Set Locked State",
+      "owner": "UMenuManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ],
+        [
+          "New Locked",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Prevent subsequent policy-driven toggles while locked."
+    },
+    {
+      "name": "Add Menu",
+      "owner": "UMenuManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ],
+        [
+          "Menu Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Menu",
+          "Menu Widget",
+          "object"
+        ],
+        [
+          "Z Order",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Register an owned Menu Widget by tag and set its viewport order."
+    },
+    {
+      "name": "Toggle Menu",
+      "owner": "UMenuManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Menu Widget",
+          "object"
+        ]
+      ],
+      "note": "Open, close or switch according to the current menu and configured policy."
+    },
+    {
+      "name": "Close Current Menu",
+      "owner": "UMenuManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Close the tracked menu explicitly, independent of toggle lock."
+    },
+    {
+      "name": "Get Current Open Menu",
+      "owner": "UMenuManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Menu Widget",
+          "object"
+        ]
+      ],
+      "note": "Read the widget tracked as currently open."
+    },
+    {
+      "name": "Get Menu By Tag",
+      "owner": "UMenuManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Menu Widget",
+          "object"
+        ]
+      ],
+      "note": "Find a registered menu by tag without toggling it."
+    },
+    {
+      "name": "Is Locked",
+      "owner": "UMenuManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read whether policy-driven toggle requests are blocked."
+    },
+    {
+      "name": "Is Menu Open",
+      "owner": "UMenuManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check the open state of this tagged menu."
+    },
+    {
+      "name": "Is Any Menu Open",
+      "owner": "UMenuManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check whether the manager tracks an open menu."
+    },
+    {
+      "name": "Create Better Swich Operation",
+      "owner": "UBetterUIOperationsFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "In Switcher",
+          "Widget Switcher",
+          "object"
+        ],
+        [
+          "In Better Widgets Switch List",
+          "Better Widget Array",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Better Switch Operation",
+          "object"
+        ]
+      ],
+      "note": "Link explicitly supplied selectors to switcher pages by index."
+    },
+    {
+      "name": "Create Better Switch Operation With Container",
+      "owner": "UBetterUIOperationsFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "In Switcher",
+          "Widget Switcher",
+          "object"
+        ],
+        [
+          "In Panel Container",
+          "Panel Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Better Switch Operation",
+          "object"
+        ]
+      ],
+      "note": "Link direct Better Widget children in the panel to pages in order."
+    },
+    {
+      "name": "Override: Get Widget Focus Target",
+      "owner": "UBetterFocusableWidget",
+      "kind": "call",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Widget",
+          "object"
+        ]
+      ],
+      "note": "Return the widget that should actually receive focus. Implement it as an override function rather than a red event node."
+    },
+    {
+      "name": "Get Widget Focus Target",
+      "owner": "UBetterFocusableWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Focusable Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Widget",
+          "object"
+        ]
+      ],
+      "note": "Return the widget that should actually receive focus."
+    },
+    {
+      "name": "Override: Get Widget Unfocus Target",
+      "owner": "UBetterFocusableWidget",
+      "kind": "call",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Widget",
+          "object"
+        ]
+      ],
+      "note": "Return an alternate widget for focus when this control is unfocused. Implement it as an override function rather than a red event node."
+    },
+    {
+      "name": "Get Widget Unfocus Target",
+      "owner": "UBetterFocusableWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Focusable Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Widget",
+          "object"
+        ]
+      ],
+      "note": "Return an alternate widget for focus when this control is unfocused."
+    },
+    {
+      "name": "Event Select Widget",
+      "owner": "UBetterSelectableWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Set selection on a compatible widget and let its visuals respond."
+    },
+    {
+      "name": "Select Widget",
+      "owner": "UBetterSelectableWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Selectable Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Set selection on a compatible widget and let its visuals respond."
+    },
+    {
+      "name": "Event Deselect Widget",
+      "owner": "UBetterSelectableWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Clear selection on a compatible widget and update its visuals."
+    },
+    {
+      "name": "Deselect Widget",
+      "owner": "UBetterSelectableWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Selectable Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Clear selection on a compatible widget and update its visuals."
+    },
+    {
+      "name": "Override: Get Tag",
+      "owner": "UBetterSettingsCustomOption",
+      "kind": "call",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Identify this settings control with its configured Gameplay Tag. Implement it as an override function rather than a red event node."
+    },
+    {
+      "name": "Get Tag",
+      "owner": "UBetterSettingsCustomOption",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Settings Custom Option",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Identify this settings control with its configured Gameplay Tag."
+    },
+    {
+      "name": "Event Reset Settings To Defaults",
+      "owner": "UBetterSettingsPanel",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Let the settings panel perform and display its own reset."
+    },
+    {
+      "name": "Reset Settings To Defaults",
+      "owner": "UBetterSettingsPanel",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Settings Panel",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Let the settings panel perform and display its own reset."
+    },
+    {
+      "name": "Event Switcher Activated Widget",
+      "owner": "UBetterSwitcherObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Let an activated page refresh its content."
+    },
+    {
+      "name": "Switcher Activated Widget",
+      "owner": "UBetterSwitcherObject",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Switcher Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Let an activated page refresh its content."
+    },
+    {
+      "name": "Get Selectable Active Widget",
+      "owner": "UBetterSwitchOperation",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Switch Operation",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Better Widget",
+          "object"
+        ]
+      ],
+      "note": "Read the current selector separately from the active page."
+    },
+    {
+      "name": "Get Switcher Active Widget",
+      "owner": "UBetterSwitchOperation",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Switch Operation",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Widget",
+          "object"
+        ]
+      ],
+      "note": "Read the visible Widget Switcher page."
+    },
+    {
+      "name": "Get Active Widget Index",
+      "owner": "UBetterSwitchOperation",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Switch Operation",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read the active zero-based page index."
+    },
+    {
+      "name": "Set Active Widget Index",
+      "owner": "UBetterSwitchOperation",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Switch Operation",
+          "object"
+        ],
+        [
+          "In Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Select the specified page and corresponding selector when present."
+    },
+    {
+      "name": "Activate Next Widget",
+      "owner": "UBetterSwitchOperation",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Switch Operation",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Move forward one page, wrapping at the end."
+    },
+    {
+      "name": "Activate Previous Widget",
+      "owner": "UBetterSwitchOperation",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Switch Operation",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Move back one page, wrapping at the beginning."
+    },
+    {
+      "name": "Get Project Version",
+      "owner": "UBetterUIUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "String",
+          "value"
+        ]
+      ],
+      "note": "Read the configured game project version for a label."
+    },
+    {
+      "name": "Get Project Name",
+      "owner": "UBetterUIUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "String",
+          "value"
+        ]
+      ],
+      "note": "Read the application’s project name."
+    },
+    {
+      "name": "Is Better Widget Selected",
+      "owner": "UBetterWidget",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check this widget’s internal selection flag."
+    },
+    {
+      "name": "Set Focus Desired Widget",
+      "owner": "UBetterWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Focus the target returned by this widget’s focus interface."
+    },
+    {
+      "name": "Unfocus",
+      "owner": "UBetterWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Move focus to the configured alternate target or the viewport."
+    },
+    {
+      "name": "Event On Select Widget",
+      "owner": "UBetterWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Update the control’s visuals when it becomes selected."
+    },
+    {
+      "name": "Event On Deselect Widget",
+      "owner": "UBetterWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Remove selected visuals when selection clears."
+    },
+    {
+      "name": "Override: Can Focus",
+      "owner": "UBetterWidget",
+      "kind": "call",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Override the widget’s focus gate. Implement it as an override function rather than a red event node."
+    },
+    {
+      "name": "Override: Can Unfocus",
+      "owner": "UBetterWidget",
+      "kind": "call",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Override the widget’s unfocus gate. Implement it as an override function rather than a red event node."
+    },
+    {
+      "name": "Close",
+      "owner": "UMenuWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Menu Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Ask the manager to close this specific menu."
+    },
+    {
+      "name": "Is Open",
+      "owner": "UMenuWidget",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Menu Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read the instance’s logical open state."
+    },
+    {
+      "name": "Get Menu Tag",
+      "owner": "UMenuWidget",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Menu Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Read the tag supplied by the menu manager on registration."
+    },
+    {
+      "name": "Get Menu Manager",
+      "owner": "UMenuWidget",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Menu Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Menu Manager",
+          "object"
+        ]
+      ],
+      "note": "Get the manager that initialized this widget."
+    },
+    {
+      "name": "Event On Open",
+      "owner": "UMenuWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Run widget presentation after the manager opens this menu."
+    },
+    {
+      "name": "Event On Close",
+      "owner": "UMenuWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Run widget presentation after closing."
+    },
+    {
+      "name": "Bind Event to On Request Back",
+      "owner": "UBetterUIEventsHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better UI Events Handler Subsystem",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for request back."
+    },
+    {
+      "name": "Bind Event to On Request Confirm",
+      "owner": "UBetterUIEventsHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better UI Events Handler Subsystem",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for request confirm."
+    },
+    {
+      "name": "Bind Event to On Request Right Select",
+      "owner": "UBetterUIEventsHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better UI Events Handler Subsystem",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for request right select."
+    },
+    {
+      "name": "Bind Event to On Request Left Select",
+      "owner": "UBetterUIEventsHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better UI Events Handler Subsystem",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for request left select."
+    },
+    {
+      "name": "Bind Event to On Menu Opened",
+      "owner": "UMenuManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for menu opened. The bound event receives: Menu Widget, Menu Tag."
+    },
+    {
+      "name": "Bind Event to On Menu Closed",
+      "owner": "UMenuManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Menu Manager",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for menu closed. The bound event receives: Menu Widget, Menu Tag."
+    },
+    {
+      "name": "Bind Event to On Widget Switched",
+      "owner": "UBetterSwitchOperation",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Switch Operation",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for widget switched. The bound event receives: Old Index, New Index."
+    },
+    {
+      "name": "Bind Event to On Selected",
+      "owner": "UBetterWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Widget",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for selected. The bound event receives: Widget."
+    },
+    {
+      "name": "Bind Event to On Deselected",
+      "owner": "UBetterWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Widget",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for deselected. The bound event receives: Widget."
+    },
+    {
+      "name": "Bind Event to On Menu Opened",
+      "owner": "UMenuWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Menu Widget",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for menu opened."
+    },
+    {
+      "name": "Bind Event to On Menu Closed",
+      "owner": "UMenuWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Menu Widget",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for menu closed."
+    }
+  ],
+  "flow": {
+    "title": "Open and close a registered menu",
+    "caption": "Use the same manager and gameplay tag throughout. Menu input handling and input mode stay in the local UI owner.",
+    "nodes": [
+      {
+        "name": "Add Menu",
+        "owner": "UMenuManager",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Menu Manager",
+            "object"
+          ],
+          [
+            "Menu Tag",
+            "Gameplay Tag",
+            "value"
+          ],
+          [
+            "Menu",
+            "Menu Widget",
+            "object"
+          ],
+          [
+            "Z Order",
+            "Integer",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Register an owned Menu Widget by tag and set its viewport order."
+      },
+      {
+        "name": "Toggle Menu",
+        "owner": "UMenuManager",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Menu Manager",
+            "object"
+          ],
+          [
+            "Tag",
+            "Gameplay Tag",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "Menu Widget",
+            "object"
+          ]
+        ],
+        "note": "Open, close or switch according to the current menu and configured policy.",
+        "link": "On your menu-open input"
+      },
+      {
+        "name": "Close Current Menu",
+        "owner": "UMenuManager",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Menu Manager",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Close the tracked menu explicitly, independent of toggle lock.",
+        "link": "On your separate Back input"
+      }
+    ]
+  },
+  "coverage": "Native Blueprint declarations are shown with simplified type labels; target wiring and advanced pins depend on graph context. Bundled Widget Blueprint internals are not inferred. The direct selector-list factory keeps the source API's Swich spelling."
+}

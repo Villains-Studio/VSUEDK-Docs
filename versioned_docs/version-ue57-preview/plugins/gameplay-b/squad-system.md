@@ -2,9 +2,21 @@
 title: Squad System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/squad-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/squad-system.json";
+
 # Squad System
 
 Group actors as squad members and consume membership or leadership changes without embedding squad rules in each AI controller.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -51,3 +63,7 @@ Build a four-pawn test with a maximum size of two. Form two pairs, try to merge 
 ## Blueprint and C++ joining sequence
 
 Mount both member components on the intended actors, then in Blueprint call **Join Squad** on the requester with the target member and a resolution policy. Use its result and read the membership ID and leader; these are what your UI or AI should observe. On leave, use **Leave Squad** with the intentional resolution setting. In C++ use `JoinSquad(Target, Resolution)` and `LeaveSquad(Resolution)` on authoritative members, or explicitly create a group through `SimpleCreateSquad(Members, SquadId)` and handle a null result. Do not equate taking a rebuild path with preserving old identities. Test locked and full cases with a third member and check resulting IDs on both server and remote presentation.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-squad-system" />

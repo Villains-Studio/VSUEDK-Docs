@@ -2,9 +2,21 @@
 title: Inventory System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/inventory-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/inventory-system.json";
+
 # Inventory System
 
 Model item data, runtime item instances, inventory storage, and equipment as separate pieces.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -84,3 +96,7 @@ else
 ```
 
 Include the runtime inventory and item headers from the `InventorySystem` module. For a registered definition and explicit destination cell, the Tetris inventory's `TryAddNewItemAtSlots` takes the Tetris data asset and cell and returns success; `TryAddItemAtSlots` takes an existing Tetris item. For a transfer across inventories use the dedicated transfer helper or an authoritative game transaction, not `TryMoveItem` on the wrong grid. Verify that success removes the source instance exactly once, rejection leaves both sides unchanged, and an equipment swap does not lose a displaced item when the bag is full.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-inventory-system" />

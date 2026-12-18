@@ -2,7 +2,19 @@
 title: Dismemberer System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/dismemberer-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/dismemberer-system.json";
+
 Use this component for skeletal actors whose configured limbs can be detached and restored. The example uses a modular training robot.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up a skeletal actor
 
@@ -86,3 +98,7 @@ if (Dismemberer)
 ~~~
 
 Use your own bone name and reset triggers. Test without the optional assets first, then test lifetime/collision, and only then test Niagara/material customization. Bundled art and Niagara graphs are editable content and are not guarantees of correct integration with your own skeleton or effect.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-dismemberer-system" />

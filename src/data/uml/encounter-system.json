@@ -1,0 +1,110 @@
+{
+  "kind": "class",
+  "caption": "Wave and spawn work are managed separately; execution chooses what runs next, while completion determines when the wave may advance.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "UWaveData",
+      "kind": "asset",
+      "role": "Authored encounter configuration"
+    },
+    {
+      "id": "n1",
+      "name": "UEnemyGroupData",
+      "kind": "asset",
+      "role": "Defines spawnable groups"
+    },
+    {
+      "id": "n2",
+      "name": "UWaveManager",
+      "kind": "subsystem",
+      "role": "Coordinates wave lifecycle"
+    },
+    {
+      "id": "n3",
+      "name": "USpawnManager",
+      "kind": "subsystem",
+      "role": "Coordinates spawning"
+    },
+    {
+      "id": "n4",
+      "name": "UWaveExecutionMode",
+      "kind": "strategy",
+      "role": "Chooses execution and next wave"
+    },
+    {
+      "id": "n5",
+      "name": "UWaveCompletionMode",
+      "kind": "strategy",
+      "role": "Evaluates completion"
+    },
+    {
+      "id": "n6",
+      "name": "USpawnMethod",
+      "kind": "strategy",
+      "role": "Selects how a group spawns"
+    },
+    {
+      "id": "n7",
+      "name": "UEnemyTracker",
+      "kind": "runtime",
+      "role": "Tracks the wave's enemies"
+    },
+    {
+      "id": "n8",
+      "name": "UTrackerComponent",
+      "kind": "component",
+      "role": "Provides actor tracking integration"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "contains group reference",
+      "n1",
+      "association"
+    ],
+    [
+      "n2",
+      "starts configured wave",
+      "n0",
+      "uses"
+    ],
+    [
+      "n2",
+      "creates execution mode",
+      "n4",
+      "owns"
+    ],
+    [
+      "n2",
+      "creates completion mode",
+      "n5",
+      "owns"
+    ],
+    [
+      "n2",
+      "coordinates enemy spawning",
+      "n3",
+      "uses"
+    ],
+    [
+      "n2",
+      "creates trackers",
+      "n7",
+      "owns"
+    ],
+    [
+      "n3",
+      "constructs spawn method",
+      "n6",
+      "uses"
+    ],
+    [
+      "n8",
+      "connects actor to tracking",
+      "n7",
+      "uses"
+    ]
+  ]
+}

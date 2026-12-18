@@ -1,0 +1,110 @@
+{
+  "kind": "class",
+  "caption": "The factory creates a runtime cue and duplicates effect steps from the authored asset. World tracking ends on cue completion; playback and game authority remain separate.",
+  "items": [
+    {
+      "id": "data",
+      "name": "UGameEffectsCueData",
+      "kind": "Data asset",
+      "role": "Instanced cue template"
+    },
+    {
+      "id": "factory",
+      "name": "UGameEffectsCueFactory",
+      "kind": "Utility",
+      "role": "Creates/starts configured runtime cues"
+    },
+    {
+      "id": "cue",
+      "name": "UGameEffectsCue",
+      "kind": "Object",
+      "role": "Orders, pauses and completes steps"
+    },
+    {
+      "id": "base",
+      "name": "UGameEffectBase",
+      "kind": "Base class",
+      "role": "Effect context, delays and completion"
+    },
+    {
+      "id": "sound",
+      "name": "USoundFeedback",
+      "kind": "Effect",
+      "role": "Starts 2D or spatial audio"
+    },
+    {
+      "id": "montage",
+      "name": "UPlayMontage",
+      "kind": "Effect",
+      "role": "Starts a montage on the mesh payload"
+    },
+    {
+      "id": "notify",
+      "name": "UGameEffectsCueNotify",
+      "kind": "Anim notify",
+      "role": "Triggers a cue from animation timing"
+    },
+    {
+      "id": "world",
+      "name": "UGameEffectsSubsystem",
+      "kind": "Subsystem",
+      "role": "Tracks live cues until completion"
+    }
+  ],
+  "edges": [
+    [
+      "factory",
+      "reads template asset",
+      "data",
+      "uses"
+    ],
+    [
+      "data",
+      "owns cue template",
+      "cue",
+      "owns"
+    ],
+    [
+      "factory",
+      "creates runtime instance",
+      "cue",
+      "dependency"
+    ],
+    [
+      "cue",
+      "owns effect entries",
+      "base",
+      "owns"
+    ],
+    [
+      "sound",
+      "specializes playback",
+      "base",
+      "extends"
+    ],
+    [
+      "montage",
+      "specializes playback",
+      "base",
+      "extends"
+    ],
+    [
+      "notify",
+      "starts via factory",
+      "factory",
+      "uses"
+    ],
+    [
+      "notify",
+      "references cue data",
+      "data",
+      "association"
+    ],
+    [
+      "world",
+      "tracks active cues",
+      "cue",
+      "owns"
+    ]
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "kind": "class",
+  "caption": "Authored item definitions become live item objects. Concrete inventory components model capacity, and equipment state is a separate linked concern.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "UItemDataBase",
+      "kind": "asset",
+      "role": "Shared authored item identity"
+    },
+    {
+      "id": "n1",
+      "name": "UInventoryRegistrySubsystem",
+      "kind": "subsystem",
+      "role": "Resolves registered definitions by ID"
+    },
+    {
+      "id": "n2",
+      "name": "UItemBase",
+      "kind": "runtime",
+      "role": "Live item state"
+    },
+    {
+      "id": "n3",
+      "name": "UInventoryBase",
+      "kind": "component",
+      "role": "Shared item operations"
+    },
+    {
+      "id": "n4",
+      "name": "UClassicInventory",
+      "kind": "component",
+      "role": "Slot inventory implementation"
+    },
+    {
+      "id": "n5",
+      "name": "UTetrisInventory",
+      "kind": "component",
+      "role": "Grid inventory implementation"
+    },
+    {
+      "id": "n6",
+      "name": "UTetrisSlot",
+      "kind": "runtime",
+      "role": "Runtime cell record"
+    },
+    {
+      "id": "n7",
+      "name": "UEquipment",
+      "kind": "component",
+      "role": "Logical equipment and slot ownership"
+    },
+    {
+      "id": "n8",
+      "name": "UEquipmentSlotHandler",
+      "kind": "component",
+      "role": "Coordinates held actor representation"
+    }
+  ],
+  "edges": [
+    [
+      "n1",
+      "registers definitions",
+      "n0",
+      "association"
+    ],
+    [
+      "n2",
+      "references definition",
+      "n0",
+      "uses"
+    ],
+    [
+      "n3",
+      "tracks contained items",
+      "n2",
+      "owns"
+    ],
+    [
+      "n4",
+      "shared inventory behavior",
+      "n3",
+      "extends"
+    ],
+    [
+      "n5",
+      "shared inventory behavior",
+      "n3",
+      "extends"
+    ],
+    [
+      "n5",
+      "constructs grid cells",
+      "n6",
+      "owns"
+    ],
+    [
+      "n3",
+      "optionally links equipment",
+      "n7",
+      "association"
+    ],
+    [
+      "n8",
+      "observes equipment",
+      "n7",
+      "uses"
+    ]
+  ]
+}

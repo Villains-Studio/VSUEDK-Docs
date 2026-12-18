@@ -2,7 +2,19 @@
 title: Audio Environment System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/audio-environment-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/audio-environment-system.json";
+
 Use Audio Environment System to blend named audio parameters as a listener moves through level volumes. It calculates environmental state; your audio backend decides what each parameter changes.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up an environment
 
@@ -103,3 +115,7 @@ The plugin contains sample content, but this recipe requires only the public sub
 - `FAudioEnvironmentParameters` holds the named float map. `GetParameter(Name, Fallback)` makes missing-key behavior deliberate; the struct also provides setters, checks, merging and interpolation helpers for native consumers.
 - `FAudioEnvironmentVolumeWeight` carries a volume reference, weight, priority and layer. Treat it as a diagnostic snapshot. `FAudioEnvironmentListenerState` carries the registered ID, location, blended map, active weights and evaluation timestamp; an unevaluated timestamp starts at -1.
 - `EAudioEnvironmentBlendMode` controls depth-to-weight shape. `EAudioEnvironmentPriorityMode` controls how already active weights are combined. Changing one does not change the other.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-audio-environment-system" />

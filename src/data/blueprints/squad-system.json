@@ -1,0 +1,1195 @@
+{
+  "nodes": [
+    {
+      "name": "Create Squad Handler",
+      "owner": "USquadFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Owner Squad",
+          "Squad",
+          "object"
+        ],
+        [
+          "Handler Class",
+          "SubclassOf<SquadHandler>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "SquadHandler",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create squad handler in the active gameplay context."
+    },
+    {
+      "name": "Get Owner Member",
+      "owner": "UMemberObjectBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "SquadMember",
+          "object"
+        ]
+      ],
+      "note": "Read owner member from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Owner Actor",
+      "owner": "UMemberObjectBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Read owner actor from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Owner Squad",
+      "owner": "UMemberObjectBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Squad",
+          "object"
+        ]
+      ],
+      "note": "Read owner squad from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Owner Squad Leader",
+      "owner": "UMemberObjectBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "SquadMember",
+          "object"
+        ]
+      ],
+      "note": "Read owner squad leader from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Join Squad",
+      "owner": "UMemberObjectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "New Squad",
+          "Squad",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for join squad; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Leave Squad",
+      "owner": "UMemberObjectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Old Squad",
+          "Squad",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for leave squad; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Init",
+      "owner": "UMemberObjectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Owner Member",
+          "SquadMember",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Tick",
+      "owner": "UMemberObjectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Delta Time",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive tick; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Begin Play",
+      "owner": "UMemberObjectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive begin play; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "End Play",
+      "owner": "UMemberObjectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "End Play Reason",
+          "EndPlayReason::Type",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive end play; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Evaluate Leadership",
+      "owner": "ULeaderController",
+      "kind": "event",
+      "inputs": [
+        [
+          "Members",
+          "Array<SquadMember>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for evaluate leadership; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Assume Leadership",
+      "owner": "ULeaderController",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for assume leadership; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Remove Leadership",
+      "owner": "ULeaderController",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for remove leadership; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Evaluate",
+      "owner": "UMemberEvaluator",
+      "kind": "event",
+      "inputs": [
+        [
+          "Members",
+          "Array<SquadMember>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for evaluate; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Send Join Request To",
+      "owner": "UMembershipHandler",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "SquadMember",
+          "object"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to send join request to in the active gameplay context."
+    },
+    {
+      "name": "Evaluate Join Request From",
+      "owner": "UMembershipHandler",
+      "kind": "event",
+      "inputs": [
+        [
+          "Target",
+          "SquadMember",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Resolution",
+          "TEnumAsByte<SquadResolution>",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for evaluate join request from; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Evaluate Membership Validity",
+      "owner": "UMembershipHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Out Resolution",
+          "TEnumAsByte<SquadResolution>",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for evaluate membership validity; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Joined Squad",
+      "owner": "USquadMember",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Squad ID",
+          "Name",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for joined squad; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Left Squad",
+      "owner": "USquadMember",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for left squad; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Leadership Changed",
+      "owner": "USquadMember",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Is Leader",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for leadership changed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Owner Squad ID",
+      "owner": "USquadMember",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Name",
+          "value"
+        ]
+      ],
+      "note": "Read owner squad id from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Has Squad",
+      "owner": "USquadMember",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether squad permits the next step."
+    },
+    {
+      "name": "Is Leader",
+      "owner": "USquadMember",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether leader permits the next step."
+    },
+    {
+      "name": "Get Owner Squad",
+      "owner": "USquadMember",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Squad",
+          "object"
+        ]
+      ],
+      "note": "Read owner squad from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Owner Squad Leader",
+      "owner": "USquadMember",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "SquadMember",
+          "object"
+        ]
+      ],
+      "note": "Read owner squad leader from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Can Be Leader",
+      "owner": "USquadMember",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether be leader permits the next step."
+    },
+    {
+      "name": "Join Squad",
+      "owner": "USquadMember",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Target",
+          "SquadMember",
+          "object"
+        ],
+        [
+          "Resolution",
+          "TEnumAsByte<SquadResolution>",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request a join with the selected resolution policy; inspect resulting membership rather than assuming the target ID persisted."
+    },
+    {
+      "name": "Leave Squad",
+      "owner": "USquadMember",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Resolution",
+          "TEnumAsByte<SquadResolution>",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to leave squad in the active gameplay context."
+    },
+    {
+      "name": "On Squad Member Joined",
+      "owner": "USquad",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Squad",
+          "Squad",
+          "object"
+        ],
+        [
+          "Member",
+          "SquadMember",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for squad member joined; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Squad Member Left",
+      "owner": "USquad",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Squad",
+          "Squad",
+          "object"
+        ],
+        [
+          "Member",
+          "SquadMember",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for squad member left; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Lock",
+      "owner": "USquad",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to lock in the active gameplay context."
+    },
+    {
+      "name": "Unlock",
+      "owner": "USquad",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unlock in the active gameplay context."
+    },
+    {
+      "name": "Is Locked",
+      "owner": "USquad",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether locked permits the next step."
+    },
+    {
+      "name": "Get Squad Handler",
+      "owner": "USquad",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Handler Class",
+          "SubclassOf<SquadHandler>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Valid",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Not Valid",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Handler",
+          "SquadHandler",
+          "object"
+        ]
+      ],
+      "note": "Read squad handler from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Leader",
+      "owner": "USquad",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "SquadMember",
+          "object"
+        ]
+      ],
+      "note": "Read leader from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Leader Controller",
+      "owner": "USquad",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "LeaderController",
+          "object"
+        ]
+      ],
+      "note": "Read leader controller from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Has Leader",
+      "owner": "USquad",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether leader permits the next step."
+    },
+    {
+      "name": "Get Members",
+      "owner": "USquad",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Array<SquadMember>",
+          "object"
+        ]
+      ],
+      "note": "Read members from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Members Count",
+      "owner": "USquad",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read members count from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Is Full",
+      "owner": "USquad",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether full permits the next step."
+    },
+    {
+      "name": "Can Contains More Members",
+      "owner": "USquad",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Additional Members",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether contains more members permits the next step."
+    },
+    {
+      "name": "Contains Member",
+      "owner": "USquad",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Member",
+          "SquadMember",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to contains member in the active gameplay context."
+    },
+    {
+      "name": "Set Active",
+      "owner": "USquadHandler",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "New Active",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure active on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Is Active",
+      "owner": "USquadHandler",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether active permits the next step."
+    },
+    {
+      "name": "Get Squad",
+      "owner": "USquadHandler",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Squad",
+          "object"
+        ]
+      ],
+      "note": "Read squad from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Init",
+      "owner": "USquadHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Owner Squad",
+          "Squad",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Added To Squad",
+      "owner": "USquadHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Owner Squad",
+          "Squad",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for added to squad; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Removed From Squad",
+      "owner": "USquadHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Owner Squad",
+          "Squad",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for removed from squad; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Tick",
+      "owner": "USquadHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Delta Time",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive tick; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "BeginPlay",
+      "owner": "USquadHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive begin play; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "EndPlay",
+      "owner": "USquadHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive end play; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Post Leader Evaluation",
+      "owner": "USquadEvaluator",
+      "kind": "event",
+      "inputs": [
+        [
+          "Initial Score",
+          "Float",
+          "value"
+        ],
+        [
+          "Leader",
+          "SquadMember",
+          "object"
+        ],
+        [
+          "Members",
+          "Array<SquadMember>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for post leader evaluation; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Post Squad Evaluation",
+      "owner": "USquadEvaluator",
+      "kind": "event",
+      "inputs": [
+        [
+          "Initial Score",
+          "Float",
+          "value"
+        ],
+        [
+          "Members",
+          "Array<SquadMember>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for post squad evaluation; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Simple Create Squad",
+      "owner": "USquadUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Members",
+          "Array<SquadMember>",
+          "object"
+        ],
+        [
+          "Squad ID",
+          "Name",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Squad",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to simple create squad in the active gameplay context."
+    },
+    {
+      "name": "Remove Squad",
+      "owner": "USquadUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Squad ID",
+          "Name",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to remove squad in the active gameplay context."
+    },
+    {
+      "name": "Clear Squads",
+      "owner": "USquadUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to clear squads in the active gameplay context."
+    },
+    {
+      "name": "Get Max Members Per Squad",
+      "owner": "USquadUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read max members per squad from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Find Squad",
+      "owner": "USquadUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Squad ID",
+          "Name",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Squad",
+          "object"
+        ]
+      ],
+      "note": "Read squad from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Squad Info",
+      "owner": "USquadUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Squad ID",
+          "Name",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "SquadInfo",
+          "value"
+        ]
+      ],
+      "note": "Read squad info from the configured runtime object before updating dependent gameplay or UI."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides.",
+  "flow": {
+    "title": "Read back membership after joining",
+    "caption": "Run the mutation in the project authority path; a rebuild can produce a different squad ID.",
+    "nodes": [
+      {
+        "name": "Join Squad",
+        "owner": "USquadMember",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "Execution",
+            "exec"
+          ],
+          [
+            "Target",
+            "SquadMember",
+            "object"
+          ],
+          [
+            "Resolution",
+            "TEnumAsByte<SquadResolution>",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Execution",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Request a join with the selected resolution policy; inspect resulting membership rather than assuming the target ID persisted.",
+        "link": "Check the return value, then read the resulting membership."
+      },
+      {
+        "name": "Get Owner Squad ID",
+        "owner": "USquadMember",
+        "kind": "pure",
+        "inputs": [],
+        "outputs": [
+          [
+            "Return Value",
+            "Name",
+            "value"
+          ]
+        ],
+        "note": "Read owner squad id from the configured runtime object before updating dependent gameplay or UI."
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "kind": "class",
+  "caption": "The component positions markers using the first player controller’s view. The optional target interface is not part of this default registration pipeline.",
+  "items": [
+    {
+      "id": "component",
+      "name": "UCompassComponent",
+      "kind": "Component",
+      "role": "Registers targets and updates bearings"
+    },
+    {
+      "id": "widget",
+      "name": "UCompassWidget",
+      "kind": "Widget",
+      "role": "Creates and positions marker images"
+    },
+    {
+      "id": "marker",
+      "name": "UCompassTargetComponent",
+      "kind": "Component",
+      "role": "Provides its owning actor’s location and icon"
+    },
+    {
+      "id": "placed",
+      "name": "ACompassTargetActor",
+      "kind": "Actor",
+      "role": "Convenience marker with target component"
+    },
+    {
+      "id": "utility",
+      "name": "UCompassUtility",
+      "kind": "Utility",
+      "role": "Forwards to the initialized compass"
+    },
+    {
+      "id": "pc",
+      "name": "APlayerController",
+      "kind": "Engine actor",
+      "role": "Provides current local viewpoint"
+    },
+    {
+      "id": "data",
+      "name": "FCardinalPoint",
+      "kind": "Struct",
+      "role": "Direction and optional icon"
+    }
+  ],
+  "edges": [
+    [
+      "placed",
+      "creates target component",
+      "marker",
+      "owns"
+    ],
+    [
+      "component",
+      "tracks target components",
+      "marker",
+      "association"
+    ],
+    [
+      "component",
+      "updates widget markers",
+      "widget",
+      "uses"
+    ],
+    [
+      "component",
+      "reads first player view",
+      "pc",
+      "uses"
+    ],
+    [
+      "component",
+      "stores configured directions",
+      "data",
+      "owns"
+    ],
+    [
+      "utility",
+      "forwards marker operations",
+      "component",
+      "uses"
+    ]
+  ]
+}

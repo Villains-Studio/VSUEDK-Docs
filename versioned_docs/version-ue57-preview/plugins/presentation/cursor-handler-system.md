@@ -2,7 +2,19 @@
 title: Cursor Handler System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/cursor-handler-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/cursor-handler-system.json";
+
 Provide separate cursor visuals for mouse and gamepad and drive the cursor with an analog stick. Your menu owns input mode and cursor visibility; this plugin handles cursor behavior once the UI is set up.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Configure cursor input
 
@@ -65,3 +77,7 @@ Enable the plugin to load its subsystem and expose the settings panel. This clas
 - **Gamepad art appears without motion:** verify the chosen stick and deadzone. Test the same menu while noting whether another input system consumes or duplicates the stick movement.
 - **Pointer moves but cannot click:** retest against a plainly hit-testable button. Device detection and mouse position do not verify your gamepad confirm binding or menu focus.
 - **Everything works until changing controller/device:** test a second controller login or menu after respawn, compare which player receives input, and keep this distinct from a network replication problem. The plugin works on local cursor state, not replicated UI.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-cursor-handler-system" />

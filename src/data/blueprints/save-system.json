@@ -1,0 +1,3254 @@
+{
+  "nodes": [
+    {
+      "name": "Clear Selected Slot Name",
+      "owner": "USSSlotsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Clear Selected Slot Name from USSSlotsUtility as part of this plugin’s workflow."
+    },
+    {
+      "name": "Get Selected Slot Name",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "String",
+          "value"
+        ]
+      ],
+      "note": "Read selected slot name from USSSlotsUtility."
+    },
+    {
+      "name": "Is Selected Slot Valid",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this Boolean to check whether selected slot valid."
+    },
+    {
+      "name": "Does Slot File Exist",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use Does Slot File Exist from USSSlotsUtility as part of this plugin’s workflow."
+    },
+    {
+      "name": "Does Shared Slot File Exist",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use Does Shared Slot File Exist from USSSlotsUtility as part of this plugin’s workflow."
+    },
+    {
+      "name": "Does Any Slot File Exist",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Exclude Shared Slot",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use Does Any Slot File Exist from USSSlotsUtility as part of this plugin’s workflow."
+    },
+    {
+      "name": "Try Get All Save File Names",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "With Extension",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Save Files",
+          "String Array",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of get all save file names only when the success pin is true."
+    },
+    {
+      "name": "Get Total Slots",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Exclude Shared Slot",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read total slots from USSSlotsUtility."
+    },
+    {
+      "name": "Get Total Auto Save Slots",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read total auto save slots from USSSlotsUtility."
+    },
+    {
+      "name": "Get Total Manual Save Slots",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read total manual save slots from USSSlotsUtility."
+    },
+    {
+      "name": "Try Get Shared Slot Info Data",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Out Slot Info",
+          "Slot Info Data",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of get shared slot info data only when the success pin is true."
+    },
+    {
+      "name": "Try Get Slot Infos Of Type",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Type",
+          "Save Type Filter",
+          "value"
+        ],
+        [
+          "Exclude Shared Slot",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Slot Infos",
+          "Slot Info Data Array",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Populate a slot picker from matching summaries only on success."
+    },
+    {
+      "name": "Try Get Most Recent Slot Info Data",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Type",
+          "Save Type Filter",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Slot Data",
+          "Slot Info Data",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of get most recent slot info data only when the success pin is true."
+    },
+    {
+      "name": "Try Get Most Ancient Slot Info Data",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Type",
+          "Save Type Filter",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Slot Data",
+          "Slot Info Data",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of get most ancient slot info data only when the success pin is true."
+    },
+    {
+      "name": "Try Select Save Game Slot",
+      "owner": "USSSlotsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Choose a slot without opening or writing it."
+    },
+    {
+      "name": "Try Select Most Recent Save Game",
+      "owner": "USSSlotsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Select the newest known slot before loading it."
+    },
+    {
+      "name": "Try Select Most Ancient Save Game",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of select most ancient save game only when the success pin is true."
+    },
+    {
+      "name": "Get Most Recent Slot Info Played Time",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read most recent slot info played time from USSSlotsUtility."
+    },
+    {
+      "name": "Is Shared Slot",
+      "owner": "USSSlotsUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Slot Info",
+          "Slot Info Data",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this Boolean to check whether shared slot."
+    },
+    {
+      "name": "Pause Auto Save",
+      "owner": "UAutoSaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Auto Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Pause Auto Save from UAutoSaveManager as part of this plugin’s workflow."
+    },
+    {
+      "name": "Unpause Auto Save",
+      "owner": "UAutoSaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Auto Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Unpause Auto Save from UAutoSaveManager as part of this plugin’s workflow."
+    },
+    {
+      "name": "Is Auto Save Paused",
+      "owner": "UAutoSaveManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Auto Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this Boolean to check whether auto save paused."
+    },
+    {
+      "name": "Mark As Destroyed",
+      "owner": "UActorStateSaveBehaviour",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Actor State Save Behaviour",
+          "object"
+        ]
+      ],
+      "outputs": [],
+      "note": "Use Mark As Destroyed from UActorStateSaveBehaviour as part of this plugin’s workflow."
+    },
+    {
+      "name": "Mark As Not Destroyed",
+      "owner": "UActorStateSaveBehaviour",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Actor State Save Behaviour",
+          "object"
+        ]
+      ],
+      "outputs": [],
+      "note": "Use Mark As Not Destroyed from UActorStateSaveBehaviour as part of this plugin’s workflow."
+    },
+    {
+      "name": "Save Object Data",
+      "owner": "USaveDataBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Data Base",
+          "object"
+        ],
+        [
+          "Object To Save",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Capture the specified object in this payload."
+    },
+    {
+      "name": "Load Object Data",
+      "owner": "USaveDataBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Data Base",
+          "object"
+        ],
+        [
+          "Object To Load",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Restore fields to the specified object from this payload."
+    },
+    {
+      "name": "Set Save Data ID",
+      "owner": "USaveDataBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Data Base",
+          "object"
+        ],
+        [
+          "New ID",
+          "Name",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set save data id on USaveDataBase."
+    },
+    {
+      "name": "Get Save Data Id",
+      "owner": "USaveDataBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Name",
+          "value"
+        ]
+      ],
+      "note": "Read save data id from USaveDataBase."
+    },
+    {
+      "name": "SaveObjectData",
+      "owner": "USaveDataBase",
+      "kind": "event",
+      "inputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Object To Save",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Customize payload capture in a Blueprint function override. Blueprint function override; Return Value is supplied by its return node."
+    },
+    {
+      "name": "LoadObjectData",
+      "owner": "USaveDataBase",
+      "kind": "event",
+      "inputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Object To Load",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Customize restoration in a Blueprint function override. Blueprint function override; Return Value is supplied by its return node."
+    },
+    {
+      "name": "Get Save Manager",
+      "owner": "USSUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "note": "Read save manager from USSUtility."
+    },
+    {
+      "name": "Get Auto Save Manager",
+      "owner": "USSUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Auto Save Manager",
+          "object"
+        ]
+      ],
+      "note": "Read auto save manager from USSUtility."
+    },
+    {
+      "name": "Get Save Game",
+      "owner": "USSUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Default Save Game",
+          "object"
+        ]
+      ],
+      "note": "Read save game from USSUtility."
+    },
+    {
+      "name": "Get Shared Save Game",
+      "owner": "USSUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Default Save Game",
+          "object"
+        ]
+      ],
+      "note": "Read shared save game from USSUtility."
+    },
+    {
+      "name": "Start New Save Game",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Create new game data and initiate the first normal save when idle."
+    },
+    {
+      "name": "Manual Save",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Override Current Slot",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request a normal save and choose whether to overwrite the selected slot."
+    },
+    {
+      "name": "Shared Save",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request saving data shared across normal slots."
+    },
+    {
+      "name": "Manual And Shared Save",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Override Current Slot",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request both normal-slot and shared saves."
+    },
+    {
+      "name": "Select And Save On Slot",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Select a named slot and request saving; observe completion separately."
+    },
+    {
+      "name": "Select And Load From Slot",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Select a named slot and request loading; validate the returned save on completion."
+    },
+    {
+      "name": "Load Selected Slot",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request selected slot and verify the resulting data on completion."
+    },
+    {
+      "name": "Load Shared Slot",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request shared slot and verify the resulting data on completion."
+    },
+    {
+      "name": "Load Selected Slot And Shared Slot",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request selected slot and shared slot and verify the resulting data on completion."
+    },
+    {
+      "name": "Pause Auto Save",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Pause Auto Save from USSUtility as part of this plugin’s workflow."
+    },
+    {
+      "name": "Unpause Auto Save",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Unpause Auto Save from USSUtility as part of this plugin’s workflow."
+    },
+    {
+      "name": "Start Time Played Timer",
+      "owner": "USSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Start Time Played Timer from USSUtility as part of this plugin’s workflow."
+    },
+    {
+      "name": "Has Instance Ever Loaded",
+      "owner": "USSUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check session history for instance ever loaded; this does not confirm the latest request."
+    },
+    {
+      "name": "Has Instance Ever Saved",
+      "owner": "USSUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check session history for instance ever saved; this does not confirm the latest request."
+    },
+    {
+      "name": "Has Shared Instance Ever Loaded",
+      "owner": "USSUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check session history for shared instance ever loaded; this does not confirm the latest request."
+    },
+    {
+      "name": "Has Shared Instance Ever Saved",
+      "owner": "USSUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check session history for shared instance ever saved; this does not confirm the latest request."
+    },
+    {
+      "name": "Is New Save Game",
+      "owner": "USSUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this Boolean to check whether new save game."
+    },
+    {
+      "name": "Get Unique Save ID",
+      "owner": "USaver",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Saver",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Guid",
+          "value"
+        ]
+      ],
+      "note": "Read the GUID that identifies this saver across sessions."
+    },
+    {
+      "name": "Make Composite Save ID",
+      "owner": "USaver",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Saver",
+          "object"
+        ],
+        [
+          "Save Data ID",
+          "Name",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Name",
+          "value"
+        ]
+      ],
+      "note": "Compose a key from the saver GUID and caller-provided identifier."
+    },
+    {
+      "name": "Push Data To Save Game",
+      "owner": "USaver",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Saver",
+          "object"
+        ],
+        [
+          "Save Data",
+          "Save Data Base",
+          "object"
+        ],
+        [
+          "Is Shared Save",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Serialize a payload to in-memory save data, not directly to disk."
+    },
+    {
+      "name": "Pull Data From Save Game",
+      "owner": "USaver",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Saver",
+          "object"
+        ],
+        [
+          "Save Data",
+          "Save Data Base",
+          "object"
+        ],
+        [
+          "Is Shared Save",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read data from the in-memory save; check success before restoring state."
+    },
+    {
+      "name": "Get All Save Behaviours",
+      "owner": "USaver",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Saver",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Save Behaviour Array",
+          "object"
+        ]
+      ],
+      "note": "Read all save behaviours from USaver."
+    },
+    {
+      "name": "On Prepare Save",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Slot Info Item",
+          "Slot Info Item",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Respond to prepare save in the owning Blueprint."
+    },
+    {
+      "name": "On Prepare Load",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Respond to prepare load in the owning Blueprint."
+    },
+    {
+      "name": "On Save Completed Event",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Save Game",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Respond to save completed event in the owning Blueprint."
+    },
+    {
+      "name": "On Load Completed Event",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Loaded Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Respond to load completed event in the owning Blueprint."
+    },
+    {
+      "name": "On Prepare Shared Save",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Slot Info Item",
+          "Slot Info Item",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "React to prepare shared save for data used across slots."
+    },
+    {
+      "name": "On Prepare Shared Load",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "React to prepare shared load for data used across slots."
+    },
+    {
+      "name": "On Shared Save Completed Event",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Save Game",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "React to shared save completed event for data used across slots."
+    },
+    {
+      "name": "On Shared Load Completed Event",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Loaded Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "React to shared load completed event for data used across slots."
+    },
+    {
+      "name": "On Begin With New Save Game Event",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game",
+          "Default Save Game",
+          "object"
+        ]
+      ],
+      "note": "Respond to begin with new save game event in the owning Blueprint."
+    },
+    {
+      "name": "On Begin With New Shared Save Game Event",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game",
+          "Default Save Game",
+          "object"
+        ]
+      ],
+      "note": "React to begin with new shared save game event for data used across slots."
+    },
+    {
+      "name": "On Prep Save",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Slot Info Item",
+          "Slot Info Item",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to prep save in the owning Blueprint."
+    },
+    {
+      "name": "On Prep Load",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to prep load in the owning Blueprint."
+    },
+    {
+      "name": "On Save Game Completed",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to the normal save outcome using Success and Slot Name."
+    },
+    {
+      "name": "On Load Game Completed",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to load game completed in the owning Blueprint."
+    },
+    {
+      "name": "On Prep Shared Save",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Slot Info Item",
+          "Slot Info Item",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. React to prep shared save for data used across slots."
+    },
+    {
+      "name": "On Prep Shared Load",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. React to prep shared load for data used across slots."
+    },
+    {
+      "name": "On Shared Save Game Completed",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. React to shared save game completed for data used across slots."
+    },
+    {
+      "name": "On Shared Load Game Completed",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. React to shared load game completed for data used across slots."
+    },
+    {
+      "name": "On Begin With New Save Game",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game",
+          "Default Save Game",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to begin with new save game in the owning Blueprint."
+    },
+    {
+      "name": "On Begin With New Shared Save Game",
+      "owner": "USaver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Shared Save Game",
+          "Default Save Game",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. React to begin with new shared save game for data used across slots."
+    },
+    {
+      "name": "Event Create Save Data Instance",
+      "owner": "Saveable",
+      "kind": "event",
+      "inputs": [
+        [
+          "Return Value",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Respond to create save data instance in the owning Blueprint. Blueprint function override; Return Value is supplied by its return node."
+    },
+    {
+      "name": "Event Prepare For Serialization",
+      "owner": "Saveable",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Data",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "note": "Respond to prepare for serialization in the owning Blueprint."
+    },
+    {
+      "name": "Prepare For Serialization",
+      "owner": "Saveable",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Saveable",
+          "object"
+        ],
+        [
+          "Save Data",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Prepare For Serialization from Saveable as part of this plugin’s workflow."
+    },
+    {
+      "name": "Event Prepare For Deserialization",
+      "owner": "Saveable",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Data",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "note": "Respond to prepare for deserialization in the owning Blueprint."
+    },
+    {
+      "name": "Prepare For Deserialization",
+      "owner": "Saveable",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Saveable",
+          "object"
+        ],
+        [
+          "Save Data",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Prepare For Deserialization from Saveable as part of this plugin’s workflow."
+    },
+    {
+      "name": "Event Save",
+      "owner": "Saveable",
+      "kind": "event",
+      "inputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Data",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "note": "Respond to save in the owning Blueprint. Blueprint function override; Return Value is supplied by its return node."
+    },
+    {
+      "name": "Event Load",
+      "owner": "Saveable",
+      "kind": "event",
+      "inputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Data",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "note": "Respond to load in the owning Blueprint. Blueprint function override; Return Value is supplied by its return node."
+    },
+    {
+      "name": "Get Save Data Instance",
+      "owner": "USaveBehaviour",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Behaviour",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "note": "Get the behavior’s fresh or cached save payload."
+    },
+    {
+      "name": "Get Composite Save Behaviour ID",
+      "owner": "USaveBehaviour",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Behaviour",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Name",
+          "value"
+        ]
+      ],
+      "note": "Read composite save behaviour id from USaveBehaviour."
+    },
+    {
+      "name": "Check",
+      "owner": "USaveBehaviour",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Behaviour",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check whether this behavior has a valid owning saver and payload class."
+    },
+    {
+      "name": "BeginPlay",
+      "owner": "USaveBehaviour",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Respond to receive begin play in the owning Blueprint."
+    },
+    {
+      "name": "EndPlay",
+      "owner": "USaveBehaviour",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "End Play Reason",
+          "End Play Reason::Type",
+          "value"
+        ]
+      ],
+      "note": "Respond to receive end play in the owning Blueprint."
+    },
+    {
+      "name": "Get Owner Saver",
+      "owner": "USaveBehaviour",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Behaviour",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Saver",
+          "object"
+        ]
+      ],
+      "note": "Read owner saver from USaveBehaviour."
+    },
+    {
+      "name": "Get Owner Actor",
+      "owner": "USaveBehaviour",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Behaviour",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Read owner actor from USaveBehaviour."
+    },
+    {
+      "name": "Try Serialize Save Data Object In Save Game",
+      "owner": "USSSerializationUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Data To Serialize",
+          "Save Data Base",
+          "object"
+        ],
+        [
+          "Is Shared Save",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of serialize save data object in save game only when the success pin is true."
+    },
+    {
+      "name": "Try Deserialize Save Data Object From Save Game",
+      "owner": "USSSerializationUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Data To Deserialize",
+          "Save Data Base",
+          "object"
+        ],
+        [
+          "Is Shared Save",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of deserialize save data object from save game only when the success pin is true."
+    },
+    {
+      "name": "Try Serialize Object In Save Game",
+      "owner": "USSSerializationUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Object To Serialize",
+          "Object",
+          "object"
+        ],
+        [
+          "Object Id",
+          "Name",
+          "value"
+        ],
+        [
+          "Is Shared Save",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of serialize object in save game only when the success pin is true."
+    },
+    {
+      "name": "Try Deserialize Object From Save Game",
+      "owner": "USSSerializationUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Object To Deserialize",
+          "Object",
+          "object"
+        ],
+        [
+          "Object Id",
+          "Name",
+          "value"
+        ],
+        [
+          "Is Shared Save",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of deserialize object from save game only when the success pin is true."
+    },
+    {
+      "name": "Init",
+      "owner": "USaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ],
+        [
+          "Save Manager Data",
+          "Save Manager Data",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Init from USaveManager as part of this plugin’s workflow."
+    },
+    {
+      "name": "Get Save Game Instance",
+      "owner": "USaveManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Default Save Game",
+          "object"
+        ]
+      ],
+      "note": "Read save game instance from USaveManager."
+    },
+    {
+      "name": "Get Shared Save Game Instance",
+      "owner": "USaveManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Default Save Game",
+          "object"
+        ]
+      ],
+      "note": "Read shared save game instance from USaveManager."
+    },
+    {
+      "name": "Delete Slot",
+      "owner": "USaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ],
+        [
+          "Slot Name",
+          "Name",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Delete a named save only after project-level confirmation."
+    },
+    {
+      "name": "Delete All Slots",
+      "owner": "USaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Delete stored slots only after an explicit destructive-action confirmation."
+    },
+    {
+      "name": "Start New Save Game",
+      "owner": "USaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Create new game data and initiate the first normal save when idle."
+    },
+    {
+      "name": "Manual Save",
+      "owner": "USaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Override Current Slot",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request a normal save and choose whether to overwrite the selected slot."
+    },
+    {
+      "name": "Manual And Shared Save",
+      "owner": "USaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Override Current Slot",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request both normal-slot and shared saves."
+    },
+    {
+      "name": "Load Selected Slot And Shared Slot",
+      "owner": "USaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request selected slot and shared slot and verify the resulting data on completion."
+    },
+    {
+      "name": "Load Selected Slot",
+      "owner": "USaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request selected slot and verify the resulting data on completion."
+    },
+    {
+      "name": "Load Shared Slot",
+      "owner": "USaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ],
+        [
+          "Async",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request shared slot and verify the resulting data on completion."
+    },
+    {
+      "name": "Get Save Infos",
+      "owner": "USaveManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Slot Info Data Array",
+          "value"
+        ]
+      ],
+      "note": "Read save infos from USaveManager."
+    },
+    {
+      "name": "Get Status",
+      "owner": "USaveManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Is Loading",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Out Is Saving",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read loading and saving flags to guard actions while the manager is busy."
+    },
+    {
+      "name": "Is New Save Game",
+      "owner": "USaveManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this Boolean to check whether new save game."
+    },
+    {
+      "name": "Has Instance Ever Saved",
+      "owner": "USaveManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check session history for instance ever saved; this does not confirm the latest request."
+    },
+    {
+      "name": "Has Instance Ever Loaded",
+      "owner": "USaveManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check session history for instance ever loaded; this does not confirm the latest request."
+    },
+    {
+      "name": "Has Shared Instance Ever Saved",
+      "owner": "USaveManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check session history for shared instance ever saved; this does not confirm the latest request."
+    },
+    {
+      "name": "Has Shared Instance Ever Loaded",
+      "owner": "USaveManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check session history for shared instance ever loaded; this does not confirm the latest request."
+    },
+    {
+      "name": "Start Time Played Timer",
+      "owner": "USaveManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Save Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Start Time Played Timer from USaveManager as part of this plugin’s workflow."
+    },
+    {
+      "name": "On Prepare Save",
+      "owner": "USaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Slot Info Item",
+          "Slot Info Item",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to prepare save in the owning Blueprint."
+    },
+    {
+      "name": "On Prepare Load",
+      "owner": "USaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to prepare load in the owning Blueprint."
+    },
+    {
+      "name": "On Save Game",
+      "owner": "USaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Use the completion flag to update the save menu after the write."
+    },
+    {
+      "name": "On Load Game",
+      "owner": "USaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to load game in the owning Blueprint."
+    },
+    {
+      "name": "On New Save Game",
+      "owner": "USaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to new save game in the owning Blueprint."
+    },
+    {
+      "name": "On Prepare Shared Save",
+      "owner": "USaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Slot Info Item",
+          "Slot Info Item",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. React to prepare shared save for data used across slots."
+    },
+    {
+      "name": "On Prepare Shared Load",
+      "owner": "USaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. React to prepare shared load for data used across slots."
+    },
+    {
+      "name": "On Shared Save Game",
+      "owner": "USaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. React to shared save game for data used across slots."
+    },
+    {
+      "name": "On Shared Load Game",
+      "owner": "USaveManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Slot Name",
+          "String",
+          "value"
+        ],
+        [
+          "User Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Save Game Data",
+          "Default Save Game",
+          "object"
+        ],
+        [
+          "Instigator",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. React to shared load game for data used across slots."
+    },
+    {
+      "name": "Create Save Data Instance",
+      "owner": "Saveable",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "note": "Respond to create save data instance in the owning Blueprint."
+    },
+    {
+      "name": "Save",
+      "owner": "Saveable",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Object",
+          "object"
+        ],
+        [
+          "Save Data",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Respond to save in the owning Blueprint."
+    },
+    {
+      "name": "Load",
+      "owner": "Saveable",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Object",
+          "object"
+        ],
+        [
+          "Save Data",
+          "Save Data Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Respond to load in the owning Blueprint."
+    }
+  ],
+  "coverage": "Native Blueprint declarations and delegate payloads. Utility and manager calls can have the same title; use the owner shown. Function overrides with a return value have a separate return node in Unreal.",
+  "flow": {
+    "title": "Save to a named slot and react to completion",
+    "caption": "Bind the completion delegate first. The next node starts the save; completion is a separate callback, not an execution wire.",
+    "nodes": [
+      {
+        "name": "Select And Save On Slot",
+        "owner": "USSUtility",
+        "kind": "call",
+        "inputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ],
+          [
+            "Slot Name",
+            "String",
+            "value"
+          ],
+          [
+            "Instigator",
+            "Object",
+            "object"
+          ],
+          [
+            "Async",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Exec",
+            "exec"
+          ]
+        ],
+        "note": "Select a named slot and request saving; observe completion separately.",
+        "link": "Completion callback"
+      },
+      {
+        "name": "On Save Game",
+        "owner": "USaveManager",
+        "kind": "event",
+        "inputs": [],
+        "outputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ],
+          [
+            "Slot Name",
+            "String",
+            "value"
+          ],
+          [
+            "User Index",
+            "Integer",
+            "value"
+          ],
+          [
+            "Success",
+            "Boolean",
+            "bool"
+          ],
+          [
+            "Save Game Data",
+            "Default Save Game",
+            "object"
+          ],
+          [
+            "Instigator",
+            "Object",
+            "object"
+          ]
+        ],
+        "note": "Bind this delegate before the operation. Use the completion flag to update the save menu after the write."
+      }
+    ]
+  }
+}

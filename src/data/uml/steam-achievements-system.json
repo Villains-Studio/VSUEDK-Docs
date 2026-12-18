@@ -1,0 +1,62 @@
+{
+  "kind": "class",
+  "caption": "The facade admits requests to a serialized queue; Steam determines the actual achievement state.",
+  "items": [
+    {
+      "id": "facade",
+      "name": "USteamAchievementsUtility",
+      "kind": "Blueprint library",
+      "role": "Offers the request and meta ID calls."
+    },
+    {
+      "id": "sub",
+      "name": "USteamAchievementsSubsystem",
+      "kind": "Subsystem",
+      "role": "Processes and replays queued requests."
+    },
+    {
+      "id": "entry",
+      "name": "FAchievementRequest",
+      "kind": "Internal struct",
+      "role": "Holds achievement API ID and progress."
+    },
+    {
+      "id": "provider",
+      "name": "IOnlineAchievements",
+      "kind": "Online Subsystem interface",
+      "role": "Reads and writes provider achievement state."
+    },
+    {
+      "id": "local",
+      "name": "Local pending records",
+      "kind": "Saved data",
+      "role": "Stores pending requests on the offline path."
+    }
+  ],
+  "edges": [
+    [
+      "facade",
+      "forwards request",
+      "sub",
+      "uses"
+    ],
+    [
+      "sub",
+      "holds queued entries",
+      "entry",
+      "owns"
+    ],
+    [
+      "sub",
+      "queries and writes",
+      "provider",
+      "uses"
+    ],
+    [
+      "sub",
+      "stores and replays",
+      "local",
+      "uses"
+    ]
+  ]
+}

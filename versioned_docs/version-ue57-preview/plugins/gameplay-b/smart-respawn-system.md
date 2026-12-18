@@ -2,9 +2,21 @@
 title: Smart Respawn System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/smart-respawn-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/smart-respawn-system.json";
+
 # Smart Respawn System
 
 Register per-player checkpoint snapshots and select an appropriate one when respawning.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -47,3 +59,7 @@ Review settings for selector and behavior class, register saver, autosave of new
 ## Blueprint and C++ checkpoint flow
 
 At a confirmed checkpoint, register an actual PlayerState, tag, snapshot and explicit overwrite policy. The success value means the entry was stored, not that a future world can find it. Look it up again by PlayerState/tag in the intended level, then request by tag and wait for finish. In C++ use `RegisterPlayerRespawn(PlayerState, Tag, Snapshot, bOverrideExisting)` and `RequestRespawnPlayerAt(PlayerController, Tag)`; both return a boolean to handle, but no request acceptance guarantees completion. Test an incorrect level or missing tag and verify regular movement is not left disabled after a failed request.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-smart-respawn-system" />

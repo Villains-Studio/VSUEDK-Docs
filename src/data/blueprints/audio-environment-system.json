@@ -1,0 +1,989 @@
+{
+  "nodes": [
+    {
+      "name": "Event OnListenerEnvironmentChanged",
+      "owner": "UAudioEnvironmentBackendObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "In Listener ID",
+          "Guid",
+          "value"
+        ],
+        [
+          "In Prev State",
+          "Audio Environment Listener State",
+          "value"
+        ],
+        [
+          "In New State",
+          "Audio Environment Listener State",
+          "value"
+        ]
+      ],
+      "note": "Apply a new mix only when this listener’s evaluated state changes."
+    },
+    {
+      "name": "Event OnListenerEnvironmentTick",
+      "owner": "UAudioEnvironmentBackendObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "In Listener ID",
+          "Guid",
+          "value"
+        ],
+        [
+          "In Current State",
+          "Audio Environment Listener State",
+          "value"
+        ]
+      ],
+      "note": "Read the latest snapshot on each evaluation for continuous audio control."
+    },
+    {
+      "name": "Event Initialize",
+      "owner": "UAudioEnvironmentBackendObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Set up backend resources after Register Backend accepts this object."
+    },
+    {
+      "name": "Event Shutdown",
+      "owner": "UAudioEnvironmentBackendObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Release backend resources when unregistered or when the world shuts down."
+    },
+    {
+      "name": "Blend",
+      "owner": "UAudioEnvironmentBlender",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "In Volume Weights",
+          "Audio Environment Volume Weight Array",
+          "value"
+        ],
+        [
+          "In Priority Mode",
+          "Audio Environment Priority Mode",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Audio Environment Parameters",
+          "value"
+        ]
+      ],
+      "note": "Resolve overlap using the selected priority mode."
+    },
+    {
+      "name": "Additive Blend",
+      "owner": "UAudioEnvironmentBlender",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "In Volume Weights",
+          "Audio Environment Volume Weight Array",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Audio Environment Parameters",
+          "value"
+        ]
+      ],
+      "note": "Mix normalized weights across active volumes and layers."
+    },
+    {
+      "name": "Override Blend",
+      "owner": "UAudioEnvironmentBlender",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "In Volume Weights",
+          "Audio Environment Volume Weight Array",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Audio Environment Parameters",
+          "value"
+        ]
+      ],
+      "note": "Blend only the highest-priority group with effective weight."
+    },
+    {
+      "name": "Smoothstep",
+      "owner": "UAudioEnvironmentBlender",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "In T",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Remap depth with a softer onset and arrival at full weight."
+    },
+    {
+      "name": "Apply Blend Mode",
+      "owner": "UAudioEnvironmentBlender",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "In Normalized Depth",
+          "Float",
+          "value"
+        ],
+        [
+          "In Mode",
+          "Audio Environment Blend Mode",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Apply generic falloff; the volume node is needed for an authored curve."
+    },
+    {
+      "name": "Get Parameters",
+      "owner": "UAudioEnvironmentPreset",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Preset",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Audio Environment Parameters",
+          "value"
+        ]
+      ],
+      "note": "Read the named parameter map associated with this preset or volume."
+    },
+    {
+      "name": "Get Layer Tag",
+      "owner": "UAudioEnvironmentPreset",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Preset",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Name",
+          "value"
+        ]
+      ],
+      "note": "Read the preset’s layer identifier."
+    },
+    {
+      "name": "Get Environment Name",
+      "owner": "UAudioEnvironmentPreset",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Preset",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Name",
+          "value"
+        ]
+      ],
+      "note": "Read the authored preset label for debug output."
+    },
+    {
+      "name": "Register Volume",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "In Volume",
+          "Audio Environment Volume",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Register a volume manually only if its normal Begin Play path is not the owner."
+    },
+    {
+      "name": "Unregister Volume",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "In Volume",
+          "Audio Environment Volume",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Remove a manually registered volume from future evaluations."
+    },
+    {
+      "name": "Get Registered Volume Count",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Check total registration; this is not the number influencing one listener."
+    },
+    {
+      "name": "Register Listener",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "In Listener",
+          "Audio Environment Listener Interface",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Guid",
+          "value"
+        ]
+      ],
+      "note": "Register a native interface-backed custom listener and keep the returned GUID."
+    },
+    {
+      "name": "Register Player Listener",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "In Controller",
+          "Player Controller",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Guid",
+          "value"
+        ]
+      ],
+      "note": "Follow the local controller’s pawn and store the returned GUID."
+    },
+    {
+      "name": "Unregister Listener",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "In Listener ID",
+          "Guid",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Stop evaluating the listener identified by this registered GUID."
+    },
+    {
+      "name": "Get Registered Listener Count",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Confirm the expected number of listeners is registered."
+    },
+    {
+      "name": "Register Backend",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "In Backend Object",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Attach a compatible backend object and check the returned success flag."
+    },
+    {
+      "name": "Unregister Backend",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "In Backend Object",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Detach this backend and run its shutdown hook."
+    },
+    {
+      "name": "Get Listener State",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "In Listener ID",
+          "Guid",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out State",
+          "Audio Environment Listener State",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Look up one listener’s snapshot by GUID and check the success result."
+    },
+    {
+      "name": "Get Primary Listener State",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out State",
+          "Audio Environment Listener State",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read the first registration rather than picking a particular local player."
+    },
+    {
+      "name": "Get Active Volumes For Listener",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "In Listener ID",
+          "Guid",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Audio Environment Volume Weight Array",
+          "value"
+        ]
+      ],
+      "note": "Inspect the effective volume weights for one registered listener."
+    },
+    {
+      "name": "Force Evaluate",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Refresh listener snapshots immediately after setup, warp or level change."
+    },
+    {
+      "name": "Set Debug Visualization Enabled",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "In Enabled",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Turn runtime volume/listener drawing on for diagnosis."
+    },
+    {
+      "name": "Is Debug Visualization Enabled",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read the subsystem’s runtime debug draw setting."
+    },
+    {
+      "name": "Get Box Component",
+      "owner": "AAudioEnvironmentVolume",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Volume",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Box Component",
+          "object"
+        ]
+      ],
+      "note": "Inspect the placed volume’s default box bounds."
+    },
+    {
+      "name": "Evaluate Weight At Location",
+      "owner": "AAudioEnvironmentVolume",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Volume",
+          "object"
+        ],
+        [
+          "In World Location",
+          "Vector",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Test that location against one volume, including its selected blend curve."
+    },
+    {
+      "name": "Get Parameters",
+      "owner": "AAudioEnvironmentVolume",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Volume",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Audio Environment Parameters",
+          "value"
+        ]
+      ],
+      "note": "Read the named parameter map associated with this preset or volume."
+    },
+    {
+      "name": "Get Priority",
+      "owner": "AAudioEnvironmentVolume",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Volume",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read the volume’s order in override resolution."
+    },
+    {
+      "name": "Is Enabled",
+      "owner": "AAudioEnvironmentVolume",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Audio Environment Volume",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check whether this volume participates in evaluation."
+    },
+    {
+      "name": "Bind Event to On Environment State Changed",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for environment state changed. The bound event receives: Listener ID, New State."
+    },
+    {
+      "name": "Bind Event to On Environment Tick",
+      "owner": "UAudioEnvironmentSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Audio Environment Subsystem",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for environment tick. The bound event receives: Listener ID, Current State."
+    }
+  ],
+  "flow": {
+    "title": "Register and sample one player",
+    "caption": "Keep the returned GUID on the client and sample the listener only after evaluation. The source and destination pins shown are representative; your game supplies the controller.",
+    "nodes": [
+      {
+        "name": "Register Player Listener",
+        "owner": "UAudioEnvironmentSubsystem",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Audio Environment Subsystem",
+            "object"
+          ],
+          [
+            "In Controller",
+            "Player Controller",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "Guid",
+            "value"
+          ]
+        ],
+        "note": "Follow the local controller’s pawn and store the returned GUID."
+      },
+      {
+        "name": "Force Evaluate",
+        "owner": "UAudioEnvironmentSubsystem",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Audio Environment Subsystem",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Refresh listener snapshots immediately after setup, warp or level change.",
+        "link": "Then, when the world and volumes are ready"
+      },
+      {
+        "name": "Get Listener State",
+        "owner": "UAudioEnvironmentSubsystem",
+        "kind": "pure",
+        "inputs": [
+          [
+            "Target",
+            "Audio Environment Subsystem",
+            "object"
+          ],
+          [
+            "In Listener ID",
+            "Guid",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Out State",
+            "Audio Environment Listener State",
+            "value"
+          ],
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Look up one listener’s snapshot by GUID and check the success result.",
+        "link": "Use the saved listener GUID"
+      }
+    ]
+  },
+  "coverage": "Native Blueprint declarations are shown with simplified type labels; target wiring and advanced pins depend on graph context. Bundled Widget Blueprint internals are not inferred."
+}

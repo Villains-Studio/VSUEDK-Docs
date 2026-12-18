@@ -2,7 +2,19 @@
 title: VSUEDK Core
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/vsuedk-core.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/vsuedk-core.json";
+
 **VSUEDKCore** is the framework's shared Unreal runtime plugin and content module. It is not the same module as **VSDKCore**, which provides the native-library integration underneath it.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set it up
 
@@ -68,3 +80,7 @@ Blend.SetValue(1.5f);
 ```
 
 The external build rules add the SDK headers and stage a delay-loaded native DLL for **Win64**. Header inspection does not establish a supported binary on Linux, macOS or a console. Upgrade headers, library and DLL as a matched set and confirm a packaged build launches without an Editor session. Boost and other bundled vendor/transitive headers are implementation dependencies, not VSUEDK gameplay classes or a supported Blueprint surface.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-vsuedk-core" />

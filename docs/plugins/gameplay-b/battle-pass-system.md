@@ -2,9 +2,21 @@
 title: Battle Pass System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/battle-pass-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/battle-pass-system.json";
+
 # Battle Pass System
 
 Define seasonal progression, tiers, and reward metadata independently of the screen that displays them.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -81,3 +93,7 @@ Include the subsystem and pass headers from the `BattlePassSystem` module in you
 ## Walkthrough: level gate and premium gate
 
 Author a curve with level 1 costing 100 and level 2 costing 150. Put a level-1 free reward and a level-1 premium reward in different tier IDs, with only the premium tier initially locked. Starting at level 0, award 120 XP: expect level 1 and 20 residual XP. The free reward is available but the other remains gated by its tier. Unlock that tier only after a confirmed entitlement and verify the reward becomes available; unlock state is not itself proof you granted a cosmetic. Restart and check that the correct season restores without repeating the cosmetic grant. Finally, deselect the season in the allowlist and confirm an XP grant through the pass wrapper no longer progresses it.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-battle-pass-system" />

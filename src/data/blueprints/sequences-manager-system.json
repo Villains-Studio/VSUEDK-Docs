@@ -1,0 +1,59 @@
+{
+  "nodes": [
+    {
+      "name": "On Sequence Skipped",
+      "owner": "USequencesHandlerSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for sequence skipped; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Play Sequence",
+      "owner": "USequencesHandlerUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Sequence To Play",
+          "LevelSequence",
+          "object"
+        ],
+        [
+          "Playback Settings",
+          "MovieSceneSequencePlaybackSettings",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Sequence Actor",
+          "LevelSequenceActor",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to play sequence in the active gameplay context."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides."
+}

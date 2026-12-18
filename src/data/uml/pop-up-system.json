@@ -1,0 +1,98 @@
+{
+  "kind": "class",
+  "caption": "The world manager maps unique Gameplay Tags to authored rows and tracks one instance per active tag. The widget interface owns instance-specific presentation and cleanup.",
+  "items": [
+    {
+      "id": "settings",
+      "name": "UPopUpSystemSettings",
+      "kind": "Settings",
+      "role": "Reference to project’s pop-up register"
+    },
+    {
+      "id": "register",
+      "name": "UPopUpRegister",
+      "kind": "Data asset",
+      "role": "Valid tag-to-row mapping"
+    },
+    {
+      "id": "row",
+      "name": "FPopUpData",
+      "kind": "Struct",
+      "role": "Tag, widget class, text and optional styles"
+    },
+    {
+      "id": "manager",
+      "name": "UPopUpManagerSubsystem",
+      "kind": "Subsystem",
+      "role": "First-controller widget creation and active registry"
+    },
+    {
+      "id": "utility",
+      "name": "UPopUpSystemUtility",
+      "kind": "Utility",
+      "role": "Blueprint-facing lookup and actions"
+    },
+    {
+      "id": "iface",
+      "name": "IPopUp",
+      "kind": "Interface",
+      "role": "Widget initialization and removal contract"
+    },
+    {
+      "id": "widget",
+      "name": "UUserWidget",
+      "kind": "Engine widget",
+      "role": "Project subclass supplies visible pop-up"
+    }
+  ],
+  "edges": [
+    [
+      "settings",
+      "points to register",
+      "register",
+      "association"
+    ],
+    [
+      "register",
+      "owns authored definitions",
+      "row",
+      "owns"
+    ],
+    [
+      "manager",
+      "loads and validates register",
+      "register",
+      "uses"
+    ],
+    [
+      "utility",
+      "forwards popup actions",
+      "manager",
+      "uses"
+    ],
+    [
+      "manager",
+      "creates and tracks popup widgets",
+      "widget",
+      "owns"
+    ],
+    [
+      "manager",
+      "dispatches popup callbacks",
+      "iface",
+      "uses"
+    ],
+    [
+      "row",
+      "specifies compatible widget class",
+      "widget",
+      "association"
+    ],
+    [
+      "row",
+      "supplies widget init data",
+      "iface",
+      "dependency"
+    ]
+  ]
+}

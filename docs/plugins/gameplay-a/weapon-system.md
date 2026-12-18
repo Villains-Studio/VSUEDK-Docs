@@ -2,9 +2,21 @@
 title: Weapon System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/weapon-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/weapon-system.json";
+
 # Weapon System
 
 An Unreal gameplay-only kit for equipping virtual items and routing game animations and contact. This example concerns software behavior in a fictional game.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -89,3 +101,7 @@ These classes are for Unreal gameplay and presentation only. The runtime plugin 
 ## Native usage and virtual verification
 
 Use the runtime `WeaponSystem` dependency and the same configured actor/component methods available to Blueprint. Keep cancellation in the caller: check the owning Pawn/context, request one behaviour, and call sequence end on input release or deactivation. Inspect actual success and failure events rather than assuming the request returns a deployed result. For pooled actors, record a first and second use of the same pool class and check attribution, collision, lifespan and UI separately. In a two-client test, authoritative gameplay state should change once; use project-owned replication for ammo and damage and use local events for presentation.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-weapon-system" />

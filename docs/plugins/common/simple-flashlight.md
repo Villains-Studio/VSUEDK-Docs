@@ -2,9 +2,21 @@
 title: Simple Flashlight
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/simple-flashlight.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/simple-flashlight.json";
+
 # Simple Flashlight
 
 The Flashlight Component is a spotlight that turns toward a scene-component target. The target supplies a look-at point; a separate rotation reference defines the space for pitch and yaw limits. The component interpolates toward the resulting rotation and supports replication on a replicated owner.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -60,3 +72,7 @@ if (Flashlight && AimTarget && BodyReference)
 ```
 
 Component behavior was read in source. The example Blueprint and observer test were not run in Unreal.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-simple-flashlight" />

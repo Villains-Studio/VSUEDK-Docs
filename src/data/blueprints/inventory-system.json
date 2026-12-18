@@ -1,0 +1,4378 @@
+{
+  "nodes": [
+    {
+      "name": "On Inventory Cleared",
+      "owner": "UInventoryBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for inventory cleared; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Inventory Modified",
+      "owner": "UInventoryBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for inventory modified; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Item Added",
+      "owner": "UInventoryBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for any item added; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Item Used",
+      "owner": "UInventoryBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for any item used; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Item Consumed",
+      "owner": "UInventoryBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for any item consumed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Item Removed",
+      "owner": "UInventoryBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for any item removed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Link Equipment",
+      "owner": "UInventoryBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equipment",
+          "Equipment",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to link equipment in the active gameplay context."
+    },
+    {
+      "name": "Unlink Equipment",
+      "owner": "UInventoryBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unlink equipment in the active gameplay context."
+    },
+    {
+      "name": "Get Equipment",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Equipment",
+          "object"
+        ]
+      ],
+      "note": "Read equipment from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Add New Item",
+      "owner": "UInventoryBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item Data",
+          "ItemDataBase",
+          "object"
+        ],
+        [
+          "Item Quantity",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Overflow",
+          "Integer",
+          "value"
+        ],
+        [
+          "Return Value",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Add a registered definition and quantity; check both the returned item and quantity overflow."
+    },
+    {
+      "name": "Try Add Item",
+      "owner": "UInventoryBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request add item and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Remove Item By Data Id",
+      "owner": "UInventoryBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item Data",
+          "ItemDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to remove item by data id in the active gameplay context."
+    },
+    {
+      "name": "Remove Item",
+      "owner": "UInventoryBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to remove item in the active gameplay context."
+    },
+    {
+      "name": "Consume Item",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item Data",
+          "ItemDataBase",
+          "object"
+        ],
+        [
+          "Amount To Consume",
+          "Integer",
+          "value"
+        ],
+        [
+          "Force Consume",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to consume item in the active gameplay context."
+    },
+    {
+      "name": "Clear Inventory",
+      "owner": "UInventoryBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to clear inventory in the active gameplay context."
+    },
+    {
+      "name": "Find",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item Data",
+          "ItemDataBase",
+          "object"
+        ],
+        [
+          "Sort By Quantity",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to find in the active gameplay context."
+    },
+    {
+      "name": "Find All",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item Data",
+          "ItemDataBase",
+          "object"
+        ],
+        [
+          "Sort By Quantity",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Array<ItemBase>",
+          "object"
+        ]
+      ],
+      "note": "Read all from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Is Completely Full",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether completely full permits the next step."
+    },
+    {
+      "name": "Is Empty",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether empty permits the next step."
+    },
+    {
+      "name": "Can Contain Item",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item Data",
+          "ItemDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether contain item permits the next step."
+    },
+    {
+      "name": "Can Support Additional Weight",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Weight",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether support additional weight permits the next step."
+    },
+    {
+      "name": "Has Item Of Type Id",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item Data",
+          "ItemDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether item of type id permits the next step."
+    },
+    {
+      "name": "Has Item Of Data Id",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item Data",
+          "ItemDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether item of data id permits the next step."
+    },
+    {
+      "name": "Has Enough Quantity To Consume",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item Data",
+          "ItemDataBase",
+          "object"
+        ],
+        [
+          "Quantity To Consume",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether enough quantity to consume permits the next step."
+    },
+    {
+      "name": "Get Item Data From Registry",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item Data ID",
+          "Guid",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "ItemDataBase",
+          "object"
+        ]
+      ],
+      "note": "Read item data from registry from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Items",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Include Equipped Items",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Array<ItemBase>",
+          "object"
+        ]
+      ],
+      "note": "Read the current instances; enable Include Equipped Items only if the display should include them."
+    },
+    {
+      "name": "Get Current Weight",
+      "owner": "UInventoryBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Double",
+          "value"
+        ]
+      ],
+      "note": "Read current weight from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Item Added",
+      "owner": "UInventoryBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item added; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Removed",
+      "owner": "UInventoryBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item removed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Cleared Inventory",
+      "owner": "UInventoryBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for cleared inventory; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Added",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Inventory",
+          "InventoryBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item added; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Used",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item used; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Consumed",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item consumed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Removed",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Inventory",
+          "InventoryBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item removed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Equipped",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item equipped; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Unequipped",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item unequipped; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Destroyed",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item destroyed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Dropped",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Item Drop Actor",
+          "WorldItem",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item dropped; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Dropped Notify",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Item Drop Actor",
+          "WorldItem",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item dropped notify; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Quantity Changed",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Quantity",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for item quantity changed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Mesh Loaded",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Mesh",
+          "StaticMesh",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for item mesh loaded; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Item Data",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "ItemDataBase",
+          "object"
+        ]
+      ],
+      "note": "Read item data from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Create Replicated Item",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "ReplicatedItem",
+          "value"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create replicated item in the active gameplay context."
+    },
+    {
+      "name": "Is Equipped",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether equipped permits the next step."
+    },
+    {
+      "name": "Try Drop",
+      "owner": "UItemBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Location",
+          "Vector",
+          "value"
+        ],
+        [
+          "Rotation",
+          "Rotator",
+          "value"
+        ],
+        [
+          "Notify",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Item Drop Actor",
+          "WorldItem",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request drop and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Remove",
+      "owner": "UItemBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to remove in the active gameplay context."
+    },
+    {
+      "name": "Remove Item From Equip",
+      "owner": "UItemBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to remove item from equip in the active gameplay context."
+    },
+    {
+      "name": "Destroy",
+      "owner": "UItemBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to destroy in the active gameplay context."
+    },
+    {
+      "name": "Use",
+      "owner": "UItemBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to use in the active gameplay context."
+    },
+    {
+      "name": "Consume",
+      "owner": "UItemBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Amount To Consume",
+          "Integer",
+          "value"
+        ],
+        [
+          "Fully Consume Destroy",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to consume in the active gameplay context."
+    },
+    {
+      "name": "Get Item Full Name",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Text",
+          "value"
+        ]
+      ],
+      "note": "Read item full name from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Item Icon",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "SlateBrush",
+          "value"
+        ]
+      ],
+      "note": "Read item icon from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Item Description",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Text",
+          "value"
+        ]
+      ],
+      "note": "Read item description from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Load Item Mesh Sync",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "StaticMesh",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to load item mesh sync in the active gameplay context."
+    },
+    {
+      "name": "Load Item Mesh Async",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to load item mesh async in the active gameplay context."
+    },
+    {
+      "name": "Get Item Weight",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read item weight from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Item Full Weight",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read item full weight from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Equip Slot Index",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read equip slot index from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Equip Slot Key",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "EquipSlotKey",
+          "object"
+        ]
+      ],
+      "note": "Read equip slot key from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Can Stack",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether stack permits the next step."
+    },
+    {
+      "name": "Can Stack Item",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [
+        [
+          "Other Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for can stack item; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Can Equip",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether equip permits the next step."
+    },
+    {
+      "name": "Has Equip Permission",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for has equip permission; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Are Equip Preconditions Met",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether equip preconditions met permits the next step."
+    },
+    {
+      "name": "Is Max Stacked",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether max stacked permits the next step."
+    },
+    {
+      "name": "Is Stackable",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether stackable permits the next step."
+    },
+    {
+      "name": "Get Current Quantity",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read current quantity from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Try Stack Item",
+      "owner": "UItemBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Amount To Stack",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request stack item and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Split Item",
+      "owner": "UItemBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Amount To Split",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out New Splitted Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request split item and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Get Owner",
+      "owner": "UItemBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Read owner from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Init",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Add",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for add; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Remove",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for remove; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Equip",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for equip; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Unequip",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for unequip; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Drop",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item Drop Actor",
+          "WorldItem",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for drop; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Drop Notify",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item Drop Actor",
+          "WorldItem",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for drop notify; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Use",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for use; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Consume",
+      "owner": "UItemBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for consume; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Total Min Required Slots Count",
+      "owner": "UClassicInventory",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read total min required slots count from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Is Satisfying All Required Slots",
+      "owner": "UClassicInventory",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether satisfying all required slots permits the next step."
+    },
+    {
+      "name": "Get Classic Item Data",
+      "owner": "UClassicItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "ClassicItemData",
+          "object"
+        ]
+      ],
+      "note": "Read classic item data from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Required Slots",
+      "owner": "UClassicItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Array<ClassicItemSlotData>",
+          "value"
+        ]
+      ],
+      "note": "Read required slots from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Min Required Slots",
+      "owner": "UClassicItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read min required slots from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Drop Item",
+      "owner": "UDropItemOperation",
+      "kind": "event",
+      "inputs": [
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for drop item; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Instigator",
+      "owner": "UDropItemOperation",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "PlayerController",
+          "object"
+        ]
+      ],
+      "note": "Read instigator from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Try Drop Item Around Actor",
+      "owner": "UDropItemOperation",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Actor",
+          "Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Item Drop Actor",
+          "WorldItem",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request drop item around actor and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Drop Item Around Player",
+      "owner": "UDropItemOperation",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Item Drop Actor",
+          "WorldItem",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request drop item around player and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "On Init",
+      "owner": "AWorldItem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Equipable Ready",
+      "owner": "UEquipableItemComponent",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Equipment Slot Handler",
+          "EquipmentSlotHandler",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for equipable ready; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Related Item",
+      "owner": "UEquipableItemComponent",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Read related item from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Related Equipment Slot Handler",
+      "owner": "UEquipableItemComponent",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "EquipmentSlotHandler",
+          "object"
+        ]
+      ],
+      "note": "Read related equipment slot handler from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Is Precondition Met",
+      "owner": "UEquipPrecondition",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Equipment",
+          "Equipment",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether precondition met permits the next step."
+    },
+    {
+      "name": "On Equipable Ready",
+      "owner": "AEquipableActor",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Equipment Slot Handler",
+          "EquipmentSlotHandler",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive equipable ready; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Replicated State Initialized",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for replicated state initialized; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Item Equip Notify",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Slot Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for any item equip notify; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Item Unequip Notify",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Slot Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for any item unequip notify; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Item Equipped",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Slot Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for any item equipped; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Item Unequipped",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Slot Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for any item unequipped; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Item Equip Slot Changed",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "New Slot Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Old Slot Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for any item equip slot changed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Items Switched Slots",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Item A",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Item B",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Old Slot Index Item A",
+          "Integer",
+          "value"
+        ],
+        [
+          "Old Slot Index Item B",
+          "Integer",
+          "value"
+        ],
+        [
+          "New Slot Index Item A",
+          "Integer",
+          "value"
+        ],
+        [
+          "New Slot Index Item B",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for items switched slots; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Item Swap With Inventory Item",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Inventory Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Slot Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for any item swap with inventory item; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Equip Changed",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for equip changed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Equipment Cleared",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for equipment cleared; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Try Equip Item To Available Slot",
+      "owner": "UEquipment",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Swap Priority",
+          "Integer",
+          "value"
+        ],
+        [
+          "Allow Swap With Inventory Item",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Notify Event",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request equip item to available slot and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Equip Item",
+      "owner": "UEquipment",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Target Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Slot Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Allow Swap With Inventory Item",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Notify Event",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request equip item and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Unequip Item",
+      "owner": "UEquipment",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ],
+        [
+          "Notify Event",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request unequip item and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Get Equipped Items",
+      "owner": "UEquipment",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Set<ItemBase>",
+          "object"
+        ]
+      ],
+      "note": "Read equipped items from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Clear Equipment",
+      "owner": "UEquipment",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to clear equipment in the active gameplay context."
+    },
+    {
+      "name": "Are All Slots Of Key Occupied",
+      "owner": "UEquipment",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target Slot Key",
+          "EquipSlotKey",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether all slots of key occupied permits the next step."
+    },
+    {
+      "name": "Find Equipped Item",
+      "owner": "UEquipment",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target Slot Key",
+          "EquipSlotKey",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Read equipped item from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Find Equipped Item At Index",
+      "owner": "UEquipment",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Slot Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Read equipped item at index from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Slot Count",
+      "owner": "UEquipment",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target Slot Key",
+          "EquipSlotKey",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read slot count from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Equip Item",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for equip item; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Unequip Item",
+      "owner": "UEquipment",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for unequip item; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Hold Actor Event",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Actor",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for hold actor event; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Withdraw Actor Event",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Actor",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for withdraw actor event; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Actor Disposed Event",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Actor",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for actor disposed event; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Equip Actors Changed Event",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for equip actors changed event; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Init",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Equipment",
+          "Equipment",
+          "object"
+        ],
+        [
+          "In Attach To Component",
+          "SceneComponent",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to init in the active gameplay context."
+    },
+    {
+      "name": "Get Held Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Read held actor from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Is Holding Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether holding actor permits the next step."
+    },
+    {
+      "name": "Hold Next Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to hold next actor in the active gameplay context."
+    },
+    {
+      "name": "Hold Previous Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to hold previous actor in the active gameplay context."
+    },
+    {
+      "name": "Hold First Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to hold first actor in the active gameplay context."
+    },
+    {
+      "name": "Hold Last Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to hold last actor in the active gameplay context."
+    },
+    {
+      "name": "Hold Actor At Slot",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Slot Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to hold actor at slot in the active gameplay context."
+    },
+    {
+      "name": "Withdraw Held Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to withdraw held actor in the active gameplay context."
+    },
+    {
+      "name": "Withdraw Actor At Slot",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Slot Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to withdraw actor at slot in the active gameplay context."
+    },
+    {
+      "name": "Get Current Actors",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Map<int32, Actor>",
+          "object"
+        ]
+      ],
+      "note": "Read current actors from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Current Held Actor Index",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read current held actor index from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Find Next Available Slot Index",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read next available slot index from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Find Previous Available Slot Index",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read previous available slot index from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Hold Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Actor",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for hold actor; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Withdraw Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Actor",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for withdraw actor; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Actor Disposed",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Actor",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for actor disposed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Dispose Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Actor",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for dispose actor; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Can Add Actor",
+      "owner": "UEquipmentSlotHandler",
+      "kind": "event",
+      "inputs": [
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for can add actor; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Equipable Item Component",
+      "owner": "IEquipableActorProvider",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "EquipableItemComponent",
+          "object"
+        ]
+      ],
+      "note": "Read equipable item component from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Create Item",
+      "owner": "UISFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Data",
+          "ItemDataBase",
+          "object"
+        ],
+        [
+          "Quantity",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Overflow",
+          "Integer",
+          "value"
+        ],
+        [
+          "Return Value",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create item in the active gameplay context."
+    },
+    {
+      "name": "Create World Item",
+      "owner": "UISFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "WorldItem",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create world item in the active gameplay context."
+    },
+    {
+      "name": "Create Item Drop Operation",
+      "owner": "UISFactory",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Instigator",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "Drop Operation Class",
+          "SubclassOf<DropItemOperation>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "DropItemOperation",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create item drop operation in the active gameplay context."
+    },
+    {
+      "name": "Set Main Inventory",
+      "owner": "UInventoryTargetingSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Inventory",
+          "InventoryBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure main inventory on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Set Target Inventory",
+      "owner": "UInventoryTargetingSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Inventory",
+          "InventoryBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure target inventory on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Get Main Inventory",
+      "owner": "UInventoryTargetingSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "InventoryBase",
+          "object"
+        ]
+      ],
+      "note": "Read main inventory from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Target Inventory",
+      "owner": "UInventoryTargetingSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "InventoryBase",
+          "object"
+        ]
+      ],
+      "note": "Read target inventory from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Request Drag",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for request drag; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Request Drop",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for request drop; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Request Rotate",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for request rotate; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Request Equip Unequip",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Swap Priority",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for request equip unequip; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Request Transfer Item To Target Inventory",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for request transfer item to target inventory; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Request Discard",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player Controller",
+          "PlayerController",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for request discard; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Request Split",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for request split; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Request Cancel Split",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for request cancel split; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Request Drag",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to request drag in the active gameplay context."
+    },
+    {
+      "name": "Request Drop",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to request drop in the active gameplay context."
+    },
+    {
+      "name": "Request Rotate",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to request rotate in the active gameplay context."
+    },
+    {
+      "name": "Request Equip Unequip",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Swap Priority",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to request equip unequip in the active gameplay context."
+    },
+    {
+      "name": "Request Transfer Item To Target Inventory",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to request transfer item to target inventory in the active gameplay context."
+    },
+    {
+      "name": "Request Discard",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to request discard in the active gameplay context."
+    },
+    {
+      "name": "Request Split",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request split in the active gameplay context."
+    },
+    {
+      "name": "Request Cancel Split",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request cancel split in the active gameplay context."
+    },
+    {
+      "name": "Is Splitting",
+      "owner": "UTetrisInventoryEventsHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether splitting permits the next step."
+    },
+    {
+      "name": "On Item Added To Slot",
+      "owner": "UTetrisInventory",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "Slot Position",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for item added to slot; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Removed From Slot",
+      "owner": "UTetrisInventory",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "Slot Position",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for item removed from slot; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Item Moved",
+      "owner": "UTetrisInventory",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "Old Position",
+          "IntPoint",
+          "value"
+        ],
+        [
+          "New Position",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for item moved; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Items Switched Positions",
+      "owner": "UTetrisInventory",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item A",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "Item B",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "Item A Old Position",
+          "IntPoint",
+          "value"
+        ],
+        [
+          "Item B Old Position",
+          "IntPoint",
+          "value"
+        ],
+        [
+          "Item A New Position",
+          "IntPoint",
+          "value"
+        ],
+        [
+          "Item B New Position",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for items switched positions; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Slot",
+      "owner": "UTetrisInventory",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Slot Position",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "TetrisSlot",
+          "object"
+        ]
+      ],
+      "note": "Read slot from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Grid Size",
+      "owner": "UTetrisInventory",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "note": "Read grid size from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Can Occupy Slots",
+      "owner": "UTetrisInventory",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Size",
+          "IntPoint",
+          "value"
+        ],
+        [
+          "Start Slot Position",
+          "IntPoint",
+          "value"
+        ],
+        [
+          "Check Rotation",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Ignore Item",
+          "TetrisItem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Needs Rotation",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether occupy slots permits the next step."
+    },
+    {
+      "name": "Try Add New Item At Slots",
+      "owner": "UTetrisInventory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item Data",
+          "TetrisItemData",
+          "object"
+        ],
+        [
+          "Start Slot Position",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request add new item at slots and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Add Item At Slots",
+      "owner": "UTetrisInventory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "Start Slot Position",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request add item at slots and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Move Item",
+      "owner": "UTetrisInventory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "New Position",
+          "IntPoint",
+          "value"
+        ],
+        [
+          "Try Rotate",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Ignore Item",
+          "TetrisItem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request move item and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Switch Items Positions",
+      "owner": "UTetrisInventory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item A",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "Item B",
+          "TetrisItem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Exposed but not an active swap implementation in this baseline; do not wire it as a working drag swap."
+    },
+    {
+      "name": "On Item Rotated",
+      "owner": "UTetrisItem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Relative Size",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for item rotated; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Can Rotate",
+      "owner": "UTetrisItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether rotate permits the next step."
+    },
+    {
+      "name": "Set Rotation",
+      "owner": "UTetrisItem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "New Rotation",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure rotation on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Reset To Cached Rotation",
+      "owner": "UTetrisItem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to reset to cached rotation in the active gameplay context."
+    },
+    {
+      "name": "Rotate",
+      "owner": "UTetrisItem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to rotate in the active gameplay context."
+    },
+    {
+      "name": "Get Tetris Item Data",
+      "owner": "UTetrisItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "TetrisItemData",
+          "object"
+        ]
+      ],
+      "note": "Read tetris item data from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Current Position",
+      "owner": "UTetrisItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "note": "Read current position from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Cached Size",
+      "owner": "UTetrisItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "note": "Read cached size from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Cached Rotation",
+      "owner": "UTetrisItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read cached rotation from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Relative Size",
+      "owner": "UTetrisItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "note": "Read relative size from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Is Rotated",
+      "owner": "UTetrisItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether rotated permits the next step."
+    },
+    {
+      "name": "Occupy Slot",
+      "owner": "UTetrisSlot",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Item",
+          "TetrisItem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to occupy slot in the active gameplay context."
+    },
+    {
+      "name": "Free Slot",
+      "owner": "UTetrisSlot",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to free slot in the active gameplay context."
+    },
+    {
+      "name": "Is Occupied",
+      "owner": "UTetrisSlot",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether occupied permits the next step."
+    },
+    {
+      "name": "Get Slot Item",
+      "owner": "UTetrisSlot",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "TetrisItem",
+          "object"
+        ]
+      ],
+      "note": "Read slot item from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Slot Position",
+      "owner": "UTetrisSlot",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "note": "Read slot position from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Is Item In Registry",
+      "owner": "UISInventoriesUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item Data",
+          "ItemDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether item in registry permits the next step."
+    },
+    {
+      "name": "Get Item Data From Registry",
+      "owner": "UISInventoriesUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Item Data Id",
+          "Guid",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "ItemDataBase",
+          "object"
+        ]
+      ],
+      "note": "Read item data from registry from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Drop Item With Operation",
+      "owner": "UISInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Instigator",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to drop item with operation in the active gameplay context."
+    },
+    {
+      "name": "Resolve Replicated Item",
+      "owner": "UISNetUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Replicated Item",
+          "ReplicatedItem",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Read replicated item from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Try Transfer Item",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "Destination Inventory",
+          "TetrisInventory",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request transfer item and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Transfer Item At Position",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "Destination Inventory",
+          "TetrisInventory",
+          "object"
+        ],
+        [
+          "Destination Position",
+          "IntPoint",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request transfer item at position and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Transfer Switch Items",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item A",
+          "TetrisItem",
+          "object"
+        ],
+        [
+          "Item B",
+          "TetrisItem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request transfer switch items and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Request Drag",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request drag in the active gameplay context."
+    },
+    {
+      "name": "Request Drop",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request drop in the active gameplay context."
+    },
+    {
+      "name": "Request Rotate",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request rotate in the active gameplay context."
+    },
+    {
+      "name": "Request Equip Unequip",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Swap Priority",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request equip unequip in the active gameplay context."
+    },
+    {
+      "name": "Request Transfer Item To Target Inventory",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request transfer item to target inventory in the active gameplay context."
+    },
+    {
+      "name": "Request Discard",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request discard in the active gameplay context."
+    },
+    {
+      "name": "Request Split",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request split in the active gameplay context."
+    },
+    {
+      "name": "Request Cancel Split",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request cancel split in the active gameplay context."
+    },
+    {
+      "name": "Is Splitting",
+      "owner": "UTetrisInventoriesUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether splitting permits the next step."
+    },
+    {
+      "name": "Init",
+      "owner": "UItemWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to init in the active gameplay context."
+    },
+    {
+      "name": "On Init",
+      "owner": "UItemWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Item",
+          "ItemBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Check",
+      "owner": "UItemWidget",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to check in the active gameplay context."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides.",
+  "flow": {
+    "title": "Accept a pickup and read its result",
+    "caption": "A registered definition and positive requested quantity are prerequisites. Do not remove rejected overflow from the world.",
+    "nodes": [
+      {
+        "name": "Add New Item",
+        "owner": "UInventoryBase",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "Execution",
+            "exec"
+          ],
+          [
+            "Item Data",
+            "ItemDataBase",
+            "object"
+          ],
+          [
+            "Item Quantity",
+            "Integer",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Execution",
+            "exec"
+          ],
+          [
+            "Out Overflow",
+            "Integer",
+            "value"
+          ],
+          [
+            "Return Value",
+            "ItemBase",
+            "object"
+          ]
+        ],
+        "note": "Add a registered definition and quantity; check both the returned item and quantity overflow.",
+        "link": "Check returned item and Overflow before reflecting the update."
+      },
+      {
+        "name": "Get Items",
+        "owner": "UInventoryBase",
+        "kind": "pure",
+        "inputs": [
+          [
+            "Include Equipped Items",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "outputs": [
+          [
+            "Return Value",
+            "Array<ItemBase>",
+            "object"
+          ]
+        ],
+        "note": "Read the current instances; enable Include Equipped Items only if the display should include them."
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "kind": "class",
+  "caption": "The pawn-side detector selects a candidate, while the interaction contract and project authority decide what that target actually does.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "UInteractableDetectorComponent",
+      "kind": "component",
+      "role": "Owns focus and request dispatch"
+    },
+    {
+      "id": "n1",
+      "name": "UInteractableDetectorBehaviourBase",
+      "kind": "strategy",
+      "role": "Detection strategy contract"
+    },
+    {
+      "id": "n2",
+      "name": "ULineDetectionBehaviour",
+      "kind": "strategy",
+      "role": "Finds targeted actors via trace"
+    },
+    {
+      "id": "n3",
+      "name": "USphereDetectionBehaviour",
+      "kind": "strategy",
+      "role": "Finds eligible actors near the pawn"
+    },
+    {
+      "id": "n4",
+      "name": "IInteractable",
+      "kind": "interface",
+      "role": "Target-side interaction and highlight API"
+    },
+    {
+      "id": "n5",
+      "name": "AInteractableBase",
+      "kind": "actor",
+      "role": "Supplied target base actor"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "configures detection strategy",
+      "n1",
+      "owns"
+    ],
+    [
+      "n2",
+      "line strategy",
+      "n1",
+      "extends"
+    ],
+    [
+      "n3",
+      "sphere strategy",
+      "n1",
+      "extends"
+    ],
+    [
+      "n0",
+      "requests target interaction",
+      "n4",
+      "uses"
+    ],
+    [
+      "n5",
+      "target-side contract",
+      "n4",
+      "implements"
+    ]
+  ]
+}

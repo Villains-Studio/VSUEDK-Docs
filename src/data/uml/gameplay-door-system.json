@@ -1,0 +1,62 @@
+{
+  "kind": "class",
+  "caption": "The base actor owns state and lock transitions. The concrete door actors supply movement and duration.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "AGameplayDoorBase",
+      "kind": "actor",
+      "role": "Replicates state and locked flag"
+    },
+    {
+      "id": "n1",
+      "name": "AAnimatedDoor",
+      "kind": "actor",
+      "role": "Plays authored open and close animations"
+    },
+    {
+      "id": "n2",
+      "name": "AInterpolatedDoor",
+      "kind": "actor",
+      "role": "Moves mesh panels between transforms"
+    },
+    {
+      "id": "n3",
+      "name": "UAnimSequenceBase",
+      "kind": "asset",
+      "role": "Authored animation definition"
+    },
+    {
+      "id": "n4",
+      "name": "USkeletalMeshComponent",
+      "kind": "component",
+      "role": "Rendered door panel"
+    }
+  ],
+  "edges": [
+    [
+      "n1",
+      "shared transition lifecycle",
+      "n0",
+      "extends"
+    ],
+    [
+      "n2",
+      "shared transition lifecycle",
+      "n0",
+      "extends"
+    ],
+    [
+      "n1",
+      "plays animation assets",
+      "n3",
+      "uses"
+    ],
+    [
+      "n2",
+      "interpolates panel transforms",
+      "n4",
+      "uses"
+    ]
+  ]
+}

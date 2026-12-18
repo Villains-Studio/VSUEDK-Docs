@@ -1,0 +1,62 @@
+{
+  "kind": "class",
+  "caption": "A replicated spotlight component aims using two scene references. The owning pawn or authority supplies those references.",
+  "items": [
+    {
+      "id": "owner",
+      "name": "AActor / APawn",
+      "kind": "Unreal actor",
+      "role": "Hosts the component; ownership governs client RPC calls."
+    },
+    {
+      "id": "lamp",
+      "name": "UFlashlightComponent",
+      "kind": "Actor component",
+      "role": "Computes limited aim, interpolates and exposes activation."
+    },
+    {
+      "id": "spot",
+      "name": "USpotLightComponent",
+      "kind": "Unreal base component",
+      "role": "Inherited spotlight rendering and component controls."
+    },
+    {
+      "id": "target",
+      "name": "USceneComponent (aim target)",
+      "kind": "Scene reference",
+      "role": "Provides the target world location."
+    },
+    {
+      "id": "basis",
+      "name": "USceneComponent (rotation reference)",
+      "kind": "Scene reference",
+      "role": "Provides the frame in which pitch and yaw are limited."
+    }
+  ],
+  "edges": [
+    [
+      "owner",
+      "hosts",
+      "lamp",
+      "owns"
+    ],
+    [
+      "lamp",
+      "extends",
+      "spot",
+      "extends"
+    ],
+    [
+      "lamp",
+      "reads target position from",
+      "target",
+      "uses"
+    ],
+    [
+      "lamp",
+      "reads aim frame from",
+      "basis",
+      "uses"
+    ]
+  ]
+}

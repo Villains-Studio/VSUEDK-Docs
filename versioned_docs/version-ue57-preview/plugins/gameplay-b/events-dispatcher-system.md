@@ -2,9 +2,21 @@
 title: Events Dispatcher System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/events-dispatcher-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/events-dispatcher-system.json";
+
 # Events Dispatcher System
 
 Send in-world notifications using gameplay tags without making every listener depend on the caller's class.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -44,3 +56,7 @@ The **`FEventsDispatcherSystemEditorModule`** and **`UUK2Node_CallEvent`** provi
 In Blueprint, bind a plain or payload listener to an exact tag before using **Call Event**. On the send, specify the tag, whether to use the payload, strict dispatch and the payload object as appropriate. For a mistyped tag or the wrong world there is no useful receiver result, so check **Is Bound** during diagnosis, and never rely on past events being replayed. A payload listener should validate its input object before casting. If you have both plain and payload listeners, test payload/no-payload and strict/non-strict separately before wiring reward or save logic.
 
 Native equivalents on the subsystem are `BindEventTo(Tag, Delegate)` for a plain listener, `BindPayloadEventTo(Tag, Delegate)` for a payload listener, and `CallEvent(Tag, bUsePayload, bStrictDispatch, Payload)` to send. Match teardown to the exact delegate type and tag; unbinding all listeners is only appropriate when you own that whole boundary. Example: bind a HUD status update to `Archive.Power.Restored`, call it after the authoritative project flow restores power, and destroying/recreating the HUD should not leave a stale or duplicate listener.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-events-dispatcher-system" />

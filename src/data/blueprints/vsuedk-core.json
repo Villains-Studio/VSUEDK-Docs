@@ -1,0 +1,4 @@
+{
+  "nodes": [],
+  "coverage": "The native integration does not expose a Blueprint node API. The supplied Blueprint library, component, widget and notify assets must be inspected in Unreal; their graph signatures were not verified."
+}

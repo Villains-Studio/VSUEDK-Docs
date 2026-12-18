@@ -1,0 +1,205 @@
+{
+  "nodes": [
+    {
+      "name": "Init",
+      "owner": "UFlashlightComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Flashlight Component",
+          "object"
+        ],
+        [
+          "In Target",
+          "Scene Component",
+          "object"
+        ],
+        [
+          "In Rotation Reference",
+          "Scene Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Init from UFlashlightComponent as part of this plugin’s workflow."
+    },
+    {
+      "name": "Server Set Active",
+      "owner": "UFlashlightComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Flashlight Component",
+          "object"
+        ],
+        [
+          "New Active",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request a specific active state from the owning player."
+    },
+    {
+      "name": "Server Toggle Active",
+      "owner": "UFlashlightComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Flashlight Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request an activation toggle from the owning player."
+    },
+    {
+      "name": "OnLightStateChanged",
+      "owner": "UFlashlightComponent",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "New Active",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "React to activation in a Blueprint component subclass."
+    },
+    {
+      "name": "On Flashlight State Changed",
+      "owner": "UFlashlightComponent",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "New Active",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Handle the new active state after the flashlight updates."
+    }
+  ],
+  "coverage": "Native component calls and notifications. Inherited Spot Light nodes and the internal rotation RPC are not included.",
+  "flow": {
+    "title": "Initialize and enable a player flashlight",
+    "caption": "Call this sequence from an owning player's graph, once the target and rotation reference exist.",
+    "nodes": [
+      {
+        "name": "Init",
+        "owner": "UFlashlightComponent",
+        "kind": "call",
+        "inputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ],
+          [
+            "Target",
+            "Flashlight Component",
+            "object"
+          ],
+          [
+            "In Target",
+            "Scene Component",
+            "object"
+          ],
+          [
+            "In Rotation Reference",
+            "Scene Component",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Exec",
+            "exec"
+          ]
+        ],
+        "note": "Use Init from UFlashlightComponent as part of this plugin’s workflow.",
+        "link": "Then → Exec"
+      },
+      {
+        "name": "Server Set Active",
+        "owner": "UFlashlightComponent",
+        "kind": "call",
+        "inputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ],
+          [
+            "Target",
+            "Flashlight Component",
+            "object"
+          ],
+          [
+            "New Active",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Exec",
+            "exec"
+          ]
+        ],
+        "note": "Request a specific active state from the owning player."
+      }
+    ]
+  }
+}

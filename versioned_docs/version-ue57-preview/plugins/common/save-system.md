@@ -2,7 +2,19 @@
 title: Save System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/save-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/save-system.json";
+
 Save System lets actors contribute structured data to a selected game save, and supports a separate shared save for data you intentionally want available across slots.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set it up
 
@@ -72,3 +84,7 @@ if (USSUtility::GetSaveManager())
 ```
 
 Check the save completion success flag and correlate the caller or selected slot before updating UI; for load, inspect the returned save instance. Treat helpers reporting previous success as process-level history, not confirmation of the request you just started. Test metadata dates, slot isolation, missing slot handling and loading after a fresh process. For destructive deletion through the manager, validate the slot and provide a separate user confirmation. The settings and lifecycle above were audited in source; the Blueprint menu and filesystem behavior were not run in Unreal.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-save-system" />

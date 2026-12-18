@@ -2,9 +2,21 @@
 title: Gameplay Door System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/gameplay-door-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/gameplay-door-system.json";
+
 # Gameplay Door System
 
 Use an animated or transform-driven virtual door and respond to its state transitions.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -47,3 +59,7 @@ For an animated door, check both assets and intended rates: duration is derived 
 Use **Set Locked** through your authoritative access logic. Connect an authorized interaction to **Toggle Door** or use explicit **Open Door/Close Door** for scripted sequences. Query **Can Open/Can Close** first if you need input feedback; these are synchronous state predicates, and an action call itself returns no completion promise. Use the appropriate finish event or **On Door State Changed** for the authoritative follow-up rather than guessing duration. **Open Immediately/Close Immediately** is appropriate for initializing a restored world state, not for playing a cosmetic transition.
 
 In C++, call the same `AGameplayDoorBase` API from your authority-controlled actor. For example, after a security flag changes, call `SetLocked(false)`, then `OpenDoor()` only if `CanOpen()`. Keep a local animation or sound observer distinct from the authoritative change. Regression test that a locked second user cannot change state, a first authorized transition reaches the final expected pose, and a late joiner observes the correct state.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-gameplay-door-system" />

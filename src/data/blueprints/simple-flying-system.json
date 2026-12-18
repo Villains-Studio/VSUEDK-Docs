@@ -1,0 +1,56 @@
+{
+  "nodes": [],
+  "coverage": "The representative graph below was extracted locally from the shipped Blueprint with Unreal Engine 5.7. Other graph signatures, settings and behavior still require inspection in the Editor.",
+  "actual": [
+    {
+      "kind": "extracted",
+      "caption": "BP_SimpleFlyingRepulseVolume \u00b7 GetRepulseDir. Four source nodes and three pin links extracted with Unreal Engine 5.7. Display labels are normalized for readability.",
+      "items": [
+        {
+          "id": "entry",
+          "name": "Function Entry",
+          "kind": "entry",
+          "role": "Starts GetRepulseDir."
+        },
+        {
+          "id": "box",
+          "name": "Get Box",
+          "kind": "variable",
+          "role": "Provides the box component reference."
+        },
+        {
+          "id": "forward",
+          "name": "Get Forward Vector",
+          "kind": "pure",
+          "role": "Reads the box component's forward vector."
+        },
+        {
+          "id": "result",
+          "name": "Function Result",
+          "kind": "return",
+          "role": "Returns the computed repulse direction."
+        }
+      ],
+      "edges": [
+        [
+          "entry",
+          "routes Then to Execute on",
+          "result",
+          "wire"
+        ],
+        [
+          "box",
+          "connects Box to Self on",
+          "forward",
+          "wire"
+        ],
+        [
+          "forward",
+          "connects Return Value to Return Value on",
+          "result",
+          "wire"
+        ]
+      ]
+    }
+  ]
+}

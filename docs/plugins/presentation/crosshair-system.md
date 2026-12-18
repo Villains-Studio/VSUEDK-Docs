@@ -2,7 +2,19 @@
 title: Crosshair System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/crosshair-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/crosshair-system.json";
+
 Use Crosshair System for a default HUD reticle and contextual replacements. It manages presentation; your gameplay code still owns aiming or interaction rules.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Configure a default and a contextual reticle
 
@@ -46,3 +58,7 @@ The plugin contains example crosshair widgets. If you reuse one, inspect its ani
 - **Open Crosshair In Viewport** starts opening the existing widget if closed; **Close Crosshair In Viewport(Remove From Viewport = false)** closes it if open and optionally removes after the close callback. **Remove Crosshair From Viewport** discards current widget/class/payload immediately; **Show/Hide Crosshair** do not close or remove. Keeping that distinction avoids confusing a hidden reticle with one that failed to initialize.
 - **Get Current Crosshair Widget** returns the widget reference (or no widget), **Is Crosshair Visible** reads Slate visibility, and **Is Switching Crosshairs** is useful for diagnosis but not a guaranteed completion signal in this implementation. The first creation path does not uniformly bind a matching completion callback; the replacement path also binds through the old widget before constructing the replacement. If the reticle visibly opens but the switching flag remains true, check widget events and this known binding limitation before touching the animations. Use an explicit widget event for gameplay-independent UI bookkeeping.
 - In C++, use the same component/subsystem/utility APIs via their public headers. A controlled test can log the actual widget's four event stages when switching from a general class to a distinct contextual class, then call close with remove, recreate the default, and verify that the expired widget is no longer in the viewport. Keep the example's reticle visual only; don't couple it to authoritative targeting.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-crosshair-system" />

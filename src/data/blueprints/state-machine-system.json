@@ -1,0 +1,1051 @@
+{
+  "nodes": [
+    {
+      "name": "Get Is Running",
+      "owner": "UStateBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read is running from UStateBase."
+    },
+    {
+      "name": "Get State Tag",
+      "owner": "UStateBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Read state tag from UStateBase."
+    },
+    {
+      "name": "Get Relative State Machine",
+      "owner": "UStateBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "State Machine Component",
+          "object"
+        ]
+      ],
+      "note": "Find the owning machine to request a transition from a state."
+    },
+    {
+      "name": "On Initialize",
+      "owner": "UStateBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Context",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Cache the owning actor before the state first runs."
+    },
+    {
+      "name": "On Enter",
+      "owner": "UStateBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Start work specific to this state."
+    },
+    {
+      "name": "On Update",
+      "owner": "UStateBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Delta Time",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Use Delta Time for work that needs active-state Tick."
+    },
+    {
+      "name": "On Exit",
+      "owner": "UStateBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Next State Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Release state resources and cancel callbacks before entering the next state."
+    },
+    {
+      "name": "On Handle Input",
+      "owner": "UStateBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Input Action Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Value",
+          "Input Action Value",
+          "value"
+        ]
+      ],
+      "note": "Handle input that was not consumed by a transition."
+    },
+    {
+      "name": "On Interrupt",
+      "owner": "UStateBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Interrupter",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Cancel current work when another machine interrupts this state."
+    },
+    {
+      "name": "Get State Machine Tag",
+      "owner": "UStateMachineComponent",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Read state machine tag from UStateMachineComponent."
+    },
+    {
+      "name": "Change State",
+      "owner": "UStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ],
+        [
+          "Next State",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "State Base",
+          "object"
+        ]
+      ],
+      "note": "Request a destination tag; do not assume the transition was accepted."
+    },
+    {
+      "name": "Try Get State",
+      "owner": "UStateMachineComponent",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ],
+        [
+          "State Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out State",
+          "State Base",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read an addressed state only when the lookup succeeds."
+    },
+    {
+      "name": "Get State",
+      "owner": "UStateMachineComponent",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ],
+        [
+          "State Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "State Base",
+          "object"
+        ]
+      ],
+      "note": "Read state from UStateMachineComponent."
+    },
+    {
+      "name": "Get Current State",
+      "owner": "UStateMachineComponent",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "State Base",
+          "object"
+        ]
+      ],
+      "note": "Read current state from UStateMachineComponent."
+    },
+    {
+      "name": "Get Previous State",
+      "owner": "UStateMachineComponent",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "State Base",
+          "object"
+        ]
+      ],
+      "note": "Read previous state from UStateMachineComponent."
+    },
+    {
+      "name": "Get Current State Tag",
+      "owner": "UStateMachineComponent",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Read current state tag from UStateMachineComponent."
+    },
+    {
+      "name": "Get Previous State Tag",
+      "owner": "UStateMachineComponent",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Read previous state tag from UStateMachineComponent."
+    },
+    {
+      "name": "Get Is Running",
+      "owner": "UStateMachineComponent",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read is running from UStateMachineComponent."
+    },
+    {
+      "name": "Handle Input",
+      "owner": "UStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ],
+        [
+          "Input Action Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Value",
+          "Input Action Value",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Route a tagged Enhanced Input action to the running state."
+    },
+    {
+      "name": "Pause",
+      "owner": "UStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ],
+        [
+          "Reset To Entry State",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Pause from UStateMachineComponent as part of this plugin’s workflow."
+    },
+    {
+      "name": "Un Pause",
+      "owner": "UStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Un Pause from UStateMachineComponent as part of this plugin’s workflow."
+    },
+    {
+      "name": "Get Replicated Data",
+      "owner": "UStateMachineComponent",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "State Machine Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Replicated Data",
+          "value"
+        ]
+      ],
+      "note": "Read replicated data from UStateMachineComponent."
+    },
+    {
+      "name": "On State Changed",
+      "owner": "UStateMachineComponent",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "State Machine Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Previous State",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "New State",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Refresh consumers with machine, previous-state and new-state tags."
+    },
+    {
+      "name": "On Replicated Data Changed",
+      "owner": "UStateMachineComponent",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Replicated Data",
+          "Replicated Data",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Observe the updated tag snapshot after network replication."
+    },
+    {
+      "name": "Initialize",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Multi State Machine Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Build configured machines once before sending state changes or input."
+    },
+    {
+      "name": "Change State",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Multi State Machine Component",
+          "object"
+        ],
+        [
+          "Next State",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Relative State Machine",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Request a destination tag; do not assume the transition was accepted."
+    },
+    {
+      "name": "Handle Input",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Multi State Machine Component",
+          "object"
+        ],
+        [
+          "Input Action Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Value",
+          "Input Action Value",
+          "value"
+        ],
+        [
+          "Relative State Machine",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Route a tagged Enhanced Input action to the running state."
+    },
+    {
+      "name": "Pause All",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Multi State Machine Component",
+          "object"
+        ],
+        [
+          "Reset To Entry State",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Pause All from UMultiStateMachineComponent as part of this plugin’s workflow."
+    },
+    {
+      "name": "Pause",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Multi State Machine Component",
+          "object"
+        ],
+        [
+          "State Machine Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Reset To Entry State",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Pause from UMultiStateMachineComponent as part of this plugin’s workflow."
+    },
+    {
+      "name": "Un Pause All",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Multi State Machine Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Un Pause All from UMultiStateMachineComponent as part of this plugin’s workflow."
+    },
+    {
+      "name": "Un Pause",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Multi State Machine Component",
+          "object"
+        ],
+        [
+          "State Machine Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Un Pause from UMultiStateMachineComponent as part of this plugin’s workflow."
+    },
+    {
+      "name": "Add State Machine",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Multi State Machine Component",
+          "object"
+        ],
+        [
+          "State Machine Data",
+          "State Machine Config",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Add State Machine from UMultiStateMachineComponent as part of this plugin’s workflow."
+    },
+    {
+      "name": "Get Replicated Data",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Multi State Machine Component",
+          "object"
+        ],
+        [
+          "State Machine Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Replicated Data",
+          "value"
+        ]
+      ],
+      "note": "Read replicated data from UMultiStateMachineComponent."
+    },
+    {
+      "name": "On State Changed",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "State Machine Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Previous State",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "New State",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Refresh consumers with machine, previous-state and new-state tags."
+    },
+    {
+      "name": "On Replicated Data Changed",
+      "owner": "UMultiStateMachineComponent",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Replicated Data",
+          "Replicated Data",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Observe the updated tag snapshot after network replication."
+    },
+    {
+      "name": "Transition Condition",
+      "owner": "UTransitionEvents",
+      "kind": "event",
+      "inputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "State Context",
+          "Actor",
+          "object"
+        ],
+        [
+          "Input Action",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Value",
+          "Input Action Value",
+          "value"
+        ],
+        [
+          "Current State",
+          "State Base",
+          "object"
+        ],
+        [
+          "Next State",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Decide whether the requested transition is allowed. Blueprint function override; Return Value is supplied by its return node."
+    },
+    {
+      "name": "On Transition",
+      "owner": "UTransitionEvents",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "State Context",
+          "Actor",
+          "object"
+        ],
+        [
+          "Input Action",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Value",
+          "Input Action Value",
+          "value"
+        ],
+        [
+          "Current State",
+          "State Base",
+          "object"
+        ],
+        [
+          "Next State",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "React before the machine attempts the transition; observe final state separately."
+    }
+  ],
+  "coverage": "Native Blueprint declarations and delegate payloads. Transition Condition is a function override, not a placed execution event. Internal state initialization and replication RPCs are not advertised.",
+  "flow": {
+    "title": "Initialize and drive a multi-state machine",
+    "caption": "Assign configuration assets with unique machine tags before initializing. Use the same target component when routing the transition.",
+    "nodes": [
+      {
+        "name": "Initialize",
+        "owner": "UMultiStateMachineComponent",
+        "kind": "call",
+        "inputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ],
+          [
+            "Target",
+            "Multi State Machine Component",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Exec",
+            "exec"
+          ]
+        ],
+        "note": "Build configured machines once before sending state changes or input.",
+        "link": "Then → Exec"
+      },
+      {
+        "name": "Change State",
+        "owner": "UMultiStateMachineComponent",
+        "kind": "call",
+        "inputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ],
+          [
+            "Target",
+            "Multi State Machine Component",
+            "object"
+          ],
+          [
+            "Next State",
+            "Gameplay Tag",
+            "value"
+          ],
+          [
+            "Relative State Machine",
+            "Gameplay Tag",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Exec",
+            "exec"
+          ]
+        ],
+        "note": "Request a destination tag; do not assume the transition was accepted.",
+        "link": "Change notification"
+      },
+      {
+        "name": "On State Changed",
+        "owner": "UMultiStateMachineComponent",
+        "kind": "event",
+        "inputs": [],
+        "outputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ],
+          [
+            "State Machine Tag",
+            "Gameplay Tag",
+            "value"
+          ],
+          [
+            "Previous State",
+            "Gameplay Tag",
+            "value"
+          ],
+          [
+            "New State",
+            "Gameplay Tag",
+            "value"
+          ]
+        ],
+        "note": "Bind this delegate before the operation. Refresh consumers with machine, previous-state and new-state tags."
+      }
+    ]
+  }
+}

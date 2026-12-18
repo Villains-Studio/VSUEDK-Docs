@@ -1,0 +1,110 @@
+{
+  "kind": "class",
+  "caption": "The manager loads authored quest entries and creates runtime quest/task instances. Different quest strategies change progression order, not the asset identities.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "UQuestManager",
+      "kind": "component",
+      "role": "Owns live quest status and tracking"
+    },
+    {
+      "id": "n1",
+      "name": "UQuestLogData",
+      "kind": "asset",
+      "role": "Quest entries and initial tracked quest"
+    },
+    {
+      "id": "n2",
+      "name": "UQuestData",
+      "kind": "asset",
+      "role": "Quest definition and ordered task references"
+    },
+    {
+      "id": "n3",
+      "name": "UTaskData",
+      "kind": "asset",
+      "role": "Shared task definition"
+    },
+    {
+      "id": "n4",
+      "name": "UQuestBase",
+      "kind": "runtime",
+      "role": "Live quest instance"
+    },
+    {
+      "id": "n5",
+      "name": "UQuestParallel",
+      "kind": "runtime",
+      "role": "Unordered objective progression"
+    },
+    {
+      "id": "n6",
+      "name": "UQuestSequencial",
+      "kind": "runtime",
+      "role": "Ordered objective progression"
+    },
+    {
+      "id": "n7",
+      "name": "UTaskBase",
+      "kind": "runtime",
+      "role": "Live objective state"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "loads authored log",
+      "n1",
+      "uses"
+    ],
+    [
+      "n1",
+      "keys entries by quest",
+      "n2",
+      "association"
+    ],
+    [
+      "n2",
+      "lists task definitions",
+      "n3",
+      "association"
+    ],
+    [
+      "n0",
+      "creates live quests",
+      "n4",
+      "owns"
+    ],
+    [
+      "n4",
+      "reads quest definition",
+      "n2",
+      "uses"
+    ],
+    [
+      "n5",
+      "parallel quest",
+      "n4",
+      "extends"
+    ],
+    [
+      "n6",
+      "sequential quest",
+      "n4",
+      "extends"
+    ],
+    [
+      "n4",
+      "creates live tasks",
+      "n7",
+      "owns"
+    ],
+    [
+      "n7",
+      "reads task definition",
+      "n3",
+      "uses"
+    ]
+  ]
+}

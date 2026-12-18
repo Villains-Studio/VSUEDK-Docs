@@ -1,0 +1,122 @@
+{
+  "kind": "class",
+  "caption": "The actor component owns the source state; factories, configured spawn policy and optional visual pooling are separate. The project still decides when detach or reconstruction should happen.",
+  "items": [
+    {
+      "id": "comp",
+      "name": "UDismemberer",
+      "kind": "Component",
+      "role": "Tracks source bones and detached parts"
+    },
+    {
+      "id": "avatar",
+      "name": "UDismemberableAvatarData",
+      "kind": "Data asset",
+      "role": "Configured bones on the avatar"
+    },
+    {
+      "id": "limb",
+      "name": "ADismemberedLimb",
+      "kind": "Actor",
+      "role": "Detached poseable visual and physics"
+    },
+    {
+      "id": "factory",
+      "name": "UDismembererFactory",
+      "kind": "Utility",
+      "role": "Creates initialized effects and limb actors"
+    },
+    {
+      "id": "op",
+      "name": "UDismemberLimbOperation",
+      "kind": "Extension",
+      "role": "Configurable spawn policy"
+    },
+    {
+      "id": "data",
+      "name": "UDismembererBloodsData",
+      "kind": "Data asset",
+      "role": "Optional Niagara and decal inputs"
+    },
+    {
+      "id": "callback",
+      "name": "UBloodParticlesNiagaraCallbackHandler",
+      "kind": "Adapter",
+      "role": "Converts Niagara callbacks to decal attempts"
+    },
+    {
+      "id": "pool",
+      "name": "UBloodDecalsPool",
+      "kind": "Subsystem",
+      "role": "Reuses visual decal actors"
+    },
+    {
+      "id": "decal",
+      "name": "ABloodDecal",
+      "kind": "Actor",
+      "role": "Owns fade and pool-return lifecycle"
+    }
+  ],
+  "edges": [
+    [
+      "comp",
+      "reads configured bones",
+      "avatar",
+      "uses"
+    ],
+    [
+      "comp",
+      "reads optional effects",
+      "data",
+      "uses"
+    ],
+    [
+      "comp",
+      "requests initialized instances",
+      "factory",
+      "uses"
+    ],
+    [
+      "comp",
+      "tracks detached part",
+      "limb",
+      "association"
+    ],
+    [
+      "factory",
+      "delegates actor creation",
+      "op",
+      "uses"
+    ],
+    [
+      "op",
+      "spawns configured class",
+      "limb",
+      "dependency"
+    ],
+    [
+      "factory",
+      "initializes particle adapter",
+      "callback",
+      "dependency"
+    ],
+    [
+      "callback",
+      "requests decal via factory",
+      "factory",
+      "uses"
+    ],
+    [
+      "factory",
+      "acquires decal",
+      "pool",
+      "uses"
+    ],
+    [
+      "pool",
+      "tracks available/active actors",
+      "decal",
+      "owns"
+    ]
+  ]
+}

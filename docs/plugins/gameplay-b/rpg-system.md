@@ -2,9 +2,21 @@
 title: RPG System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/rpg-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/rpg-system.json";
+
 # RPG System
 
 Build RPG items and gear from assets, then use character stats and equipment as part of your own gameplay loop.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -63,3 +75,7 @@ Register an RPG gear definition and your core Armor stat. Author fixed-stat gene
 ## C++ access and error handling
 
 The factory's generic entry accepts world context, item definition, generation data, overflow output, build flag and quantity. Gear entries accept world context, gear definition and the relevant generation asset; verify the returned runtime object before use. The generator's `TryGenerateRPGGearItemWithFixedStats` accepts an existing gear object plus fixed generation data and returns success; call it only when you own the instance and intend to generate it. `CalculateAllStatsValues` recalculates through the bridge, and `GetFullStatValueAsFloat(Stat)` reads the result. A visual hint and a valid item object do not prove the equipment modification ran: compare the full value before/after and confirm missing or unregistered definitions in logs and asset settings first.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-rpg-system" />

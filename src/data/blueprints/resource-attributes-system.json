@@ -1,0 +1,1449 @@
+{
+  "nodes": [
+    {
+      "name": "Create Resource Attribute",
+      "owner": "UResourceAttributesFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Attribute Data",
+          "Resource Attribute Data",
+          "object"
+        ],
+        [
+          "Resource Attributes Manager",
+          "Resource Attributes Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "note": "Create a resource object; use the manager’s add operation to register it."
+    },
+    {
+      "name": "Try Add Attribute",
+      "owner": "UResourceAttributesManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attributes Manager",
+          "object"
+        ],
+        [
+          "Attribute Data",
+          "Resource Attribute Data",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Out Attribute",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Register a resource on authority; use the returned object only on success."
+    },
+    {
+      "name": "Try Remove Attribute By Tag",
+      "owner": "UResourceAttributesManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attributes Manager",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Remove a matching resource on authority."
+    },
+    {
+      "name": "Get Attribute By Tag",
+      "owner": "UResourceAttributesManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Resource Attributes Manager",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "note": "Get the first matching resource; allow for a null result before replication."
+    },
+    {
+      "name": "Get Attributes",
+      "owner": "UResourceAttributesManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Resource Attributes Manager",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Resource Attribute Array",
+          "object"
+        ]
+      ],
+      "note": "Enumerate the current resource objects for a HUD or debugger."
+    },
+    {
+      "name": "Try Set Attribute Value By Tag",
+      "owner": "UResourceAttributesManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attributes Manager",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "New Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request an absolute value; true means the resource was found."
+    },
+    {
+      "name": "Try Modify Attribute Value By Tag",
+      "owner": "UResourceAttributesManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attributes Manager",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Amount",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request a signed delta; true means the resource was found."
+    },
+    {
+      "name": "On Attribute Added",
+      "owner": "UResourceAttributesManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "New Attribute",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to attribute added in the owning Blueprint."
+    },
+    {
+      "name": "On Attribute Removed",
+      "owner": "UResourceAttributesManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Removed Attribute",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to attribute removed in the owning Blueprint."
+    },
+    {
+      "name": "Is At Min",
+      "owner": "UResourceAttribute",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this Boolean to check whether at min."
+    },
+    {
+      "name": "Is At Max",
+      "owner": "UResourceAttribute",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this Boolean to check whether at max."
+    },
+    {
+      "name": "Get Value",
+      "owner": "UResourceAttribute",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read value from UResourceAttribute."
+    },
+    {
+      "name": "Get Value As Percent",
+      "owner": "UResourceAttribute",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "Absolute",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read a fraction for UI; choose runtime or asset bounds."
+    },
+    {
+      "name": "Get Max Value As Percent",
+      "owner": "UResourceAttribute",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Compare the active range to the asset’s reference range."
+    },
+    {
+      "name": "Get Min Value",
+      "owner": "UResourceAttribute",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read min value from UResourceAttribute."
+    },
+    {
+      "name": "Get Max Value",
+      "owner": "UResourceAttribute",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read max value from UResourceAttribute."
+    },
+    {
+      "name": "Set Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "New Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set value on UResourceAttribute."
+    },
+    {
+      "name": "Modify Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "Amount",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Apply the signed delta to value."
+    },
+    {
+      "name": "Drain To Min",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Drain To Min from UResourceAttribute as part of this plugin’s workflow."
+    },
+    {
+      "name": "Fill To Max",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Fill To Max from UResourceAttribute as part of this plugin’s workflow."
+    },
+    {
+      "name": "Set Min Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "New Min Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set min value on UResourceAttribute."
+    },
+    {
+      "name": "Modify Min Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "Amount",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Apply the signed delta to min value."
+    },
+    {
+      "name": "Set Max Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "New Max Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set max value on UResourceAttribute."
+    },
+    {
+      "name": "Modify Max Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "Amount",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Apply the signed delta to max value."
+    },
+    {
+      "name": "Set Regeneration Limit",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "New Regen Limit",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set the active ceiling for timed regeneration."
+    },
+    {
+      "name": "Set Regeneration Rate",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "New Regeneration Rate",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Tune seconds between regeneration steps, not units per second."
+    },
+    {
+      "name": "Set Regeneration Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "New Regeneration Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Choose the amount added at each regeneration step."
+    },
+    {
+      "name": "Set Decrease Rate",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "New Decrease Rate",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Tune seconds between decrease steps, not units per second."
+    },
+    {
+      "name": "Set Decrease Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "New Decrease Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Choose the amount removed at each depletion step."
+    },
+    {
+      "name": "Start Regen",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "Delay",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Schedule regeneration after the optional delay, if enabled and below the cap."
+    },
+    {
+      "name": "Stop Regen",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Stop any pending or active regeneration."
+    },
+    {
+      "name": "Start Decrease",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "Delay",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Schedule depletion after the optional delay, if enabled and above minimum."
+    },
+    {
+      "name": "Stop Decrease",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Stop any pending or active depletion."
+    },
+    {
+      "name": "Reset",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Restore reset from configuration."
+    },
+    {
+      "name": "Reset Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Restore value from configuration."
+    },
+    {
+      "name": "Reset Max Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ],
+        [
+          "Reset Current Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Restore max value from configuration."
+    },
+    {
+      "name": "Reset Min Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Restore min value from configuration."
+    },
+    {
+      "name": "Reset Regeneration Cap",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Restore regeneration cap from configuration."
+    },
+    {
+      "name": "Reset Regeneration Rate",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Restore regeneration rate from configuration."
+    },
+    {
+      "name": "Reset Regeneration Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Restore regeneration value from configuration."
+    },
+    {
+      "name": "Reset Decrease Rate",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Restore decrease rate from configuration."
+    },
+    {
+      "name": "Reset Decrease Value",
+      "owner": "UResourceAttribute",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Resource Attribute",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Restore decrease value from configuration."
+    },
+    {
+      "name": "On Resource Attribute Changed",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Old Value",
+          "Float",
+          "value"
+        ],
+        [
+          "New Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied changed notification."
+    },
+    {
+      "name": "On Resource Attribute Increased",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Increased Amount",
+          "Float",
+          "value"
+        ],
+        [
+          "Old Value",
+          "Float",
+          "value"
+        ],
+        [
+          "New Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied increased notification."
+    },
+    {
+      "name": "On Resource Attribute Decreased",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Decreased Amount",
+          "Float",
+          "value"
+        ],
+        [
+          "Old Value",
+          "Float",
+          "value"
+        ],
+        [
+          "New Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied decreased notification."
+    },
+    {
+      "name": "On Resource Attribute Min Value Changed",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Old Min Value",
+          "Float",
+          "value"
+        ],
+        [
+          "New Min Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied min value changed notification."
+    },
+    {
+      "name": "On Resource Attribute Max Value Changed",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Old Max Value",
+          "Float",
+          "value"
+        ],
+        [
+          "New Max Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied max value changed notification."
+    },
+    {
+      "name": "On Resource Attribute Reached Min Value",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Current Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied reached min value notification."
+    },
+    {
+      "name": "On Resource Attribute Reached Max Value",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Current Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied reached max value notification."
+    },
+    {
+      "name": "On Resource Attribute Regen Started",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Current Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied regen started notification."
+    },
+    {
+      "name": "On Resource Attribute Regen Stopped",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Current Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied regen stopped notification."
+    },
+    {
+      "name": "On Resource Attribute Decrease Started",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Current Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied decrease started notification."
+    },
+    {
+      "name": "On Resource Attribute Decrease Stopped",
+      "owner": "UResourceAttribute",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Current Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Update UI or gameplay from the supplied decrease stopped notification."
+    }
+  ],
+  "coverage": "Native Blueprint declarations and delegate payloads. Manager Init and native-only attribute helpers are not Blueprint nodes.",
+  "flow": {
+    "title": "Start draining an oxygen resource",
+    "caption": "Illustrative sequence after adding the configured resource on authority. Validate the resource object before starting depletion.",
+    "nodes": [
+      {
+        "name": "Get Attribute By Tag",
+        "owner": "UResourceAttributesManager",
+        "kind": "pure",
+        "inputs": [
+          [
+            "Target",
+            "Resource Attributes Manager",
+            "object"
+          ],
+          [
+            "Tag",
+            "Gameplay Tag",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Return Value",
+            "Resource Attribute",
+            "object"
+          ]
+        ],
+        "note": "Get the first matching resource; allow for a null result before replication.",
+        "link": "Resource object → Target"
+      },
+      {
+        "name": "Start Decrease",
+        "owner": "UResourceAttribute",
+        "kind": "call",
+        "inputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ],
+          [
+            "Target",
+            "Resource Attribute",
+            "object"
+          ],
+          [
+            "Delay",
+            "Float",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Exec",
+            "exec"
+          ]
+        ],
+        "note": "Schedule depletion after the optional delay, if enabled and above minimum."
+      }
+    ]
+  }
+}

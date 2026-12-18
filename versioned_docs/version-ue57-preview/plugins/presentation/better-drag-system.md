@@ -2,7 +2,19 @@
 title: Better Drag System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/better-drag-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/better-drag-system.json";
+
 Better Drag System supplies its own drag operation and drop receivers for UMG. Use a separate drag visual and pass the item or other context as the payload. This operation is not Unreal's native drag-and-drop operation type.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up a drag source and receiver
 
@@ -54,3 +66,7 @@ For an inventory backed by the server, have **On Better Drop** request a move us
 The same factory and utility calls are available in C++ via the BetterDragSystem module, but input, focus and receiver semantics are still UMG behavior. In native code initialize the UMG owner and visual before calling the factory; let the source widget's drag event own creation rather than creating once from a key binding and again from the widget. Add a project reference to the operation only for the lifetime where you need it.
 
 **Illustrative test:** select a term in the loadout with a gamepad key, use **Detect Better Drag If Pressed**, highlight a valid target from selection navigation with **Enter Receiver**, then end with **Try End Drag** and confirm the receiver recorded the item ID. Next clear the receiver and repeat to check cancellation. Finally test a configured release key while the first controller uses the expected input component. If the drag ends without changing the model, distinguish a vetoed **On Drag Drop**, a non-interface candidate, and a rejected inventory move instead of assuming the utility failed.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-better-drag-system" />

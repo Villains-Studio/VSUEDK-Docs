@@ -1,0 +1,80 @@
+{
+  "kind": "class",
+  "caption": "One local-player subsystem owns the current QTE. Data configures the instance; compatible widget or payload receivers can observe its lifecycle.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "UQTESubsystem",
+      "kind": "subsystem",
+      "role": "Spawns the local player's QTE"
+    },
+    {
+      "id": "n1",
+      "name": "UQTEData",
+      "kind": "asset",
+      "role": "Authored QTE definition"
+    },
+    {
+      "id": "n2",
+      "name": "UQTEObject",
+      "kind": "runtime",
+      "role": "Owns activation, input and timeout"
+    },
+    {
+      "id": "n3",
+      "name": "UQTEFactory",
+      "kind": "library",
+      "role": "Constructs the configured runtime instance"
+    },
+    {
+      "id": "n4",
+      "name": "APlayerController",
+      "kind": "actor",
+      "role": "Supplies local controller context"
+    },
+    {
+      "id": "n5",
+      "name": "IQTEHandler",
+      "kind": "interface",
+      "role": "Optional widget and payload callbacks"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "owns current event",
+      "n2",
+      "owns"
+    ],
+    [
+      "n0",
+      "creates via factory",
+      "n3",
+      "uses"
+    ],
+    [
+      "n0",
+      "resolves local controller",
+      "n4",
+      "uses"
+    ],
+    [
+      "n3",
+      "constructs from definition",
+      "n1",
+      "uses"
+    ],
+    [
+      "n2",
+      "reads authored rules",
+      "n1",
+      "uses"
+    ],
+    [
+      "n2",
+      "notifies compatible receivers",
+      "n5",
+      "uses"
+    ]
+  ]
+}

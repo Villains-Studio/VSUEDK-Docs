@@ -1,6 +1,18 @@
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/rpg-save-bridge.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/rpg-save-bridge.json";
+
 # RPG Save Bridge
 
 RPG Save Bridge adds RPG-aware persistence to Inventory Save Bridge and supplies a separate adapter for the RPG stats layer. It is not a replacement for Save System or the runtime equipment and stat APIs.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites and setup
 
@@ -50,3 +62,7 @@ Use the inherited Inventory Save Bridge Blueprint registration and lifecycle eve
 - **FRPGSaveBridgeModule** is the engine-owned module entry point. User code selects adapters rather than instantiating or calling it.
 
 Example: persist base Stamina 100 and boots with +15. Reload and verify 100 before equipment contribution, 115 with boots, and 100 after unequip. Repeat with a copied save and a renamed modifier definition; check the resulting warning or missing bonus instead of assuming unchanged totals.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-rpg-save-bridge" />

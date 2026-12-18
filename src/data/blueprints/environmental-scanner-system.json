@@ -1,0 +1,68 @@
+{
+  "nodes": [],
+  "coverage": "One representative Blueprint function was extracted with Unreal Engine 5.7. The full scanning and cooldown graphs still require Editor verification.",
+  "actual": [
+    {
+      "kind": "extracted",
+      "caption": "BP_EnvironmentalScannerComponent \u00b7 StopScan. Five locally extracted source nodes show visual reset, tick shutdown and timer cleanup.",
+      "items": [
+        {
+          "id": "entry",
+          "name": "Function Entry",
+          "kind": "entry",
+          "role": "Starts StopScan."
+        },
+        {
+          "id": "radius",
+          "name": "Set Scalar Parameter Value",
+          "kind": "call",
+          "role": "Sets Radius to 0.0."
+        },
+        {
+          "id": "tick",
+          "name": "Set Component Tick Enabled",
+          "kind": "call",
+          "role": "Sets Enabled to false."
+        },
+        {
+          "id": "get",
+          "name": "Get ScanEnvTimer",
+          "kind": "variable",
+          "role": "Supplies the scan timer handle."
+        },
+        {
+          "id": "timer",
+          "name": "Clear and Invalidate Timer",
+          "kind": "call",
+          "role": "Clears and invalidates the scan timer using that handle."
+        }
+      ],
+      "edges": [
+        [
+          "entry",
+          "routes Then to Execute on",
+          "radius",
+          "wire"
+        ],
+        [
+          "radius",
+          "routes execution to",
+          "tick",
+          "wire"
+        ],
+        [
+          "tick",
+          "routes execution to",
+          "timer",
+          "wire"
+        ],
+        [
+          "get",
+          "passes ScanEnvTimer to Handle on",
+          "timer",
+          "wire"
+        ]
+      ]
+    }
+  ]
+}

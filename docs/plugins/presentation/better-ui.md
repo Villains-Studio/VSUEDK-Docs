@@ -2,7 +2,19 @@
 title: Better UI
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/better-ui.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/better-ui.json";
+
 Better UI provides menu management and widget switching helpers. Use its menu manager to coordinate top-level screens and its switch operation for pages within a screen.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Manage top-level menus
 
@@ -62,3 +74,7 @@ With **Show Plugin Content** enabled in the Content Browser, you can inspect bun
 **Blueprint wiring:** create the inventory menu and register it; build a two-page switch operation; call **Set Active Widget Index(0)**; connect request-left/right from the Local Player events subsystem to previous/next only while inventory is active. Connect request-back to the manager's explicit close while the menu is open. Toggle inventory closed, then back open and verify focus, the current selector and page contents. Use **Get Current Open Menu**, **Get Menu By Tag**, **Is Locked**, **Is Menu Open** and **Is Any Menu Open** to diagnose the manager separately from Slate input focus.
 
 **Native API:** use the BetterUI module dependency and the manager/widget/factory headers for the equivalent calls. Prefer the policy-aware **ToggleMenu** for normal input. Native **OpenMenu** and **CloseMenu** are lower-level methods and not a substitute for policy or owning-player checks. Route inputs and UI context on the owning client; widget visibility, focus and tab index are not network state.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-better-ui" />

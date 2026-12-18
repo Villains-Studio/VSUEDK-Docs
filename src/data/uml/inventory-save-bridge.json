@@ -1,0 +1,80 @@
+{
+  "kind": "class",
+  "caption": "The Saver delegates inventory persistence to a mapped inventory and item adapter.",
+  "items": [
+    {
+      "id": "saver",
+      "name": "Saver",
+      "kind": "Save System component",
+      "role": "Owns slot-facing behavior configuration."
+    },
+    {
+      "id": "beh",
+      "name": "UInventorySaveBehaviour",
+      "kind": "Behavior",
+      "role": "Resolves the inventory and invokes its save data."
+    },
+    {
+      "id": "base",
+      "name": "UInventoryBaseSaveData",
+      "kind": "Save data",
+      "role": "Aggregates mapped item snapshots."
+    },
+    {
+      "id": "item",
+      "name": "UItemBaseSaveData",
+      "kind": "Save data",
+      "role": "Records item identity, stack and equipment index."
+    },
+    {
+      "id": "grid",
+      "name": "UTetrisInventorySaveData",
+      "kind": "Save data",
+      "role": "Restores grid item placement."
+    },
+    {
+      "id": "griditem",
+      "name": "UTetrisItemSaveData",
+      "kind": "Save data",
+      "role": "Adds saved rotation and position."
+    }
+  ],
+  "edges": [
+    [
+      "saver",
+      "hosts behavior",
+      "beh",
+      "owns"
+    ],
+    [
+      "beh",
+      "invokes adapter",
+      "base",
+      "uses"
+    ],
+    [
+      "base",
+      "holds item records",
+      "item",
+      "owns"
+    ],
+    [
+      "grid",
+      "specializes inventory data",
+      "base",
+      "extends"
+    ],
+    [
+      "griditem",
+      "specializes item data",
+      "item",
+      "extends"
+    ],
+    [
+      "grid",
+      "reads placement",
+      "griditem",
+      "uses"
+    ]
+  ]
+}

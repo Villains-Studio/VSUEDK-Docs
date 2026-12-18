@@ -2,7 +2,19 @@
 title: Common Shaders
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/common-shaders.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/common-shaders.json";
+
 Common Shaders is a content-only plugin. Its descriptor exposes no native classes, modules, Blueprint function library, Developer Settings, or C++ functions. You use its assets through Unreal's normal material, post-process and Blueprint workflows.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up the plugin
 
@@ -38,3 +50,7 @@ There are no plugin-specific C++ modules to add to `Build.cs` and no native Blue
 - **No post-process effect:** Check material domain, a nonzero blend weight and whether the camera is inside a bounded volume. Disable competing volumes while testing.
 - **No visible boundary:** Check the selected graph's depth or stencil inputs and the test mesh's render flags.
 - **Editor works, package does not:** Reference your materials or instances from cooked content and verify using a packaged development build.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-common-shaders" />

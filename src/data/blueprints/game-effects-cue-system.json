@@ -1,0 +1,881 @@
+{
+  "nodes": [
+    {
+      "name": "Play",
+      "owner": "UGameEffectBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effect Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start one initialized effect, respecting its input delay."
+    },
+    {
+      "name": "Stop",
+      "owner": "UGameEffectBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effect Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Stop an effect through its output-delay path."
+    },
+    {
+      "name": "Pause",
+      "owner": "UGameEffectBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effect Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Pause the effect and clear its outstanding timer."
+    },
+    {
+      "name": "Finish Execute",
+      "owner": "UGameEffectBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effect Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Complete the current custom effect so the cue can advance."
+    },
+    {
+      "name": "Event Next Effect",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Advance the related or current cue to its next configured effect."
+    },
+    {
+      "name": "Get Instigator",
+      "owner": "UGameEffectBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Game Effect Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Read the actor that supplied context for this effect."
+    },
+    {
+      "name": "Get Payload",
+      "owner": "UGameEffectBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Game Effect Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Read the object supplied by the owning effect or widget instance."
+    },
+    {
+      "name": "Get Related Cue",
+      "owner": "UGameEffectBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Game Effect Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Game Effects Cue",
+          "object"
+        ]
+      ],
+      "note": "Read the cue that owns this effect."
+    },
+    {
+      "name": "Get Out Delay",
+      "owner": "UGameEffectBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Game Effect Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Inspect the configured delay for finish or stop."
+    },
+    {
+      "name": "Get In Delay",
+      "owner": "UGameEffectBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Game Effect Base",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Inspect the configured delay before playback."
+    },
+    {
+      "name": "Event On Init",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Prepare this custom step using the supplied cue context."
+    },
+    {
+      "name": "Event On Play",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Implement the custom playback work for this cue step."
+    },
+    {
+      "name": "Event On Stop",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Undo or clean up this step when stopped."
+    },
+    {
+      "name": "Event On Pause",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Handle this individual step being paused."
+    },
+    {
+      "name": "Event On Cue Start",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "React to sequence startup separately from this effect starting."
+    },
+    {
+      "name": "Event On Cue Stop",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "React to a sequence-wide stop."
+    },
+    {
+      "name": "Event On Cue Pause",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "React to the owning sequence being paused."
+    },
+    {
+      "name": "Event On Cue Resume",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "React to the owning sequence being resumed."
+    },
+    {
+      "name": "Event On Tick",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Delta Time",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Update an active custom effect on tick only when necessary."
+    },
+    {
+      "name": "Event On Finish",
+      "owner": "UGameEffectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Clean up this effect before the cue advances."
+    },
+    {
+      "name": "Create Game Effects Cue",
+      "owner": "UGameEffectsCueFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Instigator",
+          "Actor",
+          "object"
+        ],
+        [
+          "Game Effects Cue Data",
+          "Game Effects Cue Data",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Game Effects Cue",
+          "object"
+        ]
+      ],
+      "note": "Create a configured runtime cue; bind completion before starting."
+    },
+    {
+      "name": "Start Game Effects Cue",
+      "owner": "UGameEffectsCueFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Instigator",
+          "Actor",
+          "object"
+        ],
+        [
+          "Game Effects Cue Data",
+          "Game Effects Cue Data",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Game Effects Cue",
+          "object"
+        ]
+      ],
+      "note": "Create and start a cue when no pre-start binding is required."
+    },
+    {
+      "name": "Start Cue",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ],
+        [
+          "Skip If Playing",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start the selected entry on an initialized cue."
+    },
+    {
+      "name": "Start Cue At Index",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ],
+        [
+          "Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Skip If Playing",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start a cue at a specific zero-based effect position."
+    },
+    {
+      "name": "Stop Cue",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Stop current work and invoke the cue’s finish path."
+    },
+    {
+      "name": "Pause Cue",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Pause the current effect and notify the full cue."
+    },
+    {
+      "name": "Resume Cue",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Resume the sequence by advancing to the next step in this revision."
+    },
+    {
+      "name": "Next Effect",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Advance the related or current cue to its next configured effect."
+    },
+    {
+      "name": "Previous Effect",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Move the playing cue to the previous effect."
+    },
+    {
+      "name": "Is Playing",
+      "owner": "UGameEffectsCue",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check whether the cue is currently marked as playing."
+    },
+    {
+      "name": "Bind Event to On Cue Started",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for cue started."
+    },
+    {
+      "name": "Bind Event to On Cue Stopped",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for cue stopped."
+    },
+    {
+      "name": "Bind Event to On Cue Paused",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for cue paused."
+    },
+    {
+      "name": "Bind Event to On Cue Resumed",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for cue resumed."
+    },
+    {
+      "name": "Bind Event to On Cue Finished",
+      "owner": "UGameEffectsCue",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Game Effects Cue",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for cue finished."
+    }
+  ],
+  "flow": {
+    "title": "Create and play one cue",
+    "caption": "Create the instance, bind any game-specific completion listener before it starts, and then invoke the target instance.",
+    "nodes": [
+      {
+        "name": "Create Game Effects Cue",
+        "owner": "UGameEffectsCueFactory",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Instigator",
+            "Actor",
+            "object"
+          ],
+          [
+            "Game Effects Cue Data",
+            "Game Effects Cue Data",
+            "object"
+          ],
+          [
+            "Payload",
+            "Object",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "Game Effects Cue",
+            "object"
+          ]
+        ],
+        "note": "Create a configured runtime cue; bind completion before starting."
+      },
+      {
+        "name": "Start Cue",
+        "owner": "UGameEffectsCue",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Game Effects Cue",
+            "object"
+          ],
+          [
+            "Skip If Playing",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Start the selected entry on an initialized cue.",
+        "link": "Use the created cue as Target, if valid"
+      }
+    ]
+  },
+  "coverage": "Native Blueprint declarations are shown with simplified type labels; target wiring and advanced pins depend on graph context. Bundled Widget Blueprint internals are not inferred."
+}

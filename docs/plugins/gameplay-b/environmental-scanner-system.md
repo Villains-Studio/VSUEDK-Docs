@@ -2,9 +2,21 @@
 title: Environmental Scanner System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/environmental-scanner-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/environmental-scanner-system.json";
+
 # Environmental Scanner System
 
 Integrate the bundled Blueprint scanner effect and its material parameters in a map.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -46,3 +58,7 @@ The native module does not expose a documented gameplay scanner API in this base
 ## Blueprint: compare two test actors
 
 Place two separate Blueprint actors with the component in a neutral test map. Trigger only one via the component's verified graph entry and check which surfaces react; then trigger both to see how shared material parameters affect simultaneity. Compare in-editor and packaged behavior when assets are referenced only through your project copy. This guide verifies the bundle inventory, not Blueprint event or material parameter names; no authored defaults or behaviors are assumed where the binary assets were not inspected in Unreal.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-environmental-scanner-system" />

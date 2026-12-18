@@ -1,0 +1,953 @@
+{
+  "nodes": [
+    {
+      "name": "Achieve Task",
+      "owner": "UTaskAchiever",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to achieve task in the active gameplay context."
+    },
+    {
+      "name": "Get Task Type",
+      "owner": "UTaskData",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "TaskType",
+          "value"
+        ]
+      ],
+      "note": "Read task type from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Any Quest Completed",
+      "owner": "UQuestManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest",
+          "QuestBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for any quest completed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Any Task Achieved",
+      "owner": "UQuestManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest",
+          "QuestBase",
+          "object"
+        ],
+        [
+          "Task",
+          "TaskBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for any task achieved; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Quest Tracked",
+      "owner": "UQuestManager",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest",
+          "QuestBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for quest tracked; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Init",
+      "owner": "UQuestManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to init in the active gameplay context."
+    },
+    {
+      "name": "Track Quest",
+      "owner": "UQuestManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to track quest in the active gameplay context."
+    },
+    {
+      "name": "Achieve Task In Active Quests",
+      "owner": "UQuestManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Task Data Key",
+          "TaskData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to achieve task in active quests in the active gameplay context."
+    },
+    {
+      "name": "Achieve Task In Quest",
+      "owner": "UQuestManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ],
+        [
+          "Task Data Key",
+          "TaskData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Report one occurrence for the exact quest and task assets. Check active state first if your gameplay requires it."
+    },
+    {
+      "name": "Add To Active Quests",
+      "owner": "UQuestManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to add to active quests in the active gameplay context."
+    },
+    {
+      "name": "Add To Inactive Quests",
+      "owner": "UQuestManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to add to inactive quests in the active gameplay context."
+    },
+    {
+      "name": "Add To Completed Quests",
+      "owner": "UQuestManager",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ],
+        [
+          "Achieve All Tasks",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to add to completed quests in the active gameplay context."
+    },
+    {
+      "name": "Is In Completed Quests List",
+      "owner": "UQuestManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether in completed quests list permits the next step."
+    },
+    {
+      "name": "Is In Active Quests List",
+      "owner": "UQuestManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check the exact quest asset against the active list before forwarding a gameplay event."
+    },
+    {
+      "name": "Is In Inactive Quests List",
+      "owner": "UQuestManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether in inactive quests list permits the next step."
+    },
+    {
+      "name": "Is Task Achieved",
+      "owner": "UQuestManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ],
+        [
+          "Task Data Key",
+          "TaskData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check achievement for the exact quest and task assets; a counter may have advanced without completing."
+    },
+    {
+      "name": "Get Quest",
+      "owner": "UQuestManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "QuestBase",
+          "object"
+        ]
+      ],
+      "note": "Read quest from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Quests By Filter",
+      "owner": "UQuestManager",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Quest Filter Data",
+          "QuestFilterData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Array<QuestBase>",
+          "object"
+        ]
+      ],
+      "note": "Read quests by filter from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Log All Quests",
+      "owner": "UQuestManager",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to log all quests in the active gameplay context."
+    },
+    {
+      "name": "On Quest Completed",
+      "owner": "UQuestBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for quest completed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Achieve Quest Task",
+      "owner": "UQuestBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Task Data Key",
+          "TaskData",
+          "object"
+        ],
+        [
+          "Fully Achieve",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to achieve quest task in the active gameplay context."
+    },
+    {
+      "name": "Achieve All Tasks",
+      "owner": "UQuestBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Fully Achieve",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to achieve all tasks in the active gameplay context."
+    },
+    {
+      "name": "Is Task Achieved",
+      "owner": "UQuestBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Task Data Key",
+          "TaskData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether task achieved permits the next step."
+    },
+    {
+      "name": "Get Task",
+      "owner": "UQuestBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Task Data Key",
+          "TaskData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "TaskBase",
+          "object"
+        ]
+      ],
+      "note": "Read task from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Task By F Name",
+      "owner": "UQuestBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Task Name",
+          "Name",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "TaskBase",
+          "object"
+        ]
+      ],
+      "note": "Read task by f name from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Quest Status",
+      "owner": "UQuestBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "QuestStatus",
+          "value"
+        ]
+      ],
+      "note": "Read quest status from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Quest Type",
+      "owner": "UQuestBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "QuestType",
+          "value"
+        ]
+      ],
+      "note": "Read quest type from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Reset Quest",
+      "owner": "UQuestBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to reset quest in the active gameplay context."
+    },
+    {
+      "name": "Get Current Task Index",
+      "owner": "UQuestSequencial",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read current task index from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Task Index",
+      "owner": "UQuestSequencial",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Task Data Key",
+          "TaskData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read task index from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Progress Updated",
+      "owner": "UCountTask",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Current Count",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for progress updated; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Current Count",
+      "owner": "UCountTask",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read current count from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Task Achieved",
+      "owner": "UTaskBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for task achieved; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Achieve Task",
+      "owner": "UTaskBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Fully Achieve",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to achieve task in the active gameplay context."
+    },
+    {
+      "name": "Reset Task",
+      "owner": "UTaskBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to reset task in the active gameplay context."
+    },
+    {
+      "name": "Get Quest Manager",
+      "owner": "UQSUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "QuestManager",
+          "object"
+        ]
+      ],
+      "note": "Read quest manager from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Activate And Track Quest",
+      "owner": "UQSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to activate and track quest in the active gameplay context."
+    },
+    {
+      "name": "Achieve Task",
+      "owner": "UQSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Task Data Key",
+          "TaskData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to achieve task in the active gameplay context."
+    },
+    {
+      "name": "Activate Quest",
+      "owner": "UQSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to activate quest in the active gameplay context."
+    },
+    {
+      "name": "Deactivate Quest",
+      "owner": "UQSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to deactivate quest in the active gameplay context."
+    },
+    {
+      "name": "Complete Quest Now",
+      "owner": "UQSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to complete quest now in the active gameplay context."
+    },
+    {
+      "name": "Track Quest",
+      "owner": "UQSUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Quest Data Key",
+          "QuestData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to track quest in the active gameplay context."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides.",
+  "flow": {
+    "title": "Advance an active quest",
+    "caption": "The pickup is project-specific. Feed its already-validated event to the manager, then repaint from manager state rather than counting notifications.",
+    "nodes": [
+      {
+        "name": "Is In Active Quests List",
+        "owner": "UQuestManager",
+        "kind": "pure",
+        "inputs": [
+          [
+            "Quest Data Key",
+            "QuestData",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Check the exact quest asset against the active list before forwarding a gameplay event.",
+        "link": "When true, report the exact quest and task definitions."
+      },
+      {
+        "name": "Achieve Task In Quest",
+        "owner": "UQuestManager",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "Execution",
+            "exec"
+          ],
+          [
+            "Quest Data Key",
+            "QuestData",
+            "object"
+          ],
+          [
+            "Task Data Key",
+            "TaskData",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Execution",
+            "exec"
+          ]
+        ],
+        "note": "Report one occurrence for the exact quest and task assets. Check active state first if your gameplay requires it.",
+        "link": "Read resulting state from the same manager."
+      },
+      {
+        "name": "Is Task Achieved",
+        "owner": "UQuestManager",
+        "kind": "pure",
+        "inputs": [
+          [
+            "Quest Data Key",
+            "QuestData",
+            "object"
+          ],
+          [
+            "Task Data Key",
+            "TaskData",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Check achievement for the exact quest and task assets; a counter may have advanced without completing."
+      }
+    ]
+  }
+}

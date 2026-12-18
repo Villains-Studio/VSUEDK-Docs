@@ -1,0 +1,1 @@
+{"nodes":[],"coverage":"No new Blueprint nodes are declared here. Inventory adapters inherit the Inventory Save Bridge hooks; the dedicated stats adapter is called through the project save behavior in C++."}

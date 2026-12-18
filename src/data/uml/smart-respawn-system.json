@@ -1,0 +1,86 @@
+{
+  "kind": "class",
+  "caption": "The subsystem stores checkpoint records and coordinates selection, persistence, streamed readiness and respawn behavior.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "USmartRespawn",
+      "kind": "component",
+      "role": "Checkpoint marker and registration entry point"
+    },
+    {
+      "id": "n1",
+      "name": "USmartRespawnSubsystem",
+      "kind": "subsystem",
+      "role": "Owns register and respawn requests"
+    },
+    {
+      "id": "n2",
+      "name": "FSmartRespawnRegister",
+      "kind": "record",
+      "role": "Stored checkpoint entries"
+    },
+    {
+      "id": "n3",
+      "name": "USmartRespawnSelectorBase",
+      "kind": "strategy",
+      "role": "Selects among eligible entries"
+    },
+    {
+      "id": "n4",
+      "name": "USmartRespawnRegisterSaverBase",
+      "kind": "strategy",
+      "role": "Saves and restores register"
+    },
+    {
+      "id": "n5",
+      "name": "ARespawnStreamingSource",
+      "kind": "actor",
+      "role": "Waits for relevant streamed readiness"
+    },
+    {
+      "id": "n6",
+      "name": "USmartRespawnBehaviour",
+      "kind": "strategy",
+      "role": "Applies an accepted snapshot"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "registers marker context",
+      "n1",
+      "uses"
+    ],
+    [
+      "n1",
+      "stores checkpoints",
+      "n2",
+      "owns"
+    ],
+    [
+      "n1",
+      "creates selector",
+      "n3",
+      "uses"
+    ],
+    [
+      "n1",
+      "creates saver",
+      "n4",
+      "owns"
+    ],
+    [
+      "n1",
+      "spawns streaming helper",
+      "n5",
+      "uses"
+    ],
+    [
+      "n1",
+      "creates respawn behavior",
+      "n6",
+      "uses"
+    ]
+  ]
+}

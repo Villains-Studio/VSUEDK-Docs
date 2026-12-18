@@ -2,9 +2,21 @@
 title: Quest System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/quest-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/quest-system.json";
+
 # Quest System
 
 Build a quest log from quest and task assets, then notify the manager when the player completes a gameplay event.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -69,3 +81,7 @@ if (QuestManager && QuestManager->IsInActiveQuestsList(ArchiveQuest))
 ```
 
 Include the quest manager header from the `QuestSystem` module. The method is void, so verify outcome with runtime task/count queries and delegates. In native code, `GetQuestByFName` looks up the authored object's name rather than the translated label; asset-reference lookup is more robust when renaming assets. If testing a new quest catalog, `ResetQuestLog` restores authored initial state; do not call it to hide a stale journal widget, because it discards current progress.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-quest-system" />

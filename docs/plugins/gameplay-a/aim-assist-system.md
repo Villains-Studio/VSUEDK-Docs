@@ -2,9 +2,21 @@
 title: Aim Assist System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/aim-assist-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/aim-assist-system.json";
+
 # Aim Assist System
 
 A locally controlled game-camera aid that finds eligible virtual gameplay targets. Camera adjustment does not determine game hit results.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -46,3 +58,7 @@ Call **Enable Aim Assist** only after the local player controller/camera is read
 ## C++ usage and verification
 
 Add the `AimAssistSystem` runtime module as a dependency for native callers. Use the same enable/disable component methods rather than writing to the Player Controller rotation from two systems on the same frame. Check for local control in your caller. In an illustrative virtual training map, align the view with one dummy, then introduce another slightly off-axis and a wall. Verify candidate acquisition, block, loss and curve release separately. Because the implementation uses camera manager index zero, do not claim split-screen routing without proving it or adapting the integration.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-aim-assist-system" />

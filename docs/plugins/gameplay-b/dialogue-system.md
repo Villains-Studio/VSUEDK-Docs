@@ -2,9 +2,21 @@
 title: Dialogue System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/dialogue-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/dialogue-system.json";
+
 # Dialogue System
 
 Author conversation content with Blueprint assets and UI rather than a C++ conversation API.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -67,3 +79,7 @@ The asset property names above are corroborated by the editor importer. Native s
 **`FDialogueSystemModule`** is the native module entry point. Its startup/shutdown do not initialize a gameplay service, and there is no native C++ dialogue class to call from this module. Bind your game's C++ to a project Blueprint/API boundary you own if you need typed activation or replicated effects. Keep player choices and reward effects authoritative where required; this plugin's content is not proof of multiplayer support.
 
 **`EUW_DialogueDownloader`** is a bundled editor utility widget, separate from gameplay. The Python import helper takes a sheet link, selected dialogue sheet name, content destination, and the five asset classes (container, interlocutor, single node, choice node, choice). The tool creates interlocutor definitions, then creates dialogue node assets before linking references. Validate the sheet shape and assets on an empty test destination first: linking fails if the start or target assets cannot be found, and a partially populated folder is not proof all links succeeded. Inspect **Starter Node**, ordinary links and each choice target in the Editor after import, then run both branches. Keep external account configuration internal and do not package it with game assets.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-dialogue-system" />

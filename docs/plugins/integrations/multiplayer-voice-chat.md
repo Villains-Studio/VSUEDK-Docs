@@ -1,8 +1,20 @@
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/multiplayer-voice-chat.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/multiplayer-voice-chat.json";
+
 import BlueprintGraph from "@site/src/components/BlueprintGraph";
 
 # Multiplayer Voice Chat
 
 Multiplayer Voice Chat uses Vivox for session-scoped voice. Its Blueprint helpers let your UI request joins, connect audio, query connection state and choose how a client transmits. The bundled Vivox SDK is described in the [Vivox Core reference](./vivox-core.md).
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites and setup
 
@@ -148,3 +160,7 @@ Start with both players near each other; speak in both directions. Move one play
 - **Positional join fails:** verify the token service targets the exact channel identifier produced for the positional channel, including its 3D properties. Diagnose by result/status and do not log bearer tokens or signing material.
 - **Joined but proximity is wrong:** confirm only the relevant local voice source contributes position, both actors share the same coordinate basis, and the selected audio route is the positional channel. Verify near/far/return behavior with two clients after every positional change. A pass in Echo does not validate attenuation or panning.
 - **Speech stops after leaving or travelling:** check session teardown behavior and whether your new level or possession reattaches the intended position source. Rejoin explicitly if your game does not use automatic join.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-multiplayer-voice-chat" />

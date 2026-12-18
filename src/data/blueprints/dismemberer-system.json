@@ -1,0 +1,1140 @@
+{
+  "nodes": [
+    {
+      "name": "Override: Spawn Limb Actor",
+      "owner": "UDismemberLimbOperation",
+      "kind": "call",
+      "inputs": [
+        [
+          "Dismembered Limb Class",
+          "Dismembered Limb Class",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Dismembered Limb",
+          "object"
+        ]
+      ],
+      "note": "Override in the selected spawn operation if you provide a compatible pooled limb actor. Implement it as an override function rather than a red event node."
+    },
+    {
+      "name": "Set Life Span Duration",
+      "owner": "ADismemberedLimb",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismembered Limb",
+          "object"
+        ],
+        [
+          "Duration",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Set the detached actor’s expiration duration."
+    },
+    {
+      "name": "Get Life Span Duration",
+      "owner": "ADismemberedLimb",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Dismembered Limb",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read the detached actor’s configured lifetime."
+    },
+    {
+      "name": "Get Limb Bone Names",
+      "owner": "ADismemberedLimb",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Dismembered Limb",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Name Array",
+          "value"
+        ]
+      ],
+      "note": "Inspect the bones used by the spawned limb."
+    },
+    {
+      "name": "Get Dismemberer",
+      "owner": "ADismemberedLimb",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Dismembered Limb",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Dismemberer",
+          "object"
+        ]
+      ],
+      "note": "Read the component that owns this detached limb."
+    },
+    {
+      "name": "Get Limb Data",
+      "owner": "ADismemberedLimb",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Dismembered Limb",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Dismemberable Limb Data",
+          "value"
+        ]
+      ],
+      "note": "Read the definition for this spawned limb."
+    },
+    {
+      "name": "Dispose",
+      "owner": "ADismemberedLimb",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismembered Limb",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Request the detached actor’s disposal behavior."
+    },
+    {
+      "name": "Start Life Span Timer",
+      "owner": "ADismemberedLimb",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismembered Limb",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Start lifetime expiration for this detached actor."
+    },
+    {
+      "name": "Stop Life Span Timer",
+      "owner": "ADismemberedLimb",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismembered Limb",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Cancel the detached actor’s active expiration timer."
+    },
+    {
+      "name": "Event On Init",
+      "owner": "ADismemberedLimb",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "In Limb Data",
+          "Dismemberable Limb Data",
+          "value"
+        ],
+        [
+          "In Dismemberer",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Impulse",
+          "Vector",
+          "value"
+        ],
+        [
+          "Life Span",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Customize a limb instance after source and limb data arrive."
+    },
+    {
+      "name": "Event On Any Damage",
+      "owner": "ADismemberedLimb",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Damaged Actor",
+          "Actor",
+          "object"
+        ],
+        [
+          "Damage",
+          "Float",
+          "value"
+        ],
+        [
+          "Damage Type",
+          "Damage Type",
+          "object"
+        ],
+        [
+          "Instigated By",
+          "Controller",
+          "object"
+        ],
+        [
+          "Damage Causer",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Add optional visual response to generic damage on the detached actor."
+    },
+    {
+      "name": "Event On Point Damage",
+      "owner": "ADismemberedLimb",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Damaged Actor",
+          "Actor",
+          "object"
+        ],
+        [
+          "Damage",
+          "Float",
+          "value"
+        ],
+        [
+          "Instigated By",
+          "Controller",
+          "object"
+        ],
+        [
+          "Hit Location",
+          "Vector",
+          "value"
+        ],
+        [
+          "F Hit Component",
+          "Primitive Component",
+          "object"
+        ],
+        [
+          "Bone Name",
+          "Name",
+          "value"
+        ],
+        [
+          "Shot From Direction",
+          "Vector",
+          "value"
+        ],
+        [
+          "Damage Type",
+          "Damage Type",
+          "object"
+        ],
+        [
+          "Damage Causer",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "React to point damage on the detached actor, not the owning skeletal actor."
+    },
+    {
+      "name": "Event On Radial Damage",
+      "owner": "ADismemberedLimb",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Damaged Actor",
+          "Actor",
+          "object"
+        ],
+        [
+          "Damage",
+          "Float",
+          "value"
+        ],
+        [
+          "Damage Type",
+          "Damage Type",
+          "object"
+        ],
+        [
+          "Origin",
+          "Vector",
+          "value"
+        ],
+        [
+          "Hit Info",
+          "Hit Result",
+          "value"
+        ],
+        [
+          "Instigated By",
+          "Controller",
+          "object"
+        ],
+        [
+          "Damage Causer",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "React to radial damage on the detached actor."
+    },
+    {
+      "name": "Event Dispose",
+      "owner": "ADismemberedLimb",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Override detached actor disposal, for example to return it to your project pool."
+    },
+    {
+      "name": "Init",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "In Skeletal Mesh Component",
+          "Skeletal Mesh Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind the actor’s source Skeletal Mesh Component before state operations."
+    },
+    {
+      "name": "Reconstruct Limb",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Limb Root Bone Name",
+          "Name",
+          "value"
+        ],
+        [
+          "Stop Blood Spill",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Destroy Spawned Limb",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Restore a configured root; optionally stop effects and dispose of the spawned part."
+    },
+    {
+      "name": "Reconstruct Limbs",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Bone Names",
+          "Name Array",
+          "value"
+        ],
+        [
+          "Stop Blood Spill",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Destroy Spawned Limb",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Restore a supplied list of configured roots."
+    },
+    {
+      "name": "Reconstruct All Limbs",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Stop Blood Spill",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Destroy Spawned Limb",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Restore all tracked parts before reusing a skeletal actor."
+    },
+    {
+      "name": "Dismember Limb",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Bone Name",
+          "Name",
+          "value"
+        ],
+        [
+          "Impulse",
+          "Vector",
+          "value"
+        ],
+        [
+          "Damage",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Detach the configured bone on an initialized component."
+    },
+    {
+      "name": "Dismember Limbs",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Bone Names",
+          "Name Array",
+          "value"
+        ],
+        [
+          "Impulse",
+          "Vector",
+          "value"
+        ],
+        [
+          "Damage",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Process the supplied configured bones with the same impulse and damage input."
+    },
+    {
+      "name": "Dismember Random Limbs",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Limbs Count",
+          "Integer",
+          "value"
+        ],
+        [
+          "Impulse",
+          "Vector",
+          "value"
+        ],
+        [
+          "Damage",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Sample available configured parts up to the requested count."
+    },
+    {
+      "name": "Dismember All Limbs",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Impulse",
+          "Vector",
+          "value"
+        ],
+        [
+          "Damage",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Process the full set of configured parts."
+    },
+    {
+      "name": "Stop Blood Spill",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Spill Bone Name",
+          "Name",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Stop the tracked visual effect for this bone without restoring its mesh."
+    },
+    {
+      "name": "Stop Blood Spills",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Spill Bone Names",
+          "Name Array",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Stop tracked effects for multiple requested bones."
+    },
+    {
+      "name": "Stop All Blood Spills",
+      "owner": "UDismemberer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Stop all tracked spill effects without reconstructing the mesh."
+    },
+    {
+      "name": "Is Limb Dismembered",
+      "owner": "UDismemberer",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Bone Name",
+          "Name",
+          "value"
+        ],
+        [
+          "Check Only Root Bone",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check all affected bones or just the tracked configured roots."
+    },
+    {
+      "name": "Is Limb Dismemberable",
+      "owner": "UDismemberer",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ],
+        [
+          "Bone Name",
+          "Name",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check whether the bone is configured for this skeletal actor."
+    },
+    {
+      "name": "Get Dismembered Bones Names",
+      "owner": "UDismemberer",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Name Array",
+          "value"
+        ]
+      ],
+      "note": "Inspect affected bone names, including descendants."
+    },
+    {
+      "name": "Get Dismembered Root Bones Names",
+      "owner": "UDismemberer",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Name Array",
+          "value"
+        ]
+      ],
+      "note": "Inspect tracked configured root names."
+    },
+    {
+      "name": "Get Dismembered Limbs",
+      "owner": "UDismemberer",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Dismemberer",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Dismembered Limb Array",
+          "value"
+        ]
+      ],
+      "note": "Read spawned detached-actor references separately from bone state."
+    },
+    {
+      "name": "Event On Init",
+      "owner": "ABloodDecal",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Initialize visuals on a newly activated pooled decal."
+    },
+    {
+      "name": "Event On Decal Life Time Process",
+      "owner": "ABloodDecal",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Timer",
+          "Float",
+          "value"
+        ],
+        [
+          "In Duration",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Customize visual behavior while this pooled decal is active."
+    },
+    {
+      "name": "Event On Decal Fade In",
+      "owner": "ABloodDecal",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Timer",
+          "Float",
+          "value"
+        ],
+        [
+          "In Fade In Time",
+          "Float",
+          "value"
+        ],
+        [
+          "In Duration",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Customize the beginning of the pooled decal’s fade."
+    },
+    {
+      "name": "Event On Decal Fade Out",
+      "owner": "ABloodDecal",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Timer",
+          "Float",
+          "value"
+        ],
+        [
+          "In Fade Out Time",
+          "Float",
+          "value"
+        ],
+        [
+          "In Duration",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Customize the end of the pooled decal’s fade."
+    }
+  ],
+  "flow": {
+    "title": "Detach and reset a training robot",
+    "caption": "Call detach and reconstruct from separate authored events during a training interaction. The state query can be used to guard the detach request.",
+    "nodes": [
+      {
+        "name": "Init",
+        "owner": "UDismemberer",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Dismemberer",
+            "object"
+          ],
+          [
+            "In Skeletal Mesh Component",
+            "Skeletal Mesh Component",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Bind the actor’s source Skeletal Mesh Component before state operations."
+      },
+      {
+        "name": "Is Limb Dismemberable",
+        "owner": "UDismemberer",
+        "kind": "pure",
+        "inputs": [
+          [
+            "Target",
+            "Dismemberer",
+            "object"
+          ],
+          [
+            "Bone Name",
+            "Name",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Check whether the bone is configured for this skeletal actor.",
+        "link": "Later, supply the configured bone name"
+      },
+      {
+        "name": "Dismember Limb",
+        "owner": "UDismemberer",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Dismemberer",
+            "object"
+          ],
+          [
+            "Bone Name",
+            "Name",
+            "value"
+          ],
+          [
+            "Impulse",
+            "Vector",
+            "value"
+          ],
+          [
+            "Damage",
+            "Float",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Detach the configured bone on an initialized component.",
+        "link": "If the configured bone is supported"
+      },
+      {
+        "name": "Reconstruct All Limbs",
+        "owner": "UDismemberer",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Dismemberer",
+            "object"
+          ],
+          [
+            "Stop Blood Spill",
+            "Boolean",
+            "bool"
+          ],
+          [
+            "Destroy Spawned Limb",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Restore all tracked parts before reusing a skeletal actor.",
+        "link": "On the prop’s separate reset event"
+      }
+    ]
+  },
+  "coverage": "Native Blueprint declarations are shown with simplified type labels; target wiring and advanced pins depend on graph context. Bundled Widget Blueprint internals are not inferred. Factory/particle-pool internals not marked Blueprint callable are not shown."
+}

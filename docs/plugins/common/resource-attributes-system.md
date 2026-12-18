@@ -2,9 +2,21 @@
 title: Resource Attributes System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/resource-attributes-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/resource-attributes-system.json";
+
 # Resource Attributes System
 
 Use a **Resource Attributes Manager** component to host named, bounded resources such as stamina or battery charge. A resource data asset defines its defaults and optional regeneration or decrease behavior. Each runtime attribute holds its current state.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Configure a resource
 
@@ -77,3 +89,7 @@ A successful tag lookup does not imply a changed value: a clamped edit can land 
 - **Observe:** Listen for value, amount/direction, bounds reached or changed, and regen/decrease start/stop events as appropriate. Verify that late joiners see a valid object and snapshot before expecting incremental events; test with an independent host and client rather than calling a client-side mutator and considering it replicated.
 
 The numerical behavior and API were checked in source. Neither the example Blueprint nor the multiplayer HUD was run in Unreal.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-resource-attributes-system" />

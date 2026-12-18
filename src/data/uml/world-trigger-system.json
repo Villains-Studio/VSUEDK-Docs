@@ -1,0 +1,74 @@
+{
+  "kind": "class",
+  "caption": "A container hosts configured trigger rules. Conditions determine eligibility; actions run in the corresponding enter or exit path.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "AWorldTriggerContainer",
+      "kind": "actor",
+      "role": "Hosts world trigger configuration"
+    },
+    {
+      "id": "n1",
+      "name": "UWorldTrigger",
+      "kind": "runtime",
+      "role": "Coordinates conditions and scheduled actions"
+    },
+    {
+      "id": "n2",
+      "name": "UTriggerCondition",
+      "kind": "strategy",
+      "role": "Context-specific predicate"
+    },
+    {
+      "id": "n3",
+      "name": "UBlueprintTriggerCondition",
+      "kind": "strategy",
+      "role": "Blueprint condition authoring base"
+    },
+    {
+      "id": "n4",
+      "name": "UTriggerAction",
+      "kind": "strategy",
+      "role": "Context-specific effect"
+    },
+    {
+      "id": "n5",
+      "name": "UBlueprintTriggerAction",
+      "kind": "strategy",
+      "role": "Blueprint action authoring base"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "hosts trigger configuration",
+      "n1",
+      "owns"
+    ],
+    [
+      "n1",
+      "evaluates configured conditions",
+      "n2",
+      "owns"
+    ],
+    [
+      "n1",
+      "runs configured actions",
+      "n4",
+      "owns"
+    ],
+    [
+      "n3",
+      "Blueprint authoring variant",
+      "n2",
+      "extends"
+    ],
+    [
+      "n5",
+      "Blueprint authoring variant",
+      "n4",
+      "extends"
+    ]
+  ]
+}

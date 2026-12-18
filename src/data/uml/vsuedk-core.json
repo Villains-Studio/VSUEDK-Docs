@@ -1,0 +1,62 @@
+{
+  "kind": "class",
+  "caption": "Native module dependencies only. The shipped Blueprint assets are not wired into this diagram because their graphs were not inspected.",
+  "items": [
+    {
+      "id": "plugin",
+      "name": "VSUEDKCore",
+      "kind": "Unreal plugin",
+      "role": "Contains the runtime module and bundled Unreal assets."
+    },
+    {
+      "id": "module",
+      "name": "FVSUEDKCoreModule",
+      "kind": "Runtime module",
+      "role": "Unreal loading entry point, without gameplay initialization."
+    },
+    {
+      "id": "native",
+      "name": "VSDKCore",
+      "kind": "External UBT module",
+      "role": "Exposes SDK headers and links the Win64 native library."
+    },
+    {
+      "id": "dll",
+      "name": "VSDK.dll",
+      "kind": "Win64 native library",
+      "role": "Delay-loaded library staged by the external module rules."
+    },
+    {
+      "id": "python",
+      "name": "PythonScriptPlugin",
+      "kind": "Unreal plugin",
+      "role": "Enabled by the VSUEDKCore descriptor."
+    }
+  ],
+  "edges": [
+    [
+      "plugin",
+      "contains",
+      "module",
+      "owns"
+    ],
+    [
+      "plugin",
+      "enables",
+      "python",
+      "dependency"
+    ],
+    [
+      "module",
+      "depends on",
+      "native",
+      "dependency"
+    ],
+    [
+      "native",
+      "links and stages",
+      "dll",
+      "dependency"
+    ]
+  ]
+}

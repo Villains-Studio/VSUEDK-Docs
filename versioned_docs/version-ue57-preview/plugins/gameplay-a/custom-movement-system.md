@@ -2,9 +2,21 @@
 title: Custom Movement System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/custom-movement-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/custom-movement-system.json";
+
 # Custom Movement System
 
 Extends character movement for wall running, rail grinding and coyote jumping. A regular character does not automatically use these modes.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -84,3 +96,7 @@ bool TryStartTrainingRail(ACharacter* Character, USplineComponent* RailSpline)
 ```
 
 The example is a call adapter, not an RPC. Call it in the appropriate authoritative/predicted flow for your project and validate movement, correction and animation independently in a two-client test.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-custom-movement-system" />

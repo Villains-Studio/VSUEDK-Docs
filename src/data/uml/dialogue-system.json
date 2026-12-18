@@ -1,0 +1,86 @@
+{
+  "kind": "asset",
+  "caption": "Editor-authored references corroborated by the importer. Runtime Blueprint event wiring is not represented.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "BP_DSContainer",
+      "kind": "asset",
+      "role": "References the opening node"
+    },
+    {
+      "id": "n1",
+      "name": "BP_DSNode",
+      "kind": "asset",
+      "role": "Base authored line"
+    },
+    {
+      "id": "n2",
+      "name": "BP_DSSingleNode",
+      "kind": "asset",
+      "role": "Linear node with a next node"
+    },
+    {
+      "id": "n3",
+      "name": "BP_DSChoiceNode",
+      "kind": "asset",
+      "role": "Selection node with choice entries"
+    },
+    {
+      "id": "n4",
+      "name": "BP_DSChoice",
+      "kind": "asset",
+      "role": "Choice label and destination"
+    },
+    {
+      "id": "n5",
+      "name": "BP_DSInterlocutor",
+      "kind": "asset",
+      "role": "Speaker identity and portrait"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "starter node",
+      "n1",
+      "association"
+    ],
+    [
+      "n2",
+      "node specialization",
+      "n1",
+      "extends"
+    ],
+    [
+      "n3",
+      "node specialization",
+      "n1",
+      "extends"
+    ],
+    [
+      "n3",
+      "choices",
+      "n4",
+      "association"
+    ],
+    [
+      "n1",
+      "interlocutor",
+      "n5",
+      "association"
+    ],
+    [
+      "n2",
+      "next node",
+      "n1",
+      "association"
+    ],
+    [
+      "n4",
+      "next node",
+      "n1",
+      "association"
+    ]
+  ]
+}

@@ -2,9 +2,21 @@
 title: Sequences Manager System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/sequences-manager-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/sequences-manager-system.json";
+
 # Sequences Manager System
 
 Play a Level Sequence through a shared subsystem and configure how local players can skip it.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -42,3 +54,7 @@ Test normal completion, a short hold released early, and a full hold. Verify any
 ## Blueprint and native playback
 
 Provide a valid Level Sequence and explicit Movie Scene playback settings to the plugin's sequence handler. Verify successful return before reading or storing the output Level Sequence Actor. In C++, `PlaySequence(Sequence, PlaybackSettings, OutSequenceActor)` returns a boolean. Keep any gameplay transition that consumes the sequence state idempotent and distinguish a successful hold-based **On Sequence Skipped** from a normal stop. Example: after a briefing sequence, restore movement the same way after normal finish or full skip, while releasing the skip key early leaves playback active. If the skip widget is missing, verify your configured data and controller context before altering key timing.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-sequences-manager-system" />

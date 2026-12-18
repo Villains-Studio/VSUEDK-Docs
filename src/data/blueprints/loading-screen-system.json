@@ -1,0 +1,80 @@
+{
+  "nodes": [
+    {
+      "name": "Setup Loading Screen",
+      "owner": "ULoadingScreenUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Loading Screen Data",
+          "Loading Screen Data",
+          "object"
+        ],
+        [
+          "Auto Reset To Default",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Install attributes from this data asset; it does not initiate a map load."
+    },
+    {
+      "name": "Reset To Default Loading Screen",
+      "owner": "ULoadingScreenUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Reapply the configured project default screen."
+    },
+    {
+      "name": "Clear Loading Screen",
+      "owner": "ULoadingScreenUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Auto Reset To Default",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Clear current settings; a later pre-load can reinstall the default."
+    }
+  ],
+  "coverage": "Native Blueprint declarations are shown with simplified type labels; target wiring and advanced pins depend on graph context. Bundled Widget Blueprint internals are not inferred. The C++ subsystem is represented by its exposed utility nodes, not by duplicate cards."
+}

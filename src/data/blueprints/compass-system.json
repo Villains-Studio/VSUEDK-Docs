@@ -1,0 +1,489 @@
+{
+  "nodes": [
+    {
+      "name": "Init",
+      "owner": "UCompassComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Compass Component",
+          "object"
+        ],
+        [
+          "In Compass Widget",
+          "Compass Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind the created Compass Widget before registering marker components."
+    },
+    {
+      "name": "Add Target",
+      "owner": "UCompassComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Compass Component",
+          "object"
+        ],
+        [
+          "Compass Target",
+          "Compass Target Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Register a target component with the initialized compass."
+    },
+    {
+      "name": "Remove Target",
+      "owner": "UCompassComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Compass Component",
+          "object"
+        ],
+        [
+          "Compass Target",
+          "Compass Target Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Remove a tracked target and its icon."
+    },
+    {
+      "name": "Override: Get Compass Target Location",
+      "owner": "UCompassTarget",
+      "kind": "call",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Vector",
+          "value"
+        ]
+      ],
+      "note": "Supply the world position to a project caller that uses this interface. Implement it as an override function rather than a red event node."
+    },
+    {
+      "name": "Get Compass Target Location",
+      "owner": "UCompassTarget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Compass Target",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Vector",
+          "value"
+        ]
+      ],
+      "note": "Supply the world position to a project caller that uses this interface."
+    },
+    {
+      "name": "Override: Get Icon",
+      "owner": "UCompassTarget",
+      "kind": "call",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Supply the marker resource to a project caller that uses this interface. Implement it as an override function rather than a red event node."
+    },
+    {
+      "name": "Get Icon",
+      "owner": "UCompassTarget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Compass Target",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Supply the marker resource to a project caller that uses this interface."
+    },
+    {
+      "name": "Override: Hide Icon If Out Of Sight",
+      "owner": "UCompassTarget",
+      "kind": "call",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Return the requested edge-hide policy for a project interface caller. Implement it as an override function rather than a red event node."
+    },
+    {
+      "name": "Hide Icon If Out Of Sight",
+      "owner": "UCompassTarget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Compass Target",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Return the requested edge-hide policy for a project interface caller."
+    },
+    {
+      "name": "Add Target",
+      "owner": "UCompassUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Compass Target",
+          "Compass Target Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Register a target component with the initialized compass."
+    },
+    {
+      "name": "Remove Target",
+      "owner": "UCompassUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Compass Target",
+          "Compass Target Component",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Remove a tracked target and its icon."
+    },
+    {
+      "name": "Update Cardianl Orientation",
+      "owner": "UCompassUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Orientation",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Forward compass rotation to the active component; the source spelling is preserved."
+    },
+    {
+      "name": "Event Update Cardinal Orientation",
+      "owner": "UCompassWidget",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Orientation",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Drive optional compass artwork using normalized turns, not degrees."
+    },
+    {
+      "name": "Update Target Icon Position",
+      "owner": "UCompassWidget",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Compass Widget",
+          "object"
+        ],
+        [
+          "Name",
+          "Name",
+          "value"
+        ],
+        [
+          "Position",
+          "Float",
+          "value"
+        ],
+        [
+          "Hide Icon If Out Of Sight",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Move an existing named marker in the normalized compass range."
+    }
+  ],
+  "flow": {
+    "title": "Register and remove an objective marker",
+    "caption": "Supply the created Compass Widget before mutating the marker list. Register targets when they become visible to this local UI.",
+    "nodes": [
+      {
+        "name": "Init",
+        "owner": "UCompassComponent",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Compass Component",
+            "object"
+          ],
+          [
+            "In Compass Widget",
+            "Compass Widget",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Bind the created Compass Widget before registering marker components."
+      },
+      {
+        "name": "Add Target",
+        "owner": "UCompassComponent",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Compass Component",
+            "object"
+          ],
+          [
+            "Compass Target",
+            "Compass Target Component",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Register a target component with the initialized compass.",
+        "link": "After HUD initialization"
+      },
+      {
+        "name": "Remove Target",
+        "owner": "UCompassComponent",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Compass Component",
+            "object"
+          ],
+          [
+            "Compass Target",
+            "Compass Target Component",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Remove a tracked target and its icon.",
+        "link": "Before the objective or HUD is removed"
+      }
+    ]
+  },
+  "coverage": "Native Blueprint declarations are shown with simplified type labels; target wiring and advanced pins depend on graph context. Bundled Widget Blueprint internals are not inferred."
+}

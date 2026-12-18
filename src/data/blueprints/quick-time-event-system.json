@@ -1,0 +1,584 @@
+{
+  "nodes": [
+    {
+      "name": "On QTE Init",
+      "owner": "IQTEHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "QTE Object",
+          "QTEObject",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for qte init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On QTE Start",
+      "owner": "IQTEHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "QTE Object",
+          "QTEObject",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for qte start; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On QTE Process",
+      "owner": "IQTEHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "QTE Object",
+          "QTEObject",
+          "object"
+        ],
+        [
+          "Delta Time",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for qte process; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On QTE Finish",
+      "owner": "IQTEHandler",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "QTE Object",
+          "QTEObject",
+          "object"
+        ],
+        [
+          "Result",
+          "QTEResult",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for qte finish; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Request Quick Time Event",
+      "owner": "IQTERequestUser",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "QTE Data",
+          "QTEData",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ],
+        [
+          "Auto Activate",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request quick time event in the active gameplay context."
+    },
+    {
+      "name": "On QTE Result",
+      "owner": "IQTERequestUser",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Result",
+          "QTEResult",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for qte result; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On QTE Started",
+      "owner": "UQTEObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for qte started; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On QTE Finished",
+      "owner": "UQTEObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Result",
+          "QTEResult",
+          "value"
+        ]
+      ],
+      "note": "Read the finished result once and restore the local prompt/input presentation."
+    },
+    {
+      "name": "Activate",
+      "owner": "UQTEObject",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to activate in the active gameplay context."
+    },
+    {
+      "name": "Deactivate",
+      "owner": "UQTEObject",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to deactivate in the active gameplay context."
+    },
+    {
+      "name": "Is Active",
+      "owner": "UQTEObject",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether active permits the next step."
+    },
+    {
+      "name": "Get Player Controller",
+      "owner": "UQTEObject",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "PlayerController",
+          "object"
+        ]
+      ],
+      "note": "Read player controller from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get QTE Data",
+      "owner": "UQTEObject",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "QTEData",
+          "object"
+        ]
+      ],
+      "note": "Read qte data from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get QTE Widget",
+      "owner": "UQTEObject",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "UserWidget",
+          "object"
+        ]
+      ],
+      "note": "Read qte widget from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Payload",
+      "owner": "UQTEObject",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Read payload from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Timer Handle",
+      "owner": "UQTEObject",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "TimerHandle",
+          "value"
+        ]
+      ],
+      "note": "Read timer handle from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "OnInit",
+      "owner": "UQTEObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "OnStart",
+      "owner": "UQTEObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive start; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "OnProcess",
+      "owner": "UQTEObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Delta Time",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive process; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "OnFinish",
+      "owner": "UQTEObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Result",
+          "QTEResult",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for receive finish; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Finish Execute",
+      "owner": "UQTEObject",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to finish execute in the active gameplay context."
+    },
+    {
+      "name": "Spawn Quick Time Event",
+      "owner": "UQTESubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "QTE Data",
+          "QTEData",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ],
+        [
+          "Auto Activate",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "QTEObject",
+          "object"
+        ]
+      ],
+      "note": "Create a QTE for the local player; check the returned instance and bind before activating manually."
+    },
+    {
+      "name": "Get Active QTE Object",
+      "owner": "UQTESubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "QTEObject",
+          "object"
+        ]
+      ],
+      "note": "Read active qte object from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Spawn Quick Time Event",
+      "owner": "UQTEUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "QTE Data",
+          "QTEData",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ],
+        [
+          "Auto Activate",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Player Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "QTEObject",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to spawn quick time event in the active gameplay context."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides.",
+  "flow": {
+    "title": "Start one local-player QTE",
+    "caption": "Spawn with auto-activation off when you need to bind the finish event first. The cards describe ordering, not a literal wired Blueprint.",
+    "nodes": [
+      {
+        "name": "Spawn Quick Time Event",
+        "owner": "UQTESubsystem",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "Execution",
+            "exec"
+          ],
+          [
+            "QTE Data",
+            "QTEData",
+            "object"
+          ],
+          [
+            "Payload",
+            "Object",
+            "object"
+          ],
+          [
+            "Auto Activate",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Execution",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "QTEObject",
+            "object"
+          ]
+        ],
+        "note": "Create a QTE for the local player; check the returned instance and bind before activating manually.",
+        "link": "Validate the returned object and bind its finish signal before activation."
+      },
+      {
+        "name": "Activate",
+        "owner": "UQTEObject",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "Execution",
+            "exec"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Execution",
+            "exec"
+          ]
+        ],
+        "note": "Call this after its owner is initialized to activate in the active gameplay context.",
+        "link": "Read the result only when the event resolves."
+      },
+      {
+        "name": "On QTE Finished",
+        "owner": "UQTEObject",
+        "kind": "event",
+        "inputs": [],
+        "outputs": [
+          [
+            "Then",
+            "Execution",
+            "exec"
+          ],
+          [
+            "Result",
+            "QTEResult",
+            "value"
+          ]
+        ],
+        "note": "Read the finished result once and restore the local prompt/input presentation."
+      }
+    ]
+  }
+}

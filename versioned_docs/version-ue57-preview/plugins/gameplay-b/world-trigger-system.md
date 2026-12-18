@@ -2,9 +2,21 @@
 title: World Trigger System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/world-trigger-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/world-trigger-system.json";
+
 # World Trigger System
 
 Configure reusable overlap-driven entry and exit behavior without hardwiring level-specific logic into every trigger actor.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -45,3 +57,7 @@ Example: for an access zone, evaluate credentials on enter, delay the alert slig
 ## Blueprint and native test sequence
 
 Create a Blueprint condition for a project-owned access flag and an action that updates one visible test indicator. Assign them to enter, add a separate exit action and configure delays explicitly. Verify whether conditions should use all/any evaluation in your configuration and test a mixed pass/fail case. Native project code that directly invokes `TryExecuteEnter(Context)` or `TryExecuteExit(Context)` supplies the applicable actor and receives no immediate success value, so observe the side effect and test rejected/expired contexts. Do not invoke the manual path in addition to the overlap path unless repeated actions really are intended.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-world-trigger-system" />

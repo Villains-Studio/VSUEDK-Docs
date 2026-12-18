@@ -1,0 +1,104 @@
+{
+  "kind": "class",
+  "caption": "RPG inventory extends Tetris inventory. Item generation and character stat calculation remain separate so previews do not mutate equipped stats.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "URPGInventory",
+      "kind": "component",
+      "role": "Holds RPG grid items"
+    },
+    {
+      "id": "n1",
+      "name": "UTetrisInventory",
+      "kind": "component",
+      "role": "Supplies grid management"
+    },
+    {
+      "id": "n2",
+      "name": "URPGGearItem",
+      "kind": "runtime",
+      "role": "Generated gear instance"
+    },
+    {
+      "id": "n3",
+      "name": "URPGGearItemStatsContainer",
+      "kind": "runtime",
+      "role": "Holds generated gear stats"
+    },
+    {
+      "id": "n4",
+      "name": "URPGItemsGenerator",
+      "kind": "library",
+      "role": "Applies rarity and generated stat policies"
+    },
+    {
+      "id": "n5",
+      "name": "URPGRegistrySubsystem",
+      "kind": "subsystem",
+      "role": "Resolves stat and rarity definitions"
+    },
+    {
+      "id": "n6",
+      "name": "UCharacterStats",
+      "kind": "component",
+      "role": "Calculates equipped character stats"
+    },
+    {
+      "id": "n7",
+      "name": "UStatsBridgeBase",
+      "kind": "component",
+      "role": "Shared stat calculation lifecycle"
+    },
+    {
+      "id": "n8",
+      "name": "UEquipment",
+      "kind": "component",
+      "role": "Logical equipment and change events"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "grid inventory specialization",
+      "n1",
+      "extends"
+    ],
+    [
+      "n0",
+      "holds gear instances",
+      "n2",
+      "association"
+    ],
+    [
+      "n2",
+      "owns generated stats",
+      "n3",
+      "owns"
+    ],
+    [
+      "n4",
+      "populates gear",
+      "n2",
+      "uses"
+    ],
+    [
+      "n4",
+      "resolves from registry",
+      "n5",
+      "uses"
+    ],
+    [
+      "n6",
+      "specialized calculation bridge",
+      "n7",
+      "extends"
+    ],
+    [
+      "n6",
+      "observes equipment",
+      "n8",
+      "uses"
+    ]
+  ]
+}

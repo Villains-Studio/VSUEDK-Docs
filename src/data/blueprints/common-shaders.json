@@ -1,0 +1,4 @@
+{
+  "nodes": [],
+  "coverage": "Content-only plugin: the native descriptor exposes no Blueprint nodes. Supplied material and Blueprint assets were inventoried, but their binary graphs were not opened for this reference."
+}

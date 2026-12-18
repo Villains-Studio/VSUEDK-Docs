@@ -1,0 +1,62 @@
+{
+  "kind": "asset",
+  "caption": "Bundled effect assets and their intended integration roles. This is a design-level view; Blueprint runtime graph and material wiring were not directly inspected.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "BP_EnvironmentalScannerComponent",
+      "kind": "asset",
+      "role": "Bundled component Blueprint"
+    },
+    {
+      "id": "n1",
+      "name": "M_Scanner",
+      "kind": "asset",
+      "role": "Scanner material asset"
+    },
+    {
+      "id": "n2",
+      "name": "MI_Scanner",
+      "kind": "asset",
+      "role": "Scanner appearance instance"
+    },
+    {
+      "id": "n3",
+      "name": "MPC_Scanner",
+      "kind": "asset",
+      "role": "Scanner parameter collection"
+    },
+    {
+      "id": "n4",
+      "name": "ScanEnvSound",
+      "kind": "asset",
+      "role": "Scanner audio cue"
+    }
+  ],
+  "edges": [
+    [
+      "n2",
+      "references parent material asset",
+      "n1",
+      "dependency"
+    ],
+    [
+      "n0",
+      "references parameter collection asset",
+      "n3",
+      "dependency"
+    ],
+    [
+      "n0",
+      "visual effect companion",
+      "n2",
+      "association"
+    ],
+    [
+      "n0",
+      "audio companion",
+      "n4",
+      "association"
+    ]
+  ]
+}

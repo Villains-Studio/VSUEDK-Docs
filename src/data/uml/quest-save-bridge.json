@@ -1,0 +1,62 @@
+{
+  "kind": "class",
+  "caption": "The preview adapter stores a quest log hierarchy; it does not restore sequential indices reliably.",
+  "items": [
+    {
+      "id": "mgr",
+      "name": "UQuestManager",
+      "kind": "Quest System manager",
+      "role": "Owns the active quest log."
+    },
+    {
+      "id": "log",
+      "name": "UQuestLogSaveData",
+      "kind": "Save data",
+      "role": "Maps quest definition names to snapshot entries."
+    },
+    {
+      "id": "quest",
+      "name": "UQuestSaveData",
+      "kind": "Save data",
+      "role": "Stores quest status and task records."
+    },
+    {
+      "id": "task",
+      "name": "UTaskSaveData",
+      "kind": "Save data",
+      "role": "Stores achievement and count-task progress."
+    },
+    {
+      "id": "count",
+      "name": "UCountTask",
+      "kind": "Quest System task",
+      "role": "Provides an additional integer progress value."
+    }
+  ],
+  "edges": [
+    [
+      "log",
+      "snapshots or reloads",
+      "mgr",
+      "uses"
+    ],
+    [
+      "log",
+      "contains quest records",
+      "quest",
+      "owns"
+    ],
+    [
+      "quest",
+      "contains task records",
+      "task",
+      "owns"
+    ],
+    [
+      "task",
+      "reads and restores count",
+      "count",
+      "uses"
+    ]
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "nodes": [
+    {
+      "name": "Execute",
+      "owner": "UBlueprintTriggerAction",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Context",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for blueprint execute; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "GetEditorValidationWarning",
+      "owner": "UBlueprintTriggerAction",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "String",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for blueprint get editor validation warning; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Evaluate",
+      "owner": "UBlueprintTriggerCondition",
+      "kind": "event",
+      "inputs": [
+        [
+          "Context",
+          "Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for blueprint evaluate; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "OnTriggered",
+      "owner": "UBlueprintTriggerCondition",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Context",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for blueprint on triggered; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "GetEditorValidationWarning",
+      "owner": "UBlueprintTriggerCondition",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "String",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for blueprint get editor validation warning; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Try Execute Enter All",
+      "owner": "AWorldTriggerContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Context",
+          "Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Request execute enter all and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Execute Exit All",
+      "owner": "AWorldTriggerContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Context",
+          "Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Request execute exit all and check the returned result before updating gameplay or UI."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides."
+}

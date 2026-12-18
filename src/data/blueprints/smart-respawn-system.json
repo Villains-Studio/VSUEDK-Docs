@@ -1,0 +1,1172 @@
+{
+  "nodes": [
+    {
+      "name": "On Init",
+      "owner": "USmartRespawnObjectBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Is Restored",
+      "owner": "USmartRespawnRegisterSaverBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether restored permits the next step."
+    },
+    {
+      "name": "Is Restoring",
+      "owner": "USmartRespawnRegisterSaverBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether restoring permits the next step."
+    },
+    {
+      "name": "On Save Register",
+      "owner": "USmartRespawnRegisterSaverBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Respawns Register",
+          "SmartRespawnRegister",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for save register; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Restore Register",
+      "owner": "USmartRespawnRegisterSaverBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for restore register; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Restore Finish",
+      "owner": "USmartRespawnRegisterSaverBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for restore finish; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Finish Restore",
+      "owner": "USmartRespawnRegisterSaverBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to finish restore in the active gameplay context."
+    },
+    {
+      "name": "Set Register",
+      "owner": "USmartRespawnRegisterSaverBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Respawns Register",
+          "SmartRespawnRegister",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure register on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Choose Player Respawn",
+      "owner": "USmartRespawnSelectorBase",
+      "kind": "event",
+      "inputs": [
+        [
+          "Respawns",
+          "Map<GameplayTag, SmartRespawnSnapshot>",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Out Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for choose player respawn; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Find Best Respawn By Priority",
+      "owner": "USmartRespawnSelectorBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Respawns",
+          "Map<GameplayTag, SmartRespawnSnapshot>",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Out Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read best respawn by priority from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Find Best Respawn Most Recent",
+      "owner": "USmartRespawnSelectorBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Respawns",
+          "Map<GameplayTag, SmartRespawnSnapshot>",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Out Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read best respawn most recent from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Respawn Started",
+      "owner": "USmartRespawnBehaviour",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player Controller",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn started; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Respawn Finished",
+      "owner": "USmartRespawnBehaviour",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player Controller",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn finished; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Smart Respawn",
+      "owner": "USmartRespawnBehaviour",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "SmartRespawn",
+          "object"
+        ]
+      ],
+      "note": "Read smart respawn from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Owner",
+      "owner": "USmartRespawnBehaviour",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Read owner from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Respawn Start",
+      "owner": "USmartRespawnBehaviour",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Player Controller",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "In Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "In Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn start; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Respawn Finish",
+      "owner": "USmartRespawnBehaviour",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Player Controller",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "In Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "In Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn finish; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Apply Respawn Snapshot",
+      "owner": "USmartRespawnBehaviour",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Finish",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to apply respawn snapshot in the active gameplay context."
+    },
+    {
+      "name": "Finish Execute",
+      "owner": "USmartRespawnBehaviour",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to finish execute in the active gameplay context."
+    },
+    {
+      "name": "On Respawn Started",
+      "owner": "USmartRespawn",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player Controller",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn started; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Respawn Finished",
+      "owner": "USmartRespawn",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player Controller",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn finished; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Register Respawn",
+      "owner": "USmartRespawn",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player State",
+          "PlayerState",
+          "object"
+        ],
+        [
+          "Override Existing",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to register respawn in the active gameplay context."
+    },
+    {
+      "name": "Unregister Respawn",
+      "owner": "USmartRespawn",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player State",
+          "PlayerState",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unregister respawn in the active gameplay context."
+    },
+    {
+      "name": "On Respawn Registered",
+      "owner": "USmartRespawnSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player",
+          "PlayerState",
+          "object"
+        ],
+        [
+          "Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn registered; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Respawn Unregistered",
+      "owner": "USmartRespawnSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player",
+          "PlayerState",
+          "object"
+        ],
+        [
+          "Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn unregistered; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Respawn Started",
+      "owner": "USmartRespawnSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Player Controller",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "In Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "In Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Respawn Behaviour",
+          "SmartRespawnBehaviour",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn started; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Respawn Finished",
+      "owner": "USmartRespawnSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Player Controller",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "In Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "In Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn finished; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Respawn Requested",
+      "owner": "USmartRespawnSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for respawn requested; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Post Login Respawn Requested",
+      "owner": "USmartRespawnSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for post login respawn requested; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Restore Finished",
+      "owner": "USmartRespawnSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for restore finished; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Post Login Restore Finished",
+      "owner": "USmartRespawnSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Success",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for post login restore finished; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Save Register",
+      "owner": "USmartRespawnUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to save register in the active gameplay context."
+    },
+    {
+      "name": "Load Register",
+      "owner": "USmartRespawnUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to load register in the active gameplay context."
+    },
+    {
+      "name": "Set Respawns Register",
+      "owner": "USmartRespawnUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "New Register",
+          "SmartRespawnRegister",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure respawns register on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Get Respawns Register",
+      "owner": "USmartRespawnUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "SmartRespawnRegister",
+          "value"
+        ]
+      ],
+      "note": "Read respawns register from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Register Player Respawn",
+      "owner": "USmartRespawnUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player",
+          "PlayerState",
+          "object"
+        ],
+        [
+          "Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Override Existing",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to register player respawn in the active gameplay context."
+    },
+    {
+      "name": "Unregister Player Respawn",
+      "owner": "USmartRespawnUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player",
+          "PlayerState",
+          "object"
+        ],
+        [
+          "Respawn Tag",
+          "GameplayTag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unregister player respawn in the active gameplay context."
+    },
+    {
+      "name": "Find Player Respawn",
+      "owner": "USmartRespawnUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Player",
+          "PlayerState",
+          "object"
+        ],
+        [
+          "Selector Class",
+          "SubclassOf<SmartRespawnSelectorBase>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Found Respawn Tag",
+          "GameplayTag",
+          "value"
+        ],
+        [
+          "Out Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read player respawn from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Player Respawn",
+      "owner": "USmartRespawnUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Player",
+          "PlayerState",
+          "object"
+        ],
+        [
+          "Respawn Tag",
+          "GameplayTag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Respawn Snapshot",
+          "SmartRespawnSnapshot",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read player respawn from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Player Respawns",
+      "owner": "USmartRespawnUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Player",
+          "PlayerState",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Respawns",
+          "Map<GameplayTag, SmartRespawnSnapshot>",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read player respawns from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Clear Player Respawns",
+      "owner": "USmartRespawnUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player",
+          "PlayerState",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to clear player respawns in the active gameplay context."
+    },
+    {
+      "name": "Clear Register",
+      "owner": "USmartRespawnUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to clear register in the active gameplay context."
+    },
+    {
+      "name": "Respawn Player",
+      "owner": "USmartRespawnUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player Controller",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "Selector Class",
+          "SubclassOf<SmartRespawnSelectorBase>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to respawn player in the active gameplay context."
+    },
+    {
+      "name": "Respawn Player At",
+      "owner": "USmartRespawnUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Player Controller",
+          "PlayerController",
+          "object"
+        ],
+        [
+          "Respawn Tag",
+          "GameplayTag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to respawn player at in the active gameplay context."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides."
+}

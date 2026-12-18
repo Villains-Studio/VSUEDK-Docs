@@ -1,0 +1,1014 @@
+{
+  "nodes": [
+    {
+      "name": "Get Owner Widget Visibility",
+      "owner": "UBetterDragDropOperation",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Drag Drop Operation",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Slate Visibility",
+          "value"
+        ]
+      ],
+      "note": "Read the source visibility used during drag."
+    },
+    {
+      "name": "Has Remove Owner Widget On Drag",
+      "owner": "UBetterDragDropOperation",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Drag Drop Operation",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check whether this drag removes the source widget from its parent."
+    },
+    {
+      "name": "Get Drop Keys",
+      "owner": "UBetterDragDropOperation",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Drag Drop Operation",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Key Array",
+          "value"
+        ]
+      ],
+      "note": "Inspect the release keys bound to this drag."
+    },
+    {
+      "name": "Check End Drag",
+      "owner": "UBetterDragDropOperation",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Drag Drop Operation",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "End an active drag and report whether it ended."
+    },
+    {
+      "name": "Check End Drag If Released",
+      "owner": "UBetterDragDropOperation",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Drag Drop Operation",
+          "object"
+        ],
+        [
+          "Key",
+          "Key",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "End only if the released key is configured for this operation."
+    },
+    {
+      "name": "Event Update Drag",
+      "owner": "UBetterDragDropOperation",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Size",
+          "Vector 2D",
+          "value"
+        ]
+      ],
+      "note": "Override pointer-follow behavior for a custom drag visual."
+    },
+    {
+      "name": "Event Set Drag Visual Position",
+      "owner": "UBetterDragDropOperation",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Position In Viewport",
+          "Vector 2D",
+          "value"
+        ]
+      ],
+      "note": "Override where the temporary icon is placed in the viewport."
+    },
+    {
+      "name": "Event On Begin Drag",
+      "owner": "UBetterDragDropOperation",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Set up presentation after this operation begins."
+    },
+    {
+      "name": "Event On End Drag",
+      "owner": "UBetterDragDropOperation",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Clean up custom presentation at the end of the drag."
+    },
+    {
+      "name": "Event On Drag Enter",
+      "owner": "UBetterDragDropOperation",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Entered Widget",
+          "User Widget",
+          "object"
+        ]
+      ],
+      "note": "React when this operation enters a candidate receiver."
+    },
+    {
+      "name": "Event On Drag Leave",
+      "owner": "UBetterDragDropOperation",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Left Widget",
+          "User Widget",
+          "object"
+        ]
+      ],
+      "note": "React when this operation leaves a receiver."
+    },
+    {
+      "name": "Override: On Drag Drop",
+      "owner": "UBetterDragDropOperation",
+      "kind": "call",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Override the operation-level acceptance gate before dispatch to a receiver. Implement it as an override function rather than a red event node."
+    },
+    {
+      "name": "Event On Drag Cancelled",
+      "owner": "UBetterDragDropOperation",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Reset temporary UI when the drag has no valid drop recipient."
+    },
+    {
+      "name": "Detect Better Drag If Pressed",
+      "owner": "UBetterDragDropSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Drag Drop Subsystem",
+          "object"
+        ],
+        [
+          "Key Event",
+          "Key Event",
+          "value"
+        ],
+        [
+          "Drag Keys",
+          "Key Array",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Event Reply",
+          "value"
+        ]
+      ],
+      "note": "Dispatch to the source widget on allowed key input and return an event reply."
+    },
+    {
+      "name": "Detect Better Drag",
+      "owner": "UBetterDragDropSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Drag Drop Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Ask the source widget to run its drag-detected handler."
+    },
+    {
+      "name": "Enter Receiver",
+      "owner": "UBetterDragDropSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Drag Drop Subsystem",
+          "object"
+        ],
+        [
+          "In Drop Receiver",
+          "User Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Mark a compatible widget as the current drop candidate."
+    },
+    {
+      "name": "Leave Receiver",
+      "owner": "UBetterDragDropSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Drag Drop Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Clear the current candidate before ending or entering another target."
+    },
+    {
+      "name": "Try End Drag",
+      "owner": "UBetterDragDropSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Drag Drop Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Finish the drag if active; true does not mean the underlying move succeeded."
+    },
+    {
+      "name": "Is Better Drag Dropping",
+      "owner": "UBetterDragDropSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Drag Drop Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check whether a drag is currently tracked."
+    },
+    {
+      "name": "Get Better Drag Drop Operation",
+      "owner": "UBetterDragDropSubsystem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Drag Drop Subsystem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Better Drag Drop Operation",
+          "object"
+        ]
+      ],
+      "note": "Retrieve the currently tracked operation for UI inspection."
+    },
+    {
+      "name": "Create Better Drag Drop Operation",
+      "owner": "UBetterDragAndDropFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Drag Drop Operation Class",
+          "Better Drag Drop Operation Class",
+          "object"
+        ],
+        [
+          "Owner Widget",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Drag Visual",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ],
+        [
+          "Owner Widget Visibility",
+          "Slate Visibility",
+          "value"
+        ],
+        [
+          "Remove On Drag",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Better Drag Drop Operation",
+          "object"
+        ]
+      ],
+      "note": "Create and start a drag with the source, visual and optional payload."
+    },
+    {
+      "name": "Create Better Drag Drop Operation With Keys",
+      "owner": "UBetterDragAndDropFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Drag Drop Operation Class",
+          "Better Drag Drop Operation Class",
+          "object"
+        ],
+        [
+          "Owner Widget",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Drag Visual",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ],
+        [
+          "Owner Widget Visibility",
+          "Slate Visibility",
+          "value"
+        ],
+        [
+          "Remove On Drag",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Drop Keys",
+          "Key Array",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Better Drag Drop Operation",
+          "object"
+        ]
+      ],
+      "note": "Create and start a drag with specified release keys."
+    },
+    {
+      "name": "Event On Better Drag Drop",
+      "owner": "UBetterDragDropReceiver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Drag Operation",
+          "Better Drag Drop Operation",
+          "object"
+        ],
+        [
+          "Owner Widget",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Drag Visual",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Apply or request a validated move when this receiver gets the drop."
+    },
+    {
+      "name": "Event On Better Drag Enter",
+      "owner": "UBetterDragDropReceiver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Drag Operation",
+          "Better Drag Drop Operation",
+          "object"
+        ],
+        [
+          "Owner Widget",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Drag Visual",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Highlight a compatible receiver when the drag enters."
+    },
+    {
+      "name": "Event On Better Drag Leave",
+      "owner": "UBetterDragDropReceiver",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Drag Operation",
+          "Better Drag Drop Operation",
+          "object"
+        ],
+        [
+          "Owner Widget",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Drag Visual",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Payload",
+          "Object",
+          "object"
+        ]
+      ],
+      "note": "Clear the receiver highlight when the drag leaves."
+    },
+    {
+      "name": "Detect Better Drag If Pressed",
+      "owner": "UBetterDragDropUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Key Event",
+          "Key Event",
+          "value"
+        ],
+        [
+          "Drag Keys",
+          "Key Array",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Event Reply",
+          "value"
+        ]
+      ],
+      "note": "Dispatch to the source widget on allowed key input and return an event reply."
+    },
+    {
+      "name": "Detect Better Drag",
+      "owner": "UBetterDragDropUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Ask the source widget to run its drag-detected handler."
+    },
+    {
+      "name": "Enter Receiver",
+      "owner": "UBetterDragDropUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "In Drop Receiver",
+          "User Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Mark a compatible widget as the current drop candidate."
+    },
+    {
+      "name": "Leave Receiver",
+      "owner": "UBetterDragDropUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Clear the current candidate before ending or entering another target."
+    },
+    {
+      "name": "Try End Drag",
+      "owner": "UBetterDragDropUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Finish the drag if active; true does not mean the underlying move succeeded."
+    },
+    {
+      "name": "Is Better Drag Dropping",
+      "owner": "UBetterDragDropUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check whether a drag is currently tracked."
+    },
+    {
+      "name": "Get Better Drag Drop Operation",
+      "owner": "UBetterDragDropUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Better Drag Drop Operation",
+          "object"
+        ]
+      ],
+      "note": "Retrieve the currently tracked operation for UI inspection."
+    },
+    {
+      "name": "Get Better Drag Drop Subsystem",
+      "owner": "UBetterDragDropUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Better Drag Drop Subsystem",
+          "object"
+        ]
+      ],
+      "note": "Get the initialized Game Instance subsystem to observe its lifecycle."
+    },
+    {
+      "name": "Can Receive Drop",
+      "owner": "UBetterDropReceiverWidget",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Better Drop Receiver Widget",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Filter whether this widget can accept drag entry."
+    },
+    {
+      "name": "Bind Event to On Drag Drop Operation Started",
+      "owner": "UBetterDragDropSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Drag Drop Subsystem",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for drag drop operation started. The bound event receives: Drag Drop Operation."
+    },
+    {
+      "name": "Bind Event to On Drag Drop Operation Ended",
+      "owner": "UBetterDragDropSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Better Drag Drop Subsystem",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for drag drop operation ended. The bound event receives: Drag Drop Operation."
+    }
+  ],
+  "flow": {
+    "title": "Start and complete an item drag",
+    "caption": "In a real widget these are separate pointer/input events. The inventory validates and applies the actual move; the visual operation only handles the UI.",
+    "nodes": [
+      {
+        "name": "Create Better Drag Drop Operation With Keys",
+        "owner": "UBetterDragAndDropFactory",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Drag Drop Operation Class",
+            "Better Drag Drop Operation Class",
+            "object"
+          ],
+          [
+            "Owner Widget",
+            "User Widget",
+            "object"
+          ],
+          [
+            "Drag Visual",
+            "User Widget",
+            "object"
+          ],
+          [
+            "Payload",
+            "Object",
+            "object"
+          ],
+          [
+            "Owner Widget Visibility",
+            "Slate Visibility",
+            "value"
+          ],
+          [
+            "Remove On Drag",
+            "Boolean",
+            "bool"
+          ],
+          [
+            "Drop Keys",
+            "Key Array",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "Better Drag Drop Operation",
+            "object"
+          ]
+        ],
+        "note": "Create and start a drag with specified release keys."
+      },
+      {
+        "name": "Enter Receiver",
+        "owner": "UBetterDragDropUtility",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "In Drop Receiver",
+            "User Widget",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Mark a compatible widget as the current drop candidate.",
+        "link": "When a candidate receiver becomes active"
+      },
+      {
+        "name": "Try End Drag",
+        "owner": "UBetterDragDropUtility",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Finish the drag if active; true does not mean the underlying move succeeded.",
+        "link": "On a separate confirm input"
+      }
+    ]
+  },
+  "coverage": "Native Blueprint declarations are shown with simplified type labels; target wiring and advanced pins depend on graph context. Bundled Widget Blueprint internals are not inferred."
+}

@@ -2,7 +2,19 @@
 title: Pop Up System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/pop-up-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/pop-up-system.json";
+
 Register reusable widgets by Gameplay Tag and request them without passing the widget class and copy from every caller.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Create and register a pop-up
 
@@ -58,3 +70,7 @@ Define a unique tag for the controls hint and register the row with the Hint Wid
 ## C++ usage and boundaries
 
 Native logic can include **Utility/PopUpSystemUtility.h** for the same tag-based calls or fetch **UPopUpManagerSubsystem** from an explicitly known local world. Always check the returned widget before casting or binding. Do not equate adding a local hint with sending a message to another client. When a gameplay event should open a hint for multiple players, distribute that game event through your own authoritative game logic and invoke presentation on each intended recipient.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-pop-up-system" />

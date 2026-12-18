@@ -2,9 +2,21 @@
 title: VGOAP
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/vgoap.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/vgoap.json";
+
 # VGOAP
 
 Plans virtual gameplay actions from tagged beliefs, preconditions, effects and goals. Sensors update evidence, while game code still executes the planned actions.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -95,3 +107,7 @@ void StartMaintenanceAgent(UGOAPAgent* Agent)
 ```
 
 If **Run Behaviour** leaves the agent stopped, check owner authority and the assigned behaviour asset. If it runs but cannot produce a plan, check the board schema, valid possession, goal eligibility, and each required effect/tag. Compare synchronous and asynchronous mode on a minimal NPC before diagnosing timing in a crowd; an async request is not an immediate completed plan.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-vgoap" />

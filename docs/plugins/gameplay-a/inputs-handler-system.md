@@ -2,9 +2,21 @@
 title: Inputs Handler System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/inputs-handler-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/inputs-handler-system.json";
+
 # Inputs Handler System
 
 Manages gameplay and UI Enhanced Input contexts through a local-player subsystem. Common contexts are distinct from mode-specific contexts.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -85,3 +97,7 @@ void ApplyInventoryInput(UInputsHandlerSubsystem* Inputs, bool bInventoryOpen)
 ```
 
 Test this from the owning client's menu only. For Priority mode, deliberately share a key between a gameplay action and a menu action, verify the winning binding, then exclude the gameplay context if that action must never occur in the menu.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-inputs-handler-system" />

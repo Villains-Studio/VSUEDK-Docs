@@ -1,0 +1,74 @@
+{
+  "kind": "class",
+  "caption": "The coordinator creates one machine per configuration asset. Each machine owns its state instances; transition helpers are optional state-side objects.",
+  "items": [
+    {
+      "id": "multi",
+      "name": "UMultiStateMachineComponent",
+      "kind": "Actor component",
+      "role": "Coordinates machines, routed input and interruptions."
+    },
+    {
+      "id": "single",
+      "name": "UStateMachineComponent",
+      "kind": "Actor component",
+      "role": "Initializes states and owns current/previous lifecycle."
+    },
+    {
+      "id": "asset",
+      "name": "UStateMachineConfig",
+      "kind": "Primary Data Asset",
+      "role": "Machine tag, entry/state classes and replication option."
+    },
+    {
+      "id": "base",
+      "name": "UStateBase",
+      "kind": "Instanced state",
+      "role": "Runs state behavior and stores transition definitions."
+    },
+    {
+      "id": "events",
+      "name": "UTransitionEvents",
+      "kind": "Optional transition object",
+      "role": "Answers the admission check and receives a pre-change callback."
+    },
+    {
+      "id": "rep",
+      "name": "FReplicatedData",
+      "kind": "Value struct",
+      "role": "Machine, current and previous state tags."
+    }
+  ],
+  "edges": [
+    [
+      "multi",
+      "creates and coordinates",
+      "single",
+      "owns"
+    ],
+    [
+      "multi",
+      "reads machine definitions from",
+      "asset",
+      "uses"
+    ],
+    [
+      "single",
+      "constructs",
+      "base",
+      "owns"
+    ],
+    [
+      "single",
+      "publishes",
+      "rep",
+      "owns"
+    ],
+    [
+      "base",
+      "may hold an inline",
+      "events",
+      "owns"
+    ]
+  ]
+}

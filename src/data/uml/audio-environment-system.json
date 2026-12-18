@@ -1,0 +1,110 @@
+{
+  "kind": "class",
+  "caption": "The world subsystem evaluates registered volumes at listener positions. Audio adapters consume snapshots; they are not required to inherit a specific Wwise or other middleware layer.",
+  "items": [
+    {
+      "id": "sub",
+      "name": "UAudioEnvironmentSubsystem",
+      "kind": "Subsystem",
+      "role": "Coordinates world evaluation and registration"
+    },
+    {
+      "id": "eval",
+      "name": "UAudioEnvironmentEvaluator",
+      "kind": "Helper",
+      "role": "Gathers candidates and evaluates listener state"
+    },
+    {
+      "id": "blend",
+      "name": "UAudioEnvironmentBlender",
+      "kind": "Utility",
+      "role": "Combines effective volume parameters"
+    },
+    {
+      "id": "volume",
+      "name": "AAudioEnvironmentVolume",
+      "kind": "Actor",
+      "role": "Box influence and weight curve"
+    },
+    {
+      "id": "preset",
+      "name": "UAudioEnvironmentPreset",
+      "kind": "Data asset",
+      "role": "Named audio values and layer"
+    },
+    {
+      "id": "listener",
+      "name": "UAudioEnvironmentPlayerListener",
+      "kind": "Adapter",
+      "role": "Local controller/pawn position"
+    },
+    {
+      "id": "backend",
+      "name": "UAudioEnvironmentBackendObject",
+      "kind": "Adapter",
+      "role": "Blueprint-compatible output hooks"
+    },
+    {
+      "id": "iface",
+      "name": "IAudioEnvironmentBackend",
+      "kind": "Interface",
+      "role": "Native backend callback contract"
+    },
+    {
+      "id": "state",
+      "name": "FAudioEnvironmentListenerState",
+      "kind": "Struct",
+      "role": "Snapshot of listener and blended values"
+    }
+  ],
+  "edges": [
+    [
+      "sub",
+      "owns evaluator",
+      "eval",
+      "owns"
+    ],
+    [
+      "sub",
+      "owns default listener wrapper",
+      "listener",
+      "owns"
+    ],
+    [
+      "sub",
+      "tracks registered volume",
+      "volume",
+      "association"
+    ],
+    [
+      "volume",
+      "reads parameter data",
+      "preset",
+      "uses"
+    ],
+    [
+      "eval",
+      "blends effective weights",
+      "blend",
+      "uses"
+    ],
+    [
+      "eval",
+      "produces snapshot",
+      "state",
+      "dependency"
+    ],
+    [
+      "sub",
+      "dispatches through backend contract",
+      "iface",
+      "uses"
+    ],
+    [
+      "backend",
+      "implements callbacks",
+      "iface",
+      "implements"
+    ]
+  ]
+}

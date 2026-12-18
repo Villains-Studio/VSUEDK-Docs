@@ -2,7 +2,19 @@
 title: Loading Screen System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/loading-screen-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/loading-screen-system.json";
+
 Configure the MoviePlayer presentation shown during map loads. A loading screen can use a widget, movies, or both. It is not a map-streaming progress meter.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up a default screen
 
@@ -57,3 +69,7 @@ The Game Instance Subsystem listens to Unreal's pre- and post-load-map delegates
 - A native module may include **Utility/LoadingScreenUtility.h** and use the same commands. For complex staging of per-map overrides, look at the explicit subsystem and delegate lifecycle rather than wiring both the utility and a game-wide delegate blindly.
 
 **Standalone test:** assign a widget-only default with a one-second minimum, launch the configured starting map and confirm whether the startup exclusion behaves as set. Use normal map travel to a second map and back. Then add a movie, run a packaged build and confirm stage/cook contents separately from UMG display. If a custom screen is overwritten, test map callback ordering before changing assets or considering it working across all travel paths.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-loading-screen-system" />

@@ -1,0 +1,98 @@
+{
+  "kind": "class",
+  "caption": "The flow owns project strategies and sends online operations through a separate session subsystem.",
+  "items": [
+    {
+      "id": "flow",
+      "name": "UMultiplayerSessionFlowSubsystem",
+      "kind": "Subsystem",
+      "role": "Coordinates host and join workflows."
+    },
+    {
+      "id": "provider",
+      "name": "UMultiplayerSessionSubsystem",
+      "kind": "Subsystem",
+      "role": "Wraps provider session operations."
+    },
+    {
+      "id": "config",
+      "name": "UMultiplayerSessionsSettings",
+      "kind": "Project settings",
+      "role": "Selects default asset and strategies."
+    },
+    {
+      "id": "asset",
+      "name": "UMultiplayerSessionData",
+      "kind": "Data asset",
+      "role": "Supplies host and discovery defaults."
+    },
+    {
+      "id": "host",
+      "name": "UMultiplayerSessionSettingsProvider",
+      "kind": "Strategy",
+      "role": "Resolves the settings for hosting."
+    },
+    {
+      "id": "join",
+      "name": "UMultiplayerJoinTargetProvider",
+      "kind": "Strategy",
+      "role": "Resolves a join candidate."
+    },
+    {
+      "id": "posth",
+      "name": "UMultiplayerSessionPostCreateHandler",
+      "kind": "Strategy",
+      "role": "Requests listen travel by default."
+    },
+    {
+      "id": "postj",
+      "name": "UMultiplayerSessionPostJoinHandler",
+      "kind": "Strategy",
+      "role": "Requests client travel by default."
+    }
+  ],
+  "edges": [
+    [
+      "flow",
+      "dispatches operations",
+      "provider",
+      "uses"
+    ],
+    [
+      "flow",
+      "reads strategy classes",
+      "config",
+      "uses"
+    ],
+    [
+      "config",
+      "references defaults",
+      "asset",
+      "association"
+    ],
+    [
+      "flow",
+      "owns host settings strategy",
+      "host",
+      "owns"
+    ],
+    [
+      "flow",
+      "owns join lookup strategy",
+      "join",
+      "owns"
+    ],
+    [
+      "flow",
+      "owns post-create strategy",
+      "posth",
+      "owns"
+    ],
+    [
+      "flow",
+      "owns post-join strategy",
+      "postj",
+      "owns"
+    ]
+  ]
+}

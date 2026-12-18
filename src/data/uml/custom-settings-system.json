@@ -1,0 +1,92 @@
+{
+  "kind": "class",
+  "caption": "Project definitions, runtime instance and world application. The world subsystem owns the option objects; menus and input modifiers consume the user settings.",
+  "items": [
+    {
+      "id": "cfg",
+      "name": "UCSSSettings",
+      "kind": "Config object",
+      "role": "Project definitions for option tags, limits and presets."
+    },
+    {
+      "id": "runtime",
+      "name": "UCustomGameUserSettings",
+      "kind": "Unreal user settings",
+      "role": "Runtime preference values, presets and application events."
+    },
+    {
+      "id": "helper",
+      "name": "UCustomSettingsUtility",
+      "kind": "Blueprint library",
+      "role": "Retrieves the configured runtime instance."
+    },
+    {
+      "id": "world",
+      "name": "UCustomSettingsSubsystem",
+      "kind": "World subsystem",
+      "role": "Initializes option objects and applies settings per world."
+    },
+    {
+      "id": "option",
+      "name": "UCustomOptionObject",
+      "kind": "Blueprint extension",
+      "role": "Receives preview and apply callbacks."
+    },
+    {
+      "id": "input",
+      "name": "UInputModifierSettingsBase",
+      "kind": "Enhanced Input modifier",
+      "role": "Base for settings-backed input modifiers."
+    },
+    {
+      "id": "scalar",
+      "name": "UInputModifierSettingsScalar",
+      "kind": "Enhanced Input modifier",
+      "role": "Scales enabled axes using tagged preferences."
+    }
+  ],
+  "edges": [
+    [
+      "runtime",
+      "reads definitions from",
+      "cfg",
+      "uses"
+    ],
+    [
+      "helper",
+      "retrieves",
+      "runtime",
+      "uses"
+    ],
+    [
+      "world",
+      "subscribes to",
+      "runtime",
+      "uses"
+    ],
+    [
+      "world",
+      "creates",
+      "option",
+      "owns"
+    ],
+    [
+      "world",
+      "reads configured classes from",
+      "cfg",
+      "uses"
+    ],
+    [
+      "input",
+      "subscribes to",
+      "runtime",
+      "uses"
+    ],
+    [
+      "scalar",
+      "extends",
+      "input",
+      "extends"
+    ]
+  ]
+}

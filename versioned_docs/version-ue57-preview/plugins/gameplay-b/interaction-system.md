@@ -2,9 +2,21 @@
 title: Interaction System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/interaction-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/interaction-system.json";
+
 # Interaction System
 
 Detect a usable world actor, show context for the local player, and request a gameplay interaction.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites
 
@@ -46,3 +58,7 @@ On a dedicated server, check with two real client pawns: only the player aiming 
 ## Native entry points and test input
 
 `TryGetInteractable(OutInterface)` and `TryGetInteractableActor(OutActor)` return a boolean and populate a matching output when detection succeeds; don't use the output after a false result. `RequestInteraction()` attempts dispatch for the detected target and returns whether the request was made, not the server's acceptance. If your game needs acknowledged UI, replicate the authoritative state or send an explicit project response. Blueprint wiring should bind detection callbacks separately from input: when two interactive actors are within range, press the use action during a focus change and verify the right target and caller are handled server-side.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-interaction-system" />

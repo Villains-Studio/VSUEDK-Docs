@@ -1,0 +1,80 @@
+{
+  "kind": "class",
+  "caption": "These classes configure Unreal MoviePlayer for map loading. The subsystem’s preload/default handler can overwrite a customization applied earlier.",
+  "items": [
+    {
+      "id": "utility",
+      "name": "ULoadingScreenUtility",
+      "kind": "Utility",
+      "role": "Blueprint-visible setup and reset entry points"
+    },
+    {
+      "id": "sub",
+      "name": "ULoadingScreenSubsystem",
+      "kind": "Subsystem",
+      "role": "Handles map-load delegate lifecycle"
+    },
+    {
+      "id": "settings",
+      "name": "ULoadingScreenSystemSettings",
+      "kind": "Settings",
+      "role": "Default asset and starting-map exclusions"
+    },
+    {
+      "id": "asset",
+      "name": "ULoadingScreenData",
+      "kind": "Data asset",
+      "role": "Optional screen widget and movie settings"
+    },
+    {
+      "id": "userwidget",
+      "name": "UUserWidget",
+      "kind": "Engine widget",
+      "role": "Optional viewport loading presentation"
+    },
+    {
+      "id": "engine",
+      "name": "MoviePlayer",
+      "kind": "Engine service",
+      "role": "Runs configured loading presentation"
+    }
+  ],
+  "edges": [
+    [
+      "utility",
+      "forwards screen commands",
+      "sub",
+      "uses"
+    ],
+    [
+      "sub",
+      "reads project defaults",
+      "settings",
+      "uses"
+    ],
+    [
+      "settings",
+      "references default asset",
+      "asset",
+      "association"
+    ],
+    [
+      "sub",
+      "reads selected loading data",
+      "asset",
+      "uses"
+    ],
+    [
+      "asset",
+      "references widget class",
+      "userwidget",
+      "association"
+    ],
+    [
+      "sub",
+      "installs presentation attributes",
+      "engine",
+      "uses"
+    ]
+  ]
+}

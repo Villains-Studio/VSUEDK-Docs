@@ -1,0 +1,104 @@
+{
+  "kind": "class",
+  "caption": "Menu ownership and within-menu tab switching are separate mechanisms. The local-player event subsystem broadcasts intent; project UI code binds it.",
+  "items": [
+    {
+      "id": "manager",
+      "name": "UMenuManager",
+      "kind": "Component",
+      "role": "Tracks tagged and open menus"
+    },
+    {
+      "id": "menu",
+      "name": "UMenuWidget",
+      "kind": "Widget",
+      "role": "Open/closed presentation and focus"
+    },
+    {
+      "id": "settings",
+      "name": "UBetterUISettings",
+      "kind": "Settings",
+      "role": "Menu policy and navigation flags"
+    },
+    {
+      "id": "factory",
+      "name": "UBetterUIOperationsFactory",
+      "kind": "Utility",
+      "role": "Creates tab switch operations"
+    },
+    {
+      "id": "switch",
+      "name": "UBetterSwitchOperation",
+      "kind": "Object",
+      "role": "Couples active page and selector index"
+    },
+    {
+      "id": "selector",
+      "name": "UBetterWidget",
+      "kind": "Widget",
+      "role": "Reusable selectable/focusable control"
+    },
+    {
+      "id": "engine",
+      "name": "UWidgetSwitcher",
+      "kind": "Engine widget",
+      "role": "Displays one page per index"
+    },
+    {
+      "id": "events",
+      "name": "UBetterUIEventsHandlerSubsystem",
+      "kind": "Subsystem",
+      "role": "Broadcasts local player UI requests"
+    },
+    {
+      "id": "slate",
+      "name": "UBetterUISubsystem",
+      "kind": "Subsystem",
+      "role": "Applies shared Slate navigation flags"
+    }
+  ],
+  "edges": [
+    [
+      "manager",
+      "registers and tracks menus",
+      "menu",
+      "owns"
+    ],
+    [
+      "menu",
+      "requests close from owner",
+      "manager",
+      "uses"
+    ],
+    [
+      "manager",
+      "reads menu policy",
+      "settings",
+      "uses"
+    ],
+    [
+      "slate",
+      "reads navigation flags",
+      "settings",
+      "uses"
+    ],
+    [
+      "factory",
+      "creates operation",
+      "switch",
+      "dependency"
+    ],
+    [
+      "switch",
+      "selects the active page",
+      "engine",
+      "uses"
+    ],
+    [
+      "switch",
+      "binds indexed selector events",
+      "selector",
+      "association"
+    ]
+  ]
+}

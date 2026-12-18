@@ -1,0 +1,391 @@
+{
+  "nodes": [
+    {
+      "name": "Event Init Pop Up",
+      "owner": "UPopUp",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Pop Up Data",
+          "Pop Up Data",
+          "value"
+        ]
+      ],
+      "note": "Read the tagged row and populate the widget’s presentation."
+    },
+    {
+      "name": "Init Pop Up",
+      "owner": "UPopUp",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Pop Up",
+          "object"
+        ],
+        [
+          "Pop Up Data",
+          "Pop Up Data",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Read the tagged row and populate the widget’s presentation."
+    },
+    {
+      "name": "Event Remove Pop Up",
+      "owner": "UPopUp",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Remove a registered popup or implement its own widget cleanup hook."
+    },
+    {
+      "name": "Remove Pop Up",
+      "owner": "UPopUp",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Pop Up",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Remove a registered popup or implement its own widget cleanup hook."
+    },
+    {
+      "name": "Add Pop Up",
+      "owner": "UPopUpSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Pop Up Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "User Widget",
+          "object"
+        ]
+      ],
+      "note": "Create one widget from the tag lookup; check for null on failure."
+    },
+    {
+      "name": "Remove Pop Up",
+      "owner": "UPopUpSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Pop Up Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Remove a registered popup or implement its own widget cleanup hook."
+    },
+    {
+      "name": "Remove All Pop Ups",
+      "owner": "UPopUpSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Run removal for every currently tracked widget."
+    },
+    {
+      "name": "Hide Pop Up",
+      "owner": "UPopUpSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Pop Up Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Collapse a tracked widget without unregistering it."
+    },
+    {
+      "name": "Show Pop Up",
+      "owner": "UPopUpSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Pop Up Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Show an existing widget without reinitializing it."
+    },
+    {
+      "name": "Hide All Pop Ups",
+      "owner": "UPopUpSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Collapse all tracked widgets without removing them."
+    },
+    {
+      "name": "Show All Pop Ups",
+      "owner": "UPopUpSystemUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Make all tracked widgets visible."
+    },
+    {
+      "name": "Try Get Active Pop Up",
+      "owner": "UPopUpSystemUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Pop Up Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Pop Up Widget",
+          "User Widget",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check if a widget is tracked for this tag and retrieve it."
+    },
+    {
+      "name": "Is Pop Up Active",
+      "owner": "UPopUpSystemUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Pop Up Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Check registration; hidden widgets are still active."
+    }
+  ],
+  "flow": {
+    "title": "Show the existing help popup or create one",
+    "caption": "Branch on Return Value from the query; the two follow-up actions are alternatives rather than a single chain.",
+    "nodes": [
+      {
+        "name": "Try Get Active Pop Up",
+        "owner": "UPopUpSystemUtility",
+        "kind": "pure",
+        "inputs": [
+          [
+            "Pop Up Tag",
+            "Gameplay Tag",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Out Pop Up Widget",
+            "User Widget",
+            "object"
+          ],
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Check if a widget is tracked for this tag and retrieve it."
+      },
+      {
+        "name": "Show Pop Up",
+        "owner": "UPopUpSystemUtility",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Pop Up Tag",
+            "Gameplay Tag",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Show an existing widget without reinitializing it.",
+        "link": "If already tracked"
+      },
+      {
+        "name": "Add Pop Up",
+        "owner": "UPopUpSystemUtility",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Pop Up Tag",
+            "Gameplay Tag",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "User Widget",
+            "object"
+          ]
+        ],
+        "note": "Create one widget from the tag lookup; check for null on failure.",
+        "link": "Otherwise"
+      }
+    ]
+  },
+  "coverage": "Native Blueprint declarations are shown with simplified type labels; target wiring and advanced pins depend on graph context. Bundled Widget Blueprint internals are not inferred."
+}

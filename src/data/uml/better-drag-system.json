@@ -1,0 +1,92 @@
+{
+  "kind": "class",
+  "caption": "The subsystem retains the current operation while UMG supplies the source, visual and receiver. A drop can request an inventory change but does not constitute inventory authority.",
+  "items": [
+    {
+      "id": "fac",
+      "name": "UBetterDragAndDropFactory",
+      "kind": "Utility",
+      "role": "Validates inputs and starts the operation"
+    },
+    {
+      "id": "op",
+      "name": "UBetterDragDropOperation",
+      "kind": "Object",
+      "role": "Moves preview, routes drop and cleans up"
+    },
+    {
+      "id": "sub",
+      "name": "UBetterDragDropSubsystem",
+      "kind": "Subsystem",
+      "role": "Owns active operation and delegates"
+    },
+    {
+      "id": "util",
+      "name": "UBetterDragDropUtility",
+      "kind": "Utility",
+      "role": "Forwards calls to initialized subsystem"
+    },
+    {
+      "id": "recv",
+      "name": "UBetterDropReceiverWidget",
+      "kind": "Widget",
+      "role": "Pointer-entry integration and acceptance gate"
+    },
+    {
+      "id": "iface",
+      "name": "IBetterDragDropReceiver",
+      "kind": "Interface",
+      "role": "Enter, leave and drop callbacks"
+    },
+    {
+      "id": "widget",
+      "name": "UUserWidget",
+      "kind": "Engine widget",
+      "role": "Source and drag visual instances"
+    }
+  ],
+  "edges": [
+    [
+      "fac",
+      "starts operation",
+      "op",
+      "dependency"
+    ],
+    [
+      "sub",
+      "tracks current drag",
+      "op",
+      "owns"
+    ],
+    [
+      "util",
+      "delegates to subsystem",
+      "sub",
+      "uses"
+    ],
+    [
+      "op",
+      "uses source and visual",
+      "widget",
+      "association"
+    ],
+    [
+      "op",
+      "dispatches receiver events",
+      "iface",
+      "uses"
+    ],
+    [
+      "recv",
+      "implements receiver callbacks",
+      "iface",
+      "implements"
+    ],
+    [
+      "recv",
+      "observes drag end",
+      "sub",
+      "uses"
+    ]
+  ]
+}

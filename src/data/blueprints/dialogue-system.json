@@ -1,0 +1,56 @@
+{
+  "nodes": [],
+  "coverage": "One representative Blueprint function was extracted with Unreal Engine 5.7. Other dialogue graphs and runtime behaviors still require Editor verification.",
+  "actual": [
+    {
+      "kind": "extracted",
+      "caption": "BFL_DialogueFunctions \u00b7 SkipSentence. Locally extracted semantic excerpt; two reroute knots are collapsed. The invalid execution output is not connected.",
+      "items": [
+        {
+          "id": "entry",
+          "name": "Function Entry",
+          "kind": "entry",
+          "role": "Provides the dialogue-manager input."
+        },
+        {
+          "id": "validate",
+          "name": "Is Valid",
+          "kind": "validation",
+          "role": "Tests the manager reference."
+        },
+        {
+          "id": "skip",
+          "name": "TriggerSkip",
+          "kind": "call",
+          "role": "Calls the skip operation on the valid dialogue manager."
+        }
+      ],
+      "edges": [
+        [
+          "entry",
+          "routes Then to Exec on",
+          "validate",
+          "wire"
+        ],
+        [
+          "entry",
+          "passes Dialogue Manager to Input Object on",
+          "validate",
+          "wire"
+        ],
+        [
+          "entry",
+          "passes Dialogue Manager via reroutes to Target on",
+          "skip",
+          "wire"
+        ],
+        [
+          "validate",
+          "routes the valid path to Execute on",
+          "skip",
+          "wire"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "kind": "class",
+  "caption": "Supported public vendor surfaces for voice, from SDK client and account login to channel and audio endpoints.",
+  "items": [
+    {
+      "id": "client",
+      "name": "IClient",
+      "kind": "SDK interface",
+      "role": "Entry point for device and login services."
+    },
+    {
+      "id": "account",
+      "name": "AccountId",
+      "kind": "SDK value type",
+      "role": "Describes the login identity."
+    },
+    {
+      "id": "login",
+      "name": "ILoginSession",
+      "kind": "SDK interface",
+      "role": "Manages authenticated user and channels."
+    },
+    {
+      "id": "channel",
+      "name": "IChannelSession",
+      "kind": "SDK interface",
+      "role": "Connects channel audio and updates positional state."
+    },
+    {
+      "id": "id",
+      "name": "ChannelId",
+      "kind": "SDK value type",
+      "role": "Identifies the channel and its type."
+    },
+    {
+      "id": "props",
+      "name": "Channel3DProperties",
+      "kind": "SDK value type",
+      "role": "Defines positional fade and distances."
+    },
+    {
+      "id": "devices",
+      "name": "IAudioDevices",
+      "kind": "SDK interface",
+      "role": "Lists and manages endpoints for an audio direction."
+    }
+  ],
+  "edges": [
+    [
+      "client",
+      "gets login session for",
+      "account",
+      "uses"
+    ],
+    [
+      "client",
+      "provides login interface",
+      "login",
+      "owns"
+    ],
+    [
+      "client",
+      "provides audio endpoints",
+      "devices",
+      "uses"
+    ],
+    [
+      "login",
+      "owns channel sessions",
+      "channel",
+      "owns"
+    ],
+    [
+      "channel",
+      "describes channel by",
+      "id",
+      "uses"
+    ],
+    [
+      "id",
+      "includes positional properties",
+      "props",
+      "owns"
+    ]
+  ]
+}

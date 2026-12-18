@@ -1,0 +1,74 @@
+{
+  "kind": "class",
+  "caption": "The handler creates an Unreal sequence player and tracks skip input using settings defined by the project.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "USequencesManagerSettings",
+      "kind": "settings",
+      "role": "Selects the configuration asset"
+    },
+    {
+      "id": "n1",
+      "name": "USequencesManagerData",
+      "kind": "asset",
+      "role": "Authored skip keys, timing and prompt"
+    },
+    {
+      "id": "n2",
+      "name": "USequencesHandlerUtility",
+      "kind": "library",
+      "role": "Forwards playback requests"
+    },
+    {
+      "id": "n3",
+      "name": "USequencesHandlerSubsystem",
+      "kind": "subsystem",
+      "role": "Owns active playback and skip handling"
+    },
+    {
+      "id": "n4",
+      "name": "ULevelSequence",
+      "kind": "asset",
+      "role": "Authored cinematic"
+    },
+    {
+      "id": "n5",
+      "name": "ULevelSequencePlayer",
+      "kind": "runtime",
+      "role": "Controls sequence playback"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "selects settings asset",
+      "n1",
+      "association"
+    ],
+    [
+      "n3",
+      "loads project settings",
+      "n0",
+      "uses"
+    ],
+    [
+      "n2",
+      "forwards play requests",
+      "n3",
+      "uses"
+    ],
+    [
+      "n3",
+      "plays authored sequence",
+      "n4",
+      "uses"
+    ],
+    [
+      "n3",
+      "creates sequence player",
+      "n5",
+      "owns"
+    ]
+  ]
+}

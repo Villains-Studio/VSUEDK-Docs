@@ -1,0 +1,290 @@
+{
+  "nodes": [
+    {
+      "name": "Try Get Interactable",
+      "owner": "USphereDetectionBehaviour",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Out Interactable",
+          "ScriptInterface<Interactable>",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read interactable from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Interactable Detected",
+      "owner": "UInteractableDetectorComponent",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Interactable",
+          "ScriptInterface<Interactable>",
+          "object"
+        ]
+      ],
+      "note": "Replace the focused target prompt when focus enters or switches to another interactable."
+    },
+    {
+      "name": "On Interactable Lost",
+      "owner": "UInteractableDetectorComponent",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Clear the last prompt when focus is lost; a direct target switch uses the detected signal."
+    },
+    {
+      "name": "Request Interaction",
+      "owner": "UInteractableDetectorComponent",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request use of the detected actor. The result indicates dispatch, not acceptance by authoritative gameplay."
+    },
+    {
+      "name": "Try Get Interactable",
+      "owner": "UInteractableDetectorComponent",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Out Interactable",
+          "ScriptInterface<Interactable>",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read interactable from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Try Get Interactable Actor",
+      "owner": "UInteractableDetectorComponent",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Out Interactable Actor",
+          "Actor",
+          "object"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read interactable actor from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Interact",
+      "owner": "IInteractable",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Caller",
+          "Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to interact in the active gameplay context."
+    },
+    {
+      "name": "Stop Interact",
+      "owner": "IInteractable",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to stop interact in the active gameplay context."
+    },
+    {
+      "name": "Highlight",
+      "owner": "IInteractable",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to highlight in the active gameplay context."
+    },
+    {
+      "name": "Unhighlight",
+      "owner": "IInteractable",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to unhighlight in the active gameplay context."
+    },
+    {
+      "name": "Can Be Interacted",
+      "owner": "IInteractable",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Caller",
+          "Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether be interacted permits the next step."
+    },
+    {
+      "name": "Get Interactable Location",
+      "owner": "IInteractable",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Vector",
+          "value"
+        ]
+      ],
+      "note": "Read interactable location from the configured runtime object before updating dependent gameplay or UI."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides.",
+  "flow": {
+    "title": "From focus to interaction request",
+    "caption": "Focus is a local presentation signal. Input occurs separately; the server or target still validates the request.",
+    "nodes": [
+      {
+        "name": "On Interactable Detected",
+        "owner": "UInteractableDetectorComponent",
+        "kind": "event",
+        "inputs": [],
+        "outputs": [
+          [
+            "Then",
+            "Execution",
+            "exec"
+          ],
+          [
+            "Interactable",
+            "ScriptInterface<Interactable>",
+            "object"
+          ]
+        ],
+        "note": "Replace the focused target prompt when focus enters or switches to another interactable.",
+        "link": "Show the prompt; wait for deliberate player input."
+      },
+      {
+        "name": "Request Interaction",
+        "owner": "UInteractableDetectorComponent",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "Execution",
+            "exec"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Execution",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "note": "Request use of the detected actor. The result indicates dispatch, not acceptance by authoritative gameplay."
+      }
+    ]
+  }
+}

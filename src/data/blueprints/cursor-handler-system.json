@@ -1,0 +1,4 @@
+{
+  "nodes": [],
+  "coverage": "Cursor behavior is configured in Project Settings and applied automatically by the local-player subsystem. This plugin's native headers declare no Blueprint function or event nodes; bundled cursor widget graphs are not shown."
+}

@@ -1,0 +1,552 @@
+{
+  "nodes": [
+    {
+      "name": "Start Transition",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "Duration",
+          "Float",
+          "value"
+        ],
+        [
+          "From Cutout Amount",
+          "Float",
+          "value"
+        ],
+        [
+          "To Cutout Amount",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Schedule a fade between explicit amounts over a duration in seconds."
+    },
+    {
+      "name": "Stop Transition",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Stop the fade without changing the last applied scalar."
+    },
+    {
+      "name": "Resume Transition",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Continue only if transition time remains."
+    },
+    {
+      "name": "Pause Transition",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Pause the active fade and keep its remaining time."
+    },
+    {
+      "name": "Set Materials",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "In Materials",
+          "Material Instance Dynamic Array",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Replace the tracked list and apply the current value; the materials must already be installed."
+    },
+    {
+      "name": "Add Material",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "In Material",
+          "Material Instance Dynamic",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Register one valid dynamic instance and apply the current value."
+    },
+    {
+      "name": "Remove Material",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "In Material",
+          "Material Instance Dynamic",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Write 1 to this dynamic instance, then stop tracking it."
+    },
+    {
+      "name": "Clear Materials",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Write 1 to the valid tracked instances and empty the tracked list."
+    },
+    {
+      "name": "Set Cutout Amount",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "In Cutout Amount",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Apply an immediate amount clamped to 0–1."
+    },
+    {
+      "name": "Modify Cutout Amount",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "In Cutout Amount",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Add a signed change to the current amount and clamp the result."
+    },
+    {
+      "name": "Get Current Cutout Amount",
+      "owner": "UMaterialCutoutController",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read the current scalar, even if the material list is empty."
+    },
+    {
+      "name": "Get Materials",
+      "owner": "UMaterialCutoutController",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Material Instance Dynamic Array",
+          "value"
+        ]
+      ],
+      "note": "Inspect the currently tracked dynamic material instances."
+    },
+    {
+      "name": "Bind Event to On Transition Started",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for transition started."
+    },
+    {
+      "name": "Bind Event to On Transition Completed",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for transition completed."
+    },
+    {
+      "name": "Bind Event to On Transition Stopped",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for transition stopped."
+    },
+    {
+      "name": "Bind Event to On Transition Resumed",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for transition resumed."
+    },
+    {
+      "name": "Bind Event to On Transition Paused",
+      "owner": "UMaterialCutoutController",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "",
+          "exec"
+        ],
+        [
+          "Target",
+          "Material Cutout Controller",
+          "object"
+        ],
+        [
+          "Event",
+          "Delegate",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "",
+          "exec"
+        ]
+      ],
+      "note": "Bind a listener for transition paused."
+    }
+  ],
+  "flow": {
+    "title": "Reveal from the current amount",
+    "caption": "Use the amount output for From Cutout Amount; choose a different target to reverse direction without a visual snap.",
+    "nodes": [
+      {
+        "name": "Get Current Cutout Amount",
+        "owner": "UMaterialCutoutController",
+        "kind": "pure",
+        "inputs": [
+          [
+            "Target",
+            "Material Cutout Controller",
+            "object"
+          ]
+        ],
+        "outputs": [
+          [
+            "Return Value",
+            "Float",
+            "value"
+          ]
+        ],
+        "note": "Read the current scalar, even if the material list is empty."
+      },
+      {
+        "name": "Start Transition",
+        "owner": "UMaterialCutoutController",
+        "kind": "call",
+        "inputs": [
+          [
+            "Execute",
+            "",
+            "exec"
+          ],
+          [
+            "Target",
+            "Material Cutout Controller",
+            "object"
+          ],
+          [
+            "Duration",
+            "Float",
+            "value"
+          ],
+          [
+            "From Cutout Amount",
+            "Float",
+            "value"
+          ],
+          [
+            "To Cutout Amount",
+            "Float",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "",
+            "exec"
+          ]
+        ],
+        "note": "Schedule a fade between explicit amounts over a duration in seconds.",
+        "link": "Connect Return Value to From Cutout Amount"
+      }
+    ]
+  },
+  "coverage": "Native Blueprint declarations are shown with simplified type labels; target wiring and advanced pins depend on graph context. Bundled Widget Blueprint internals are not inferred."
+}

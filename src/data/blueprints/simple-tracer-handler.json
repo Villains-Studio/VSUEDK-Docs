@@ -1,0 +1,74 @@
+{
+  "nodes": [],
+  "coverage": "One source graph was extracted with Unreal Engine 5.7. Other Blueprint graphs, collision behavior and packaging remain unverified.",
+  "actual": [
+    {
+      "kind": "extracted",
+      "caption": "AC_CombatTracerHandler \u00b7 EndTrace. Locally extracted execution chain; paired getter nodes are grouped for readability. Each event receives bHasHit, bMontageEnd and HitActors.",
+      "items": [
+        {
+          "id": "entry",
+          "name": "Function Entry",
+          "kind": "entry",
+          "role": "Starts EndTrace."
+        },
+        {
+          "id": "payload",
+          "name": "Local result getters",
+          "kind": "grouped pure nodes",
+          "role": "Six source nodes read bHasHit, bMontageEnd and HitActors for the two consumers."
+        },
+        {
+          "id": "broadcast",
+          "name": "Broadcast OnTraceEnded",
+          "kind": "delegate",
+          "role": "Broadcasts the collected trace result."
+        },
+        {
+          "id": "callback",
+          "name": "OnEndTrace",
+          "kind": "call",
+          "role": "Receives the same trace-result values."
+        },
+        {
+          "id": "clear",
+          "name": "Set bIsProcessing",
+          "kind": "assignment",
+          "role": "Writes false after the callback."
+        }
+      ],
+      "edges": [
+        [
+          "entry",
+          "routes Then to Execute on",
+          "broadcast",
+          "wire"
+        ],
+        [
+          "broadcast",
+          "routes execution to",
+          "callback",
+          "wire"
+        ],
+        [
+          "callback",
+          "routes execution to",
+          "clear",
+          "wire"
+        ],
+        [
+          "payload",
+          "supplies hit, montage-end and actors to",
+          "broadcast",
+          "wire"
+        ],
+        [
+          "payload",
+          "supplies the same three values to",
+          "callback",
+          "wire"
+        ]
+      ]
+    }
+  ]
+}

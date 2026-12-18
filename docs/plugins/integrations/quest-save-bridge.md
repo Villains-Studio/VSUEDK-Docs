@@ -1,3 +1,9 @@
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/quest-save-bridge.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/quest-save-bridge.json";
+
 # Quest Save Bridge
 
 Quest Save Bridge exposes save-data adapters for the baseline Quest System. It records quest states, task data and the tracked quest; it does not supply a ready-made save behavior or select when to write a slot.
@@ -7,6 +13,12 @@ Quest Save Bridge exposes save-data adapters for the baseline Quest System. It r
 Treat the runtime quest adapter as a preview. This baseline does not provide a reliable round-trip for sequential progress, and the save path for other quest types has not been validated. Use a disposable slot when evaluating the bridge, or supply a verified project adapter for production persistence.
 
 :::
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites and setup
 
@@ -49,3 +61,7 @@ Use Blueprint for quest setup and for inspecting exposed fields such as Saved St
 - **FQuestSaveBridgeModule** is opened by Unreal. It provides no gameplay configuration or call sequence.
 
 A practical partial-success test is to remove a single task definition in a scratch build, load a copied slot, and compare the expected missing task with the restored quest status. This catches integrations that only verify the return from loading the log.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-quest-save-bridge" />

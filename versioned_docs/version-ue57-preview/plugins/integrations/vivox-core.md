@@ -1,6 +1,18 @@
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/vivox-core.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/vivox-core.json";
+
 # Vivox Core
 
 Vivox Core is the bundled third-party Unreal SDK dependency for Multiplayer Voice Chat. It exposes the vendor SDK interfaces; application-specific identity, token issuance, channel choice and UI belong to your project or the [Multiplayer Voice Chat integration](./multiplayer-voice-chat.md). The baseline vendor descriptors restrict the bundled runtime and moderation modules to **Win64**; do not infer support on another platform from Unreal Editor compilation alone.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites and setup
 
@@ -69,3 +81,7 @@ These are native vendor interfaces, not guarantees of enabled service features o
 Use the framework's [Multiplayer Voice Chat nodes](./multiplayer-voice-chat.md) for gameplay. The native SDK interfaces above are not Blueprint nodes. For a moderation UI or SDK-only capability, build and test your own wrapper only after enabling the corresponding service. Never pass the signing key through it.
 
 For a native smoke test, log only stage and success status: login, channel joined, audio connected, transmission selected, local position accepted. Then run one near/far/return conversation across two clients. This tells you whether a failure is in authentication, audio setup or attenuation without exposing tokens or participant identifiers.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-vivox-core" />

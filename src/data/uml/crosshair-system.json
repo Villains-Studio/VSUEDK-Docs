@@ -1,0 +1,80 @@
+{
+  "kind": "class",
+  "caption": "General defaults, active default, current widget and Slate visibility are separate. Completion hooks on the widget drive custom transitions.",
+  "items": [
+    {
+      "id": "component",
+      "name": "UCrosshairComponent",
+      "kind": "Component",
+      "role": "Provides actor-specific class and payload"
+    },
+    {
+      "id": "util",
+      "name": "UCrosshairsUtility",
+      "kind": "Utility",
+      "role": "Static Blueprint/C++ facade"
+    },
+    {
+      "id": "sub",
+      "name": "UCrosshairSubsystem",
+      "kind": "Subsystem",
+      "role": "Owns active reticle state and switches"
+    },
+    {
+      "id": "settings",
+      "name": "UCrosshairSystemSettings",
+      "kind": "Settings",
+      "role": "Configured general reticle class"
+    },
+    {
+      "id": "factory",
+      "name": "UCrosshairsFactory",
+      "kind": "Utility",
+      "role": "Creates and initializes viewport widget"
+    },
+    {
+      "id": "widget",
+      "name": "UCrosshairWidget",
+      "kind": "Widget",
+      "role": "Reticle lifecycle, payload and events"
+    }
+  ],
+  "edges": [
+    [
+      "component",
+      "forwards display commands",
+      "util",
+      "uses"
+    ],
+    [
+      "util",
+      "forwards to registered subsystem",
+      "sub",
+      "uses"
+    ],
+    [
+      "sub",
+      "loads general class",
+      "settings",
+      "uses"
+    ],
+    [
+      "sub",
+      "creates via factory",
+      "factory",
+      "uses"
+    ],
+    [
+      "factory",
+      "creates the widget instance",
+      "widget",
+      "dependency"
+    ],
+    [
+      "sub",
+      "tracks current widget",
+      "widget",
+      "owns"
+    ]
+  ]
+}

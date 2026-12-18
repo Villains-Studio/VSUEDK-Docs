@@ -2,7 +2,19 @@
 title: Game Effects Cue System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/game-effects-cue-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/game-effects-cue-system.json";
+
 Bundle reusable presentation effects, such as a sound and an animation, into a cue that Blueprint gameplay or an animation notify can trigger. It does not replace the game logic that decides when to trigger a cue.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Build and invoke a cue
 
@@ -91,3 +103,7 @@ Assign Montage To Play, give the target mesh a compatible Anim Instance and mont
 - **Stop Cue** stops the current effect, notifies the other steps and finishes the cue, which also fires **On Cue Finished**. **On Cue Stopped** and **On Cue Finished** are not the same reason for cleanup. If rewards or other gameplay should occur only after a normal outcome, track that explicitly outside presentation delegates.
 - **Next Effect** or **Previous Effect** moves the index of a playing cue and can finish when it runs out of entries. Do not use manual navigation while another active step still has its own pending callback unless you coordinate the cancellation path.
 - There is no separate project settings panel: settings live on the cue asset, its entries, or the notify. Test a zero-delay cue, one with an output delay, one with invalid input and one cancelled in flight, then test actual audio and camera behavior on the intended local client.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-game-effects-cue-system" />

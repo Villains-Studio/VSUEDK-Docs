@@ -2,9 +2,21 @@
 title: Input Binding System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/input-binding-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/input-binding-system.json";
+
 # Input Binding System
 
 Connects project Blueprint code to Enhanced Input user settings and registration for remappable contexts, not a finished rebinding menu.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -51,3 +63,7 @@ Check the mapping asset uses a stable, player-mappable name distinct from its di
 ## C++ usage and verification
 
 You can depend on `InputBindingSystem` to reference the component from C++, but the plugin's three main hooks are Blueprint-implementable events, not native virtual policy callbacks. For an all-native rebinding flow, use Unreal's Enhanced Input user-settings API directly and resolve it from the intended Local Player. Validate a simple example before using this for the whole menu: bind a single inspection action, deliberately attempt an invalid rebind, then bind a valid key and restart to verify persistence. Test the active context and rebound key separately; a successful registration with an inactive context should not trigger the inspection action.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-input-binding-system" />

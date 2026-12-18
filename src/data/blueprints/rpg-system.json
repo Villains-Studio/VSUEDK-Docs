@@ -1,0 +1,1884 @@
+{
+  "nodes": [
+    {
+      "name": "Create RPG Generic Item",
+      "owner": "URPGFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Data",
+          "RPGItemData",
+          "object"
+        ],
+        [
+          "Generation Data",
+          "RPGItemBaseGenerationData",
+          "object"
+        ],
+        [
+          "Quantity",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Overflow",
+          "Integer",
+          "value"
+        ],
+        [
+          "Return Value",
+          "RPGItem",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create rpg generic item in the active gameplay context."
+    },
+    {
+      "name": "Create RPG Gear Item",
+      "owner": "URPGFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Data",
+          "RPGGearItemData",
+          "object"
+        ],
+        [
+          "Generation Data",
+          "RPGGearItemGenerationData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "RPGGearItem",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create rpg gear item in the active gameplay context."
+    },
+    {
+      "name": "Create RPG Gear Item With Generation Set",
+      "owner": "URPGFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Data",
+          "RPGGearItemData",
+          "object"
+        ],
+        [
+          "Generation Set",
+          "RPGGearItemGenerationSet",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "RPGGearItem",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create rpg gear item with generation set in the active gameplay context."
+    },
+    {
+      "name": "Create RPG Gear Item With Fixed Stats",
+      "owner": "URPGFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Data",
+          "RPGGearItemData",
+          "object"
+        ],
+        [
+          "Generation Data",
+          "RPGGearItemFixedStatsGenerationData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "RPGGearItem",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create rpg gear item with fixed stats in the active gameplay context."
+    },
+    {
+      "name": "Create Item Stat Operation",
+      "owner": "URPGFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Operation",
+          "StatOperation",
+          "object"
+        ],
+        [
+          "Item",
+          "RPGItem",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "StatOperation",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create item stat operation in the active gameplay context."
+    },
+    {
+      "name": "Create Bridge Stat Operation",
+      "owner": "URPGFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Bridge",
+          "StatsBridgeBase",
+          "object"
+        ],
+        [
+          "In Core Stat Data",
+          "CoreStatData",
+          "object"
+        ],
+        [
+          "Special Stat",
+          "SpecialStatData",
+          "object"
+        ],
+        [
+          "Operation Class",
+          "SubclassOf<BridgeStatOperation>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "BridgeStatOperation",
+          "object"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to create bridge stat operation in the active gameplay context."
+    },
+    {
+      "name": "Add Item Stat With Operation",
+      "owner": "URPGGearItem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Stat",
+          "CoreStatData",
+          "object"
+        ],
+        [
+          "Operation",
+          "StatOperation",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to add item stat with operation in the active gameplay context."
+    },
+    {
+      "name": "Add Item Stat With Value",
+      "owner": "URPGGearItem",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stat",
+          "CoreStatData",
+          "object"
+        ],
+        [
+          "Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to add item stat with value in the active gameplay context."
+    },
+    {
+      "name": "Get RPG Gear Item Data",
+      "owner": "URPGGearItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "RPGGearItemData",
+          "object"
+        ]
+      ],
+      "note": "Read rpg gear item data from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get RPG Item Data",
+      "owner": "URPGItem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "RPGItemData",
+          "object"
+        ]
+      ],
+      "note": "Read rpg item data from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Post Generation",
+      "owner": "URPGItem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for post generation; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Set Target Equipment For Compare",
+      "owner": "URPGInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Comparing Equipment",
+          "Equipment",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure target equipment for compare on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Set Target Equip Slot Key For Compare",
+      "owner": "URPGInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure target equip slot key for compare on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Request Compare",
+      "owner": "URPGInventoriesUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Compare",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request compare in the active gameplay context."
+    },
+    {
+      "name": "Is Comparing",
+      "owner": "URPGInventoriesUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether comparing permits the next step."
+    },
+    {
+      "name": "Get Target Comparing Equipment",
+      "owner": "URPGInventoriesUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Equipment",
+          "object"
+        ]
+      ],
+      "note": "Read target comparing equipment from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Comparing Item",
+      "owner": "URPGInventoriesUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "RPGGearItem",
+          "object"
+        ]
+      ],
+      "note": "Read comparing item from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Target Comparing Equip Slot Key",
+      "owner": "URPGInventoriesUtility",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "EquipSlotKey",
+          "object"
+        ]
+      ],
+      "note": "Read target comparing equip slot key from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Try Generate RPG Item",
+      "owner": "URPGItemsGenerator",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Item",
+          "RPGItem",
+          "object"
+        ],
+        [
+          "Generation Data",
+          "RPGItemBaseGenerationData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request generate rpg item and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Generate RPG Gear Item",
+      "owner": "URPGItemsGenerator",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Gear Item",
+          "RPGGearItem",
+          "object"
+        ],
+        [
+          "Generation Data",
+          "RPGGearItemGenerationData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request generate rpg gear item and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Generate RPG Gear Item With Fixed Stats",
+      "owner": "URPGItemsGenerator",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Gear Item",
+          "RPGGearItem",
+          "object"
+        ],
+        [
+          "Generation Data",
+          "RPGGearItemFixedStatsGenerationData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request generate rpg gear item with fixed stats and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Get Stats Bridge",
+      "owner": "UBridgeStatOperation",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "StatsBridgeBase",
+          "object"
+        ]
+      ],
+      "note": "Read stats bridge from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Core Stat Default Value",
+      "owner": "UBridgeStatOperation",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read core stat default value from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Value Of Special Stat",
+      "owner": "UBridgeStatOperation",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Special Stat",
+          "SpecialStatData",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read value of special stat from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Init",
+      "owner": "UCharacterStats",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Equipment",
+          "Equipment",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to init in the active gameplay context."
+    },
+    {
+      "name": "Add Core Stats",
+      "owner": "UCoreStatsContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Core Stats",
+          "Set<CoreStatData>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to add core stats in the active gameplay context."
+    },
+    {
+      "name": "Get Core Stats Values",
+      "owner": "UCoreStatsContainer",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Map<CoreStatData, float>",
+          "object"
+        ]
+      ],
+      "note": "Read core stats values from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Add Special Stats",
+      "owner": "USpecialStatsContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Special Stats",
+          "Set<SpecialStatData>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to add special stats in the active gameplay context."
+    },
+    {
+      "name": "Get Special Stats Values",
+      "owner": "USpecialStatsContainer",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Map<SpecialStatData, float>",
+          "object"
+        ]
+      ],
+      "note": "Read special stats values from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Stats Values Changed",
+      "owner": "UStatsContainer",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for stats values changed; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Add Stats",
+      "owner": "UStatsContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Stats",
+          "Set<StatDataBase>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to add stats in the active gameplay context."
+    },
+    {
+      "name": "Add Stat",
+      "owner": "UStatsContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ],
+        [
+          "Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to add stat in the active gameplay context."
+    },
+    {
+      "name": "Clear Stats",
+      "owner": "UStatsContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to clear stats in the active gameplay context."
+    },
+    {
+      "name": "Remove Stat",
+      "owner": "UStatsContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to remove stat in the active gameplay context."
+    },
+    {
+      "name": "Copy Stats",
+      "owner": "UStatsContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Stats Container",
+          "StatsContainer",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to copy stats in the active gameplay context."
+    },
+    {
+      "name": "Are Stats Equal",
+      "owner": "UStatsContainer",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stats Container",
+          "StatsContainer",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether stats equal permits the next step."
+    },
+    {
+      "name": "Get Value As Int",
+      "owner": "UStatsContainer",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read value as int from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Value As Float",
+      "owner": "UStatsContainer",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read value as float from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Value As String",
+      "owner": "UStatsContainer",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "String",
+          "value"
+        ]
+      ],
+      "note": "Read value as string from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Stats Length",
+      "owner": "UStatsContainer",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read stats length from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Has Value",
+      "owner": "UStatsContainer",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether value permits the next step."
+    },
+    {
+      "name": "Try Set Value",
+      "owner": "UStatsContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ],
+        [
+          "Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request set value and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Try Modify Value",
+      "owner": "UStatsContainer",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ],
+        [
+          "Sum Value",
+          "Float",
+          "value"
+        ],
+        [
+          "Notify Event",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Request modify value and check the returned result before updating gameplay or UI."
+    },
+    {
+      "name": "Get Values",
+      "owner": "UStatsContainer",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Map<StatDataBase, float>",
+          "object"
+        ]
+      ],
+      "note": "Read values from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Result Operation",
+      "owner": "UStatOperation",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read result operation from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Init",
+      "owner": "UStatOperation",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Bind or implement this hook for init; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Calculated Core Stats Values",
+      "owner": "UStatsBridgeBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Stats Bridge",
+          "StatsBridgeBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for calculated core stats values; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "On Calculated Full Stats Values",
+      "owner": "UStatsBridgeBase",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Stats Bridge",
+          "StatsBridgeBase",
+          "object"
+        ]
+      ],
+      "note": "Bind or implement this hook for calculated full stats values; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Get Special Stat By Code Name",
+      "owner": "UStatsBridgeBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Special Stat Code Name",
+          "String",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "SpecialStatData",
+          "object"
+        ]
+      ],
+      "note": "Read special stat by code name from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Core Stat By Code Name",
+      "owner": "UStatsBridgeBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Core Stat Code Name",
+          "String",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "CoreStatData",
+          "object"
+        ]
+      ],
+      "note": "Read core stat by code name from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Full Stats Values",
+      "owner": "UStatsBridgeBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Map<CoreStatData, float>",
+          "object"
+        ]
+      ],
+      "note": "Read full stats values from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Full Stats Container",
+      "owner": "UStatsBridgeBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "CoreStatsContainer",
+          "object"
+        ]
+      ],
+      "note": "Read full stats container from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Full Stat Value As Float",
+      "owner": "UStatsBridgeBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read full stat value as float from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Full Stat Value As Int",
+      "owner": "UStatsBridgeBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read full stat value as int from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Full Stat Value As String",
+      "owner": "UStatsBridgeBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "String",
+          "value"
+        ]
+      ],
+      "note": "Read full stat value as string from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Full Stats Length",
+      "owner": "UStatsBridgeBase",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read full stats length from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Calculate Core Stat Value With Special Stat",
+      "owner": "UStatsBridgeBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Special Stat",
+          "SpecialStatData",
+          "object"
+        ],
+        [
+          "Core Stat Data",
+          "CoreStatData",
+          "object"
+        ],
+        [
+          "Operation Class",
+          "SubclassOf<BridgeStatOperation>",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to calculate core stat value with special stat in the active gameplay context."
+    },
+    {
+      "name": "Calculate All Stats Values",
+      "owner": "UStatsBridgeBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to calculate all stats values in the active gameplay context."
+    },
+    {
+      "name": "Set Full Stat Value",
+      "owner": "UStatsBridgeBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ],
+        [
+          "Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [],
+      "note": "Configure full stat value on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Modify Full Stat Value",
+      "owner": "UStatsBridgeBase",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Stat",
+          "StatDataBase",
+          "object"
+        ],
+        [
+          "Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [],
+      "note": "Call this after its owner is initialized to modify full stat value in the active gameplay context."
+    },
+    {
+      "name": "On Calculate Core Stats Values",
+      "owner": "UStatsBridgeBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to on calculate core stats values in the active gameplay context."
+    },
+    {
+      "name": "On Calculate Full Stats Values",
+      "owner": "UStatsBridgeBase",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to on calculate full stats values in the active gameplay context."
+    },
+    {
+      "name": "Get Player Pawn Stats",
+      "owner": "UStatsUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Player Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "StatsBridgeBase",
+          "object"
+        ]
+      ],
+      "note": "Read player pawn stats from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Player Controller Stats",
+      "owner": "UStatsUtility",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Player Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "StatsBridgeBase",
+          "object"
+        ]
+      ],
+      "note": "Read player controller stats from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "On Request Compare",
+      "owner": "URPGInventoryCompareHandlerSubsystem",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Comparing Item",
+          "RPGGearItem",
+          "object"
+        ],
+        [
+          "Compare",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Bind or implement this hook for request compare; use its declared data rather than polling every frame."
+    },
+    {
+      "name": "Set Target Equipment For Compare",
+      "owner": "URPGInventoryCompareHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "In Comparing Equipment",
+          "Equipment",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure target equipment for compare on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Set Target Equip Slot Key For Compare",
+      "owner": "URPGInventoryCompareHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Equip Slot Key",
+          "EquipSlotKey",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Configure target equip slot key for compare on the owning object before using the dependent workflow."
+    },
+    {
+      "name": "Request Compare",
+      "owner": "URPGInventoryCompareHandlerSubsystem",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Compare",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to request compare in the active gameplay context."
+    },
+    {
+      "name": "Is Comparing",
+      "owner": "URPGInventoryCompareHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this result to decide whether comparing permits the next step."
+    },
+    {
+      "name": "Get Target Comparing Equipment",
+      "owner": "URPGInventoryCompareHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Equipment",
+          "object"
+        ]
+      ],
+      "note": "Read target comparing equipment from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Comparing Item",
+      "owner": "URPGInventoryCompareHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "RPGGearItem",
+          "object"
+        ]
+      ],
+      "note": "Read comparing item from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Target Comparing Equip Slot Key",
+      "owner": "URPGInventoryCompareHandlerSubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "EquipSlotKey",
+          "object"
+        ]
+      ],
+      "note": "Read target comparing equip slot key from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Default Rarity Level",
+      "owner": "URPGRegistrySubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "RPGRarityLevelData",
+          "object"
+        ]
+      ],
+      "note": "Read default rarity level from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Get Rarity Levels",
+      "owner": "URPGRegistrySubsystem",
+      "kind": "pure",
+      "inputs": [],
+      "outputs": [
+        [
+          "Return Value",
+          "Map<Guid, RPGRarityLevelData>",
+          "object"
+        ]
+      ],
+      "note": "Read rarity levels from the configured runtime object before updating dependent gameplay or UI."
+    },
+    {
+      "name": "Draw Custom Polygon",
+      "owner": "URPGWidgetsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Context",
+          "PaintContext",
+          "value"
+        ],
+        [
+          "Points",
+          "Array<Vector2D>",
+          "value"
+        ],
+        [
+          "Brush",
+          "SlateBrushAsset",
+          "object"
+        ],
+        [
+          "Z Order",
+          "Integer",
+          "value"
+        ],
+        [
+          "Tint",
+          "LinearColor",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to draw custom polygon in the active gameplay context."
+    },
+    {
+      "name": "Draw Polygon",
+      "owner": "URPGWidgetsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Context",
+          "PaintContext",
+          "value"
+        ],
+        [
+          "Number Of Sides",
+          "Integer",
+          "value"
+        ],
+        [
+          "Radius",
+          "Vector2D",
+          "value"
+        ],
+        [
+          "Brush",
+          "SlateBrushAsset",
+          "object"
+        ],
+        [
+          "Z Order",
+          "Integer",
+          "value"
+        ],
+        [
+          "Tint",
+          "LinearColor",
+          "value"
+        ],
+        [
+          "Border Brush",
+          "SlateBrushAsset",
+          "object"
+        ],
+        [
+          "Border Tint",
+          "LinearColor",
+          "value"
+        ],
+        [
+          "Border Thickness",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Center",
+          "Vector2D",
+          "value"
+        ],
+        [
+          "Out Points",
+          "Array<Vector2D>",
+          "value"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to draw polygon in the active gameplay context."
+    },
+    {
+      "name": "Draw Polygon With Progress",
+      "owner": "URPGWidgetsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Context",
+          "PaintContext",
+          "value"
+        ],
+        [
+          "Number Of Sides",
+          "Integer",
+          "value"
+        ],
+        [
+          "Radius",
+          "Vector2D",
+          "value"
+        ],
+        [
+          "Progresses",
+          "Array<float>",
+          "value"
+        ],
+        [
+          "Brush",
+          "SlateBrushAsset",
+          "object"
+        ],
+        [
+          "Z Order",
+          "Integer",
+          "value"
+        ],
+        [
+          "Tint",
+          "LinearColor",
+          "value"
+        ],
+        [
+          "Border Brush",
+          "SlateBrushAsset",
+          "object"
+        ],
+        [
+          "Border Tint",
+          "LinearColor",
+          "value"
+        ],
+        [
+          "Border Thickness",
+          "Float",
+          "value"
+        ],
+        [
+          "Min Shrink",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Out Center",
+          "Vector2D",
+          "value"
+        ],
+        [
+          "Out Points",
+          "Array<Vector2D>",
+          "value"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to draw polygon with progress in the active gameplay context."
+    },
+    {
+      "name": "Draw Labels Around Polygon",
+      "owner": "URPGWidgetsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Execute",
+          "Execution",
+          "exec"
+        ],
+        [
+          "Context",
+          "PaintContext",
+          "value"
+        ],
+        [
+          "Points",
+          "Array<Vector2D>",
+          "value"
+        ],
+        [
+          "Center",
+          "Vector2D",
+          "value"
+        ],
+        [
+          "Labels",
+          "Array<Text>",
+          "value"
+        ],
+        [
+          "Z Order",
+          "Integer",
+          "value"
+        ],
+        [
+          "Font Info",
+          "SlateFontInfo",
+          "value"
+        ],
+        [
+          "Text Color",
+          "LinearColor",
+          "value"
+        ],
+        [
+          "Text Offset",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Execution",
+          "exec"
+        ]
+      ],
+      "note": "Call this after its owner is initialized to draw labels around polygon in the active gameplay context."
+    }
+  ],
+  "coverage": "Blueprint-exposed native functions and assignable delegates declared in the audited source baseline. Pins show declared arguments only; Unreal-provided context and target wiring are not shown. Event hooks with return values are implemented as Blueprint function overrides."
+}

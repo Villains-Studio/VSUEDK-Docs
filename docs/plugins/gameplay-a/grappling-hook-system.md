@@ -2,9 +2,21 @@
 title: Grappling Hook System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/grappling-hook-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/grappling-hook-system.json";
+
 # Grappling Hook System
 
 Pairs virtual grapple target discovery with a movement behaviour. The component can maintain several tagged modes.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -60,3 +72,7 @@ Check the mode tag and instantiated behaviours first. If the candidate exists bu
 **Blueprint:** After Begin Play, **Change Mode** takes a known Gameplay Tag and switches to that pair (invalid tags log and do not switch). Check **Is Target Acquired** before using target location/mass; the absent-state results are zero vector and -1 respectively. **Start Hooking** returns the movement behaviour's acceptance result; **Stop Hooking** forwards to the active behaviour. Connect motion and attach events to a rope visual; visual attachment is not gameplay authority. Test start/release first, then cancellation and mode changes.
 
 **C++:** Depend on the runtime `GrapplingHookSystem` module, use the same component API, and implement native Grab Point events on your actor. Invoke Blueprint-compatible interface events via their generated Execute entry points in project code. Verify that only your intended authority owns the gameplay move and that the client sees the rope/animation via your replication path; mode and motion calls are not RPCs.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-grappling-hook-system" />

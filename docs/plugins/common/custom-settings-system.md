@@ -2,7 +2,19 @@
 title: Custom Settings System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/custom-settings-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/custom-settings-system.json";
+
 Use Custom Settings System to store tagged numeric player preferences and apply them through reusable option objects. The settings menu is yours to build; the plugin supplies the storage and application layer.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set it up
 
@@ -78,3 +90,7 @@ if (UCustomGameUserSettings* Settings = UCustomSettingsUtility::GetCustomUserSet
 ```
 
 **Restart test:** The first `LoadSettings` on an instance calls the defaults/apply path after Unreal loads its settings. Thus an Apply test in a single session is not proof that a non-default preference survives cold start. Save a distinct value, fully exit, reopen and inspect it before introducing a settings migration or shipping menu. If it returns to the defaults, inspect the first-load path rather than retrying the slider binding. These startup details were checked in source, not run in Unreal.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-custom-settings-system" />

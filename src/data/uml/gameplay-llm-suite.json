@@ -1,0 +1,74 @@
+{
+  "kind": "class",
+  "caption": "Runtime transport and authoritative persona adapters in the UE 5.7 preview.",
+  "items": [
+    {
+      "id": "sub",
+      "name": "UAICommunicationSubsystem",
+      "kind": "Subsystem",
+      "role": "Validates requests and dispatches text generation."
+    },
+    {
+      "id": "provider",
+      "name": "IAITextProvider",
+      "kind": "Interface",
+      "role": "Provider completion contract."
+    },
+    {
+      "id": "local",
+      "name": "Local text provider",
+      "kind": "Internal adapter",
+      "role": "Connects to a separately hosted local model."
+    },
+    {
+      "id": "component",
+      "name": "UAINpcPersonaComponent",
+      "kind": "Component",
+      "role": "Loads instructions and constructs a dialogue request."
+    },
+    {
+      "id": "asset",
+      "name": "UAINpcPersonaAsset",
+      "kind": "Data asset",
+      "role": "Authored persona source."
+    },
+    {
+      "id": "data",
+      "name": "FAINpcPersonaData",
+      "kind": "Struct",
+      "role": "Name, personality, background and response style."
+    }
+  ],
+  "edges": [
+    [
+      "sub",
+      "holds provider",
+      "provider",
+      "owns"
+    ],
+    [
+      "local",
+      "provides text",
+      "provider",
+      "implements"
+    ],
+    [
+      "component",
+      "requests text",
+      "sub",
+      "uses"
+    ],
+    [
+      "component",
+      "reads when configured",
+      "asset",
+      "uses"
+    ],
+    [
+      "asset",
+      "stores persona",
+      "data",
+      "owns"
+    ]
+  ]
+}

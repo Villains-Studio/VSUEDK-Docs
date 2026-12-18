@@ -1,0 +1,86 @@
+{
+  "nodes": [],
+  "coverage": "One representative function graph was extracted locally in Unreal Engine 5.7. Other bundled widget and Blueprint function-library graphs remain unverified.",
+  "actual": [
+    {
+      "kind": "extracted",
+      "caption": "BFL_InputGlyphUtility \u00b7 GetInputKeyName. The data path transforms the key display name into a Name; the execution wire leads directly to the return node.",
+      "items": [
+        {
+          "id": "entry",
+          "name": "Function Entry",
+          "kind": "entry",
+          "role": "Provides the Key input."
+        },
+        {
+          "id": "display",
+          "name": "Get Key Display Name",
+          "kind": "pure",
+          "role": "Returns the display text for the input key."
+        },
+        {
+          "id": "text",
+          "name": "Text to String",
+          "kind": "pure",
+          "role": "Converts display text to a string."
+        },
+        {
+          "id": "replace",
+          "name": "Replace",
+          "kind": "pure",
+          "role": "Transforms the display string before lookup."
+        },
+        {
+          "id": "name",
+          "name": "String to Name",
+          "kind": "pure",
+          "role": "Converts the resulting string to a Name."
+        },
+        {
+          "id": "result",
+          "name": "Function Result",
+          "kind": "return",
+          "role": "Outputs the resulting key name."
+        }
+      ],
+      "edges": [
+        [
+          "entry",
+          "passes Key to Key on",
+          "display",
+          "wire"
+        ],
+        [
+          "display",
+          "passes Return Value to In Text on",
+          "text",
+          "wire"
+        ],
+        [
+          "text",
+          "passes Return Value to Source String on",
+          "replace",
+          "wire"
+        ],
+        [
+          "replace",
+          "passes Return Value to In String on",
+          "name",
+          "wire"
+        ],
+        [
+          "name",
+          "passes Return Value to Return Value on",
+          "result",
+          "wire"
+        ],
+        [
+          "entry",
+          "routes Then to Execute on",
+          "result",
+          "wire"
+        ]
+      ]
+    }
+  ]
+}

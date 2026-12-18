@@ -1,6 +1,18 @@
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/inventory-save-bridge.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/inventory-save-bridge.json";
+
 # Inventory Save Bridge
 
 Connect an `UInventoryBase` to Save System without making the inventory itself responsible for choosing or writing save slots. The bridge records item data identifiers and per-item save data; the Inventory System's item registry supplies the definitions needed when loading.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Prerequisites and setup
 
@@ -52,3 +64,7 @@ The plugin ships compatibility redirects for the renamed inventory save behavior
 - **FInventorySaveBridgeModule** registers the Unreal module and logging; it is engine-owned and is not a gameplay entry point.
 
 As a custom-item check, give a flashlight a runtime charge value different from the asset default. Save via the custom mapped item class, restart, and verify both charge and grid rotation. Then repeat with a missing mapping to confirm your test actually detects lost subtype data.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-inventory-save-bridge" />

@@ -2,9 +2,21 @@
 title: Combat Event System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/combat-event-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/combat-event-system.json";
+
 # Combat Event System
 
 Broadcasts a game-specific defeat event within the world. The plugin does not compute damage or decide when the actor is defeated.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up
 
@@ -58,3 +70,7 @@ void PublishTrainingDefeat(UWorld* World, AActor* Defeated, AActor* InstigatorAc
 ```
 
 Use either the explicit-world route or the convenience route for one logical transition, not both. Verify one event for one virtual defeat, no second event after another hit, no error with an empty Killer, and separation across two PIE worlds. Replicate your score/state through the game rather than expecting the multicast delegate to cross the network.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-combat-event-system" />

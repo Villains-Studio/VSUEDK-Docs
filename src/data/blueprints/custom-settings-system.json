@@ -1,0 +1,964 @@
+{
+  "nodes": [
+    {
+      "name": "Set Custom Option",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Write a tagged preference within its configured range."
+    },
+    {
+      "name": "Try Get Custom Option",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Out Value",
+          "Float",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Read a preference, and consume Out Value only when found."
+    },
+    {
+      "name": "Disable Preset",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Use Disable Preset from UCustomGameUserSettings as part of this plugin’s workflow."
+    },
+    {
+      "name": "Set Settings With Preset",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Preset Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set settings with preset on UCustomGameUserSettings."
+    },
+    {
+      "name": "Set Settings With Preset By Index",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Preset Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set settings with preset by index on UCustomGameUserSettings."
+    },
+    {
+      "name": "Set All To Defaults",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set all to defaults on UCustomGameUserSettings."
+    },
+    {
+      "name": "Set All Custom Options To Defaults",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set all custom options to defaults on UCustomGameUserSettings."
+    },
+    {
+      "name": "Set Custom Options To Defaults",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Tags",
+          "Gameplay Tag Array",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set custom options to defaults on UCustomGameUserSettings."
+    },
+    {
+      "name": "Reset To File Settings",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Reload the saved configuration before refreshing the menu."
+    },
+    {
+      "name": "Is Using Preset",
+      "owner": "UCustomGameUserSettings",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use this Boolean to check whether using preset."
+    },
+    {
+      "name": "Try Get Current Preset Tag",
+      "owner": "UCustomGameUserSettings",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Preset Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Out Preset Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of get current preset tag only when the success pin is true."
+    },
+    {
+      "name": "Try Get Preset",
+      "owner": "UCustomGameUserSettings",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Preset Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Preset",
+          "Preset Options Data",
+          "value"
+        ],
+        [
+          "Out Preset Index",
+          "Integer",
+          "value"
+        ],
+        [
+          "Return Value",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "note": "Use the result of get preset only when the success pin is true."
+    },
+    {
+      "name": "Get Custom Option Max Value",
+      "owner": "UCustomGameUserSettings",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read custom option max value from UCustomGameUserSettings."
+    },
+    {
+      "name": "Get Custom Option Min Value",
+      "owner": "UCustomGameUserSettings",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Out Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Read custom option min value from UCustomGameUserSettings."
+    },
+    {
+      "name": "Apply All Settings",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Check For Command Line Overrides",
+          "Boolean",
+          "bool"
+        ],
+        [
+          "Apply Resolution Settings",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Apply current options; choose whether to request resolution application."
+    },
+    {
+      "name": "Set Quality Level",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Quality Type",
+          "Quality Type",
+          "value"
+        ],
+        [
+          "Quality Level",
+          "Quality Level",
+          "value"
+        ],
+        [
+          "Notify",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set quality level on UCustomGameUserSettings."
+    },
+    {
+      "name": "Get Quality Level",
+      "owner": "UCustomGameUserSettings",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Quality Type",
+          "Quality Type",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Quality Level",
+          "value"
+        ]
+      ],
+      "note": "Read quality level from UCustomGameUserSettings."
+    },
+    {
+      "name": "Set AA Method",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ],
+        [
+          "Method",
+          "Integer",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Set the renderer method number, not the anti-aliasing quality tier."
+    },
+    {
+      "name": "Set AA Method To Default",
+      "owner": "UCustomGameUserSettings",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Restore the method from the renderer configuration."
+    },
+    {
+      "name": "Get AA Method",
+      "owner": "UCustomGameUserSettings",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read aa method from UCustomGameUserSettings."
+    },
+    {
+      "name": "Get Default AA Method",
+      "owner": "UCustomGameUserSettings",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Custom Game User Settings",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Read default aa method from UCustomGameUserSettings."
+    },
+    {
+      "name": "On Custom Option Changed",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Preview an edit or refresh the value in your UI."
+    },
+    {
+      "name": "On Quality Level Changed",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Quality Type",
+          "Quality Type",
+          "value"
+        ],
+        [
+          "Quality Level",
+          "Quality Level",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to quality level changed in the owning Blueprint."
+    },
+    {
+      "name": "On Preset Changed",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Preset Tag",
+          "Gameplay Tag",
+          "value"
+        ],
+        [
+          "Preset Index",
+          "Integer",
+          "value"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to preset changed in the owning Blueprint."
+    },
+    {
+      "name": "On Disable Preset",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to disable preset in the owning Blueprint."
+    },
+    {
+      "name": "On Custom Settings Applied",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Apply the selected setting to gameplay or presentation."
+    },
+    {
+      "name": "On Reset All To Defaults",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to reset all to defaults in the owning Blueprint."
+    },
+    {
+      "name": "On Reset Video To Defaults",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to reset video to defaults in the owning Blueprint."
+    },
+    {
+      "name": "On Reset Custom Options To Defaults",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to reset custom options to defaults in the owning Blueprint."
+    },
+    {
+      "name": "On Custom Settings Reset To Current",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to custom settings reset to current in the owning Blueprint."
+    },
+    {
+      "name": "On Custom Settings Reset To File",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to custom settings reset to file in the owning Blueprint."
+    },
+    {
+      "name": "On Custom Settings UI Needs Update",
+      "owner": "UCustomGameUserSettings",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Bind this delegate before the operation. Respond to custom settings ui needs update in the owning Blueprint."
+    },
+    {
+      "name": "On Init",
+      "owner": "UCustomOptionObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Prepare a custom option for the current game world."
+    },
+    {
+      "name": "On Custom Settings Applied",
+      "owner": "UCustomOptionObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Apply the selected setting to gameplay or presentation."
+    },
+    {
+      "name": "On Custom Option Changed",
+      "owner": "UCustomOptionObject",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Value",
+          "Float",
+          "value"
+        ]
+      ],
+      "note": "Preview an edit or refresh the value in your UI."
+    },
+    {
+      "name": "Get Custom User Settings",
+      "owner": "UCustomSettingsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Custom Game User Settings",
+          "object"
+        ]
+      ],
+      "note": "Get the configured settings instance before reading or editing preferences."
+    }
+  ],
+  "coverage": "Native Blueprint declarations and Blueprint-assignable delegate signatures; inherited Unreal settings and the Enhanced Input modifier Details panels are not repeated. Pin names are normalized for readability.",
+  "flow": {
+    "title": "Apply a tagged preference",
+    "caption": "An illustrative call sequence using native Blueprint nodes. Validate the settings object before sending it to the two target pins.",
+    "nodes": [
+      {
+        "name": "Get Custom User Settings",
+        "owner": "UCustomSettingsUtility",
+        "kind": "call",
+        "inputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Exec",
+            "exec"
+          ],
+          [
+            "Return Value",
+            "Custom Game User Settings",
+            "object"
+          ]
+        ],
+        "note": "Get the configured settings instance before reading or editing preferences.",
+        "link": "Settings object → Target"
+      },
+      {
+        "name": "Set Custom Option",
+        "owner": "UCustomGameUserSettings",
+        "kind": "call",
+        "inputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ],
+          [
+            "Target",
+            "Custom Game User Settings",
+            "object"
+          ],
+          [
+            "Tag",
+            "Gameplay Tag",
+            "value"
+          ],
+          [
+            "Value",
+            "Float",
+            "value"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Exec",
+            "exec"
+          ]
+        ],
+        "note": "Write a tagged preference within its configured range.",
+        "link": "Then → Exec"
+      },
+      {
+        "name": "Apply All Settings",
+        "owner": "UCustomGameUserSettings",
+        "kind": "call",
+        "inputs": [
+          [
+            "Exec",
+            "Exec",
+            "exec"
+          ],
+          [
+            "Target",
+            "Custom Game User Settings",
+            "object"
+          ],
+          [
+            "Check For Command Line Overrides",
+            "Boolean",
+            "bool"
+          ],
+          [
+            "Apply Resolution Settings",
+            "Boolean",
+            "bool"
+          ]
+        ],
+        "outputs": [
+          [
+            "Then",
+            "Exec",
+            "exec"
+          ]
+        ],
+        "note": "Apply current options; choose whether to request resolution application."
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "kind": "class",
+  "caption": "Game-instance services coordinate persistence. Actor-side savers marshal data through behavior instances into the current slot.",
+  "items": [
+    {
+      "id": "cfg",
+      "name": "USaveSystemSettings",
+      "kind": "Config object",
+      "role": "Selects payload classes and autosave options."
+    },
+    {
+      "id": "sub",
+      "name": "USaveSubsystem",
+      "kind": "Game-instance subsystem",
+      "role": "Creates configured managers during initialization."
+    },
+    {
+      "id": "manager",
+      "name": "USaveManager",
+      "kind": "Manager",
+      "role": "Coordinates slot state, disk operations and notifications."
+    },
+    {
+      "id": "auto",
+      "name": "UAutoSaveManager",
+      "kind": "Manager",
+      "role": "Schedules and rotates timed saves when enabled."
+    },
+    {
+      "id": "game",
+      "name": "UDefaultSaveGame",
+      "kind": "Save game",
+      "role": "Holds the normal or shared slot's serialized records."
+    },
+    {
+      "id": "saver",
+      "name": "USaver",
+      "kind": "Actor component",
+      "role": "Subscribes to manager events and runs owned behaviors."
+    },
+    {
+      "id": "behavior",
+      "name": "USaveBehaviour",
+      "kind": "Instanced behavior",
+      "role": "Captures or restores actor/component state."
+    },
+    {
+      "id": "payload",
+      "name": "USaveDataBase",
+      "kind": "Payload",
+      "role": "Encapsulates data for serialization or restoration."
+    },
+    {
+      "id": "facade",
+      "name": "USSUtility",
+      "kind": "Blueprint library",
+      "role": "Provides gameplay entry points to the managers."
+    }
+  ],
+  "edges": [
+    [
+      "sub",
+      "reads",
+      "cfg",
+      "uses"
+    ],
+    [
+      "sub",
+      "owns",
+      "manager",
+      "owns"
+    ],
+    [
+      "sub",
+      "optionally owns",
+      "auto",
+      "owns"
+    ],
+    [
+      "auto",
+      "requests saves from",
+      "manager",
+      "uses"
+    ],
+    [
+      "manager",
+      "holds slot instances of",
+      "game",
+      "owns"
+    ],
+    [
+      "saver",
+      "subscribes to",
+      "manager",
+      "uses"
+    ],
+    [
+      "saver",
+      "owns",
+      "behavior",
+      "owns"
+    ],
+    [
+      "behavior",
+      "works with",
+      "payload",
+      "uses"
+    ],
+    [
+      "facade",
+      "routes calls to",
+      "manager",
+      "uses"
+    ]
+  ]
+}

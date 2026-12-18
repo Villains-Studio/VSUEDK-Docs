@@ -1,0 +1,98 @@
+{
+  "kind": "class",
+  "caption": "The game-instance subsystem creates the author-configured seasons; their runtime objects hold progression, tier and reward state.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "UBattlePassSubsystem",
+      "kind": "subsystem",
+      "role": "Loads tagged passes and save mode"
+    },
+    {
+      "id": "n1",
+      "name": "UBattlePassSystemSettings",
+      "kind": "settings",
+      "role": "Registers data and activation policy"
+    },
+    {
+      "id": "n2",
+      "name": "UBattlePass",
+      "kind": "runtime",
+      "role": "Live season projection"
+    },
+    {
+      "id": "n3",
+      "name": "UBattlePassData",
+      "kind": "asset",
+      "role": "Defines curve and tiers"
+    },
+    {
+      "id": "n4",
+      "name": "UBattlePassProgression",
+      "kind": "runtime",
+      "role": "Calculates level and residual XP"
+    },
+    {
+      "id": "n5",
+      "name": "UBattlePassTier",
+      "kind": "runtime",
+      "role": "Owns authored rewards"
+    },
+    {
+      "id": "n6",
+      "name": "UBattlePassReward",
+      "kind": "runtime",
+      "role": "Combines level and tier lock"
+    },
+    {
+      "id": "n7",
+      "name": "UBattlePassSaveModeBase",
+      "kind": "strategy",
+      "role": "Observes save/load contract"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "loads settings",
+      "n1",
+      "uses"
+    ],
+    [
+      "n0",
+      "creates passes",
+      "n2",
+      "owns"
+    ],
+    [
+      "n0",
+      "selects save mode",
+      "n7",
+      "owns"
+    ],
+    [
+      "n2",
+      "reads definition",
+      "n3",
+      "uses"
+    ],
+    [
+      "n2",
+      "creates progression",
+      "n4",
+      "owns"
+    ],
+    [
+      "n2",
+      "creates tiers",
+      "n5",
+      "owns"
+    ],
+    [
+      "n5",
+      "creates rewards",
+      "n6",
+      "owns"
+    ]
+  ]
+}

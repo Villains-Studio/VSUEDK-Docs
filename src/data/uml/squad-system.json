@@ -1,0 +1,98 @@
+{
+  "kind": "class",
+  "caption": "World-owned squad objects and component-replicated member state serve different roles; the relationship does not imply client replication of the squad object.",
+  "items": [
+    {
+      "id": "n0",
+      "name": "USquadSubsystem",
+      "kind": "subsystem",
+      "role": "Owns formation and squad lifecycle"
+    },
+    {
+      "id": "n1",
+      "name": "USquad",
+      "kind": "runtime",
+      "role": "Tracks member collection and leader"
+    },
+    {
+      "id": "n2",
+      "name": "USquadMember",
+      "kind": "component",
+      "role": "Owns member behavior and replicated identity"
+    },
+    {
+      "id": "n3",
+      "name": "USquadEvaluator",
+      "kind": "strategy",
+      "role": "Evaluates formation and leader choices"
+    },
+    {
+      "id": "n4",
+      "name": "USquadHandler",
+      "kind": "strategy",
+      "role": "Squad-wide lifecycle extension"
+    },
+    {
+      "id": "n5",
+      "name": "UMemberObjectBase",
+      "kind": "strategy",
+      "role": "Member extension-object base"
+    },
+    {
+      "id": "n6",
+      "name": "UMembershipHandler",
+      "kind": "strategy",
+      "role": "Handles membership lifecycle"
+    },
+    {
+      "id": "n7",
+      "name": "ULeaderController",
+      "kind": "strategy",
+      "role": "Coordinates leader responsibilities"
+    }
+  ],
+  "edges": [
+    [
+      "n0",
+      "owns squads",
+      "n1",
+      "owns"
+    ],
+    [
+      "n0",
+      "creates evaluator",
+      "n3",
+      "owns"
+    ],
+    [
+      "n1",
+      "tracks members",
+      "n2",
+      "association"
+    ],
+    [
+      "n1",
+      "owns squad handlers",
+      "n4",
+      "owns"
+    ],
+    [
+      "n2",
+      "creates member extensions",
+      "n5",
+      "owns"
+    ],
+    [
+      "n6",
+      "membership-specific behavior",
+      "n5",
+      "extends"
+    ],
+    [
+      "n7",
+      "leadership-specific behavior",
+      "n5",
+      "extends"
+    ]
+  ]
+}

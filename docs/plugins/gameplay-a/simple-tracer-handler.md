@@ -2,9 +2,21 @@
 title: Simple Tracer Handler
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/simple-tracer-handler.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/simple-tracer-handler.json";
+
 # Simple Tracer Handler
 
 A Blueprint-driven Unreal combat trace tool. Despite the name, its bundled assets point to animation-driven collision queries and filtering, not merely a line-rendering effect. Use it for virtual game hits and author any cosmetic tracer separately.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## Set up an isolated virtual practice target
 
@@ -27,3 +39,7 @@ A Blueprint-driven Unreal combat trace tool. Despite the name, its bundled asset
 For a native project, own your gameplay/authority interface in C++, attach the provided components in a derived Blueprint, and pass their validated results back into that interface. Do not depend on Blueprint node names extracted from metadata as a native API. So far the asset classes, dependencies and serialized symbols are verified; exact graphs and runtime behavior require an Editor test.
 
 In an illustrative virtual test room, play the same mock attack animation on three trials: one in range, one out of range, and one with a filter rejection. Log **begin**, **candidate**, **accepted candidate**, and **end** separately. If a candidate appears outside the active animation window, check notify cleanup. If a candidate appears but no gameplay effect occurs, check the attack wrapper and authority separately. In listen-server and remote-client PIE, verify that damage state changes only once and that presentation still occurs on the intended clients.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-simple-tracer-handler" />

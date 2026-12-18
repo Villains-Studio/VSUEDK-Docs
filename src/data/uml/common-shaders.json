@@ -1,0 +1,86 @@
+{
+  "kind": "asset",
+  "caption": "Content inventory, not a reconstruction of the binary graphs. Edges indicate that the plugin ships each named asset.",
+  "items": [
+    {
+      "id": "pkg",
+      "name": "Common Shaders",
+      "kind": "Plugin",
+      "role": "Content-only package; no native module."
+    },
+    {
+      "id": "fresnel",
+      "name": "M_FresnelHighlight",
+      "kind": "Material",
+      "role": "Highlight collection material."
+    },
+    {
+      "id": "outline",
+      "name": "M_OutlineHighlight",
+      "kind": "Material",
+      "role": "Alternate material in the highlight collection."
+    },
+    {
+      "id": "highlight",
+      "name": "AC_Highlitgher",
+      "kind": "Blueprint asset",
+      "role": "Highlight-folder asset; graph not verified."
+    },
+    {
+      "id": "psx",
+      "name": "M_PSXShader",
+      "kind": "Material",
+      "role": "Asset in the PostProcess folder."
+    },
+    {
+      "id": "snap",
+      "name": "MF_VertexSnapping",
+      "kind": "Material function",
+      "role": "Reusable vertex-snapping graph asset."
+    },
+    {
+      "id": "mpc",
+      "name": "MPC_VertexSnapping",
+      "kind": "Material parameter collection",
+      "role": "Collection shipped with the snapping assets."
+    }
+  ],
+  "edges": [
+    [
+      "pkg",
+      "ships",
+      "fresnel",
+      "owns"
+    ],
+    [
+      "pkg",
+      "ships",
+      "outline",
+      "owns"
+    ],
+    [
+      "pkg",
+      "ships",
+      "highlight",
+      "owns"
+    ],
+    [
+      "pkg",
+      "ships",
+      "psx",
+      "owns"
+    ],
+    [
+      "pkg",
+      "ships",
+      "snap",
+      "owns"
+    ],
+    [
+      "pkg",
+      "ships",
+      "mpc",
+      "owns"
+    ]
+  ]
+}

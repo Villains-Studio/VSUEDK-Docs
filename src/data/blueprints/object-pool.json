@@ -1,0 +1,510 @@
+{
+  "nodes": [
+    {
+      "name": "On Pooled Actor Begin Play",
+      "owner": "PooledActor",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Reinitialize gameplay state when a reused actor is enabled."
+    },
+    {
+      "name": "On Pooled Actor End Play",
+      "owner": "PooledActor",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Stop per-use work when the actor is returned to the pool."
+    },
+    {
+      "name": "Event Assign Actor Pool",
+      "owner": "PooledActor",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "In Actor Pool",
+          "Actor Pool",
+          "object"
+        ]
+      ],
+      "note": "Record the owning pool on a custom pooled actor."
+    },
+    {
+      "name": "Assign Actor Pool",
+      "owner": "PooledActor",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Pooled Actor",
+          "object"
+        ],
+        [
+          "In Actor Pool",
+          "Actor Pool",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Record the owning pool on a custom pooled actor."
+    },
+    {
+      "name": "Event Get Actor Pool",
+      "owner": "PooledActor",
+      "kind": "event",
+      "inputs": [
+        [
+          "Return Value",
+          "Actor Pool",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Read the actor’s assigned pool before handing it back. Blueprint function override; Return Value is supplied by its return node."
+    },
+    {
+      "name": "Event Release Pooled Actor",
+      "owner": "PooledActor",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "End a pooled actor’s use through its pooling contract."
+    },
+    {
+      "name": "Release Pooled Actor",
+      "owner": "PooledActor",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Pooled Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "End a pooled actor’s use through its pooling contract."
+    },
+    {
+      "name": "Event Clear Pooled Actor",
+      "owner": "PooledActor",
+      "kind": "event",
+      "inputs": [],
+      "outputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Reset actor-specific state for the next acquisition."
+    },
+    {
+      "name": "Clear Pooled Actor",
+      "owner": "PooledActor",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Pooled Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Reset actor-specific state for the next acquisition."
+    },
+    {
+      "name": "Get Pool By Tag",
+      "owner": "UPoolsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Pool Tag",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Actor Pool",
+          "object"
+        ]
+      ],
+      "note": "Look up an initialized pool by its Gameplay Tag."
+    },
+    {
+      "name": "Get Pool By Class",
+      "owner": "UPoolsUtility",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Actor Class",
+          "Actor Class",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Actor Pool",
+          "object"
+        ]
+      ],
+      "note": "Look up an initialized pool by its configured actor class."
+    },
+    {
+      "name": "Destroy Pool",
+      "owner": "UActorPool",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Actor Pool",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Tear down a pool you own; use Release Actor for normal reuse."
+    },
+    {
+      "name": "Get Pool Tag",
+      "owner": "UActorPool",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Actor Pool",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Gameplay Tag",
+          "value"
+        ]
+      ],
+      "note": "Identify which tagged pool supplied the actor."
+    },
+    {
+      "name": "Get Actor Class",
+      "owner": "UActorPool",
+      "kind": "pure",
+      "inputs": [
+        [
+          "Target",
+          "Actor Pool",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Return Value",
+          "Actor Class",
+          "object"
+        ]
+      ],
+      "note": "Inspect the class this pool is configured to create."
+    },
+    {
+      "name": "Acquire Actor At Location",
+      "owner": "UActorPool",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Actor Pool",
+          "object"
+        ],
+        [
+          "Location",
+          "Vector",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Request an actor at a location; handle an empty capped pool."
+    },
+    {
+      "name": "Acquire Actor At Location And Rotation",
+      "owner": "UActorPool",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Actor Pool",
+          "object"
+        ],
+        [
+          "Location",
+          "Vector",
+          "value"
+        ],
+        [
+          "Rotation",
+          "Rotator",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Request an actor with a position and facing; handle an empty capped pool."
+    },
+    {
+      "name": "Acquire Actor",
+      "owner": "UActorPool",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Actor Pool",
+          "object"
+        ],
+        [
+          "Spawn Transform",
+          "Transform",
+          "value"
+        ],
+        [
+          "Apply Scale",
+          "Boolean",
+          "bool"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Actor",
+          "object"
+        ]
+      ],
+      "note": "Acquire a reusable actor at a transform; check the returned object before use."
+    },
+    {
+      "name": "Release Actor",
+      "owner": "UActorPool",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Actor Pool",
+          "object"
+        ],
+        [
+          "In Actor",
+          "Actor",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ]
+      ],
+      "note": "Return the matching actor to this pool instead of destroying it."
+    },
+    {
+      "name": "Create Pool",
+      "owner": "UObjectPoolFactory",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Pool Data",
+          "Actor Pool Data",
+          "value"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Actor Pool",
+          "object"
+        ]
+      ],
+      "note": "Create a pool manually only when the configured subsystem does not own it."
+    },
+    {
+      "name": "Get Actor Pool",
+      "owner": "PooledActor",
+      "kind": "call",
+      "inputs": [
+        [
+          "Exec",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Target",
+          "Object",
+          "object"
+        ]
+      ],
+      "outputs": [
+        [
+          "Then",
+          "Exec",
+          "exec"
+        ],
+        [
+          "Return Value",
+          "Actor Pool",
+          "object"
+        ]
+      ],
+      "note": "Read the actor’s assigned pool before handing it back."
+    }
+  ],
+  "coverage": "Native Blueprint signatures only, including interface calls and implementation hooks. The implicit world context for Create Pool is intentionally omitted."
+}

@@ -2,9 +2,21 @@
 title: Simple Perception System
 ---
 
+import ArchitectureDiagram from "@site/src/components/ArchitectureDiagram";
+import GuideJumpLinks from "@site/src/components/GuideJumpLinks";
+import architectureDiagram from "@site/src/data/uml/simple-perception-system.json";
+import BlueprintNodeCatalog from "@site/src/components/BlueprintNodeCatalog";
+import blueprintNodes from "@site/src/data/blueprints/simple-perception-system.json";
+
 # Simple Perception System
 
 Give an Unreal actor sight, damage awareness, and a short memory of actors that it can no longer sense directly. Use a Perception Config Data asset to define what to detect; consume the component's events or query its current state from your AI.
+
+<GuideJumpLinks />
+
+## Blueprint node reference
+
+<BlueprintNodeCatalog data={blueprintNodes} />
 
 ## First setup
 
@@ -71,3 +83,7 @@ For custom sensors or validators, extend the respective base class and put the c
 Let a robot detect a moving inspection drone in an unobstructed corridor. Once the record says **Direct**, move the drone behind a blocking wall and leave it there past the memory duration. Check that the robot preserves the last known transform while remembered, and that the record eventually disappears. Test a drone hitting the robot with the game's Unreal damage path separately, comparing a Pawn instigator to a non-Pawn damage source.
 
 In networked play, consume perception as gameplay truth on the server and replicate the resulting AI state if clients need it. The component does not provide perception RPCs. If sight fails, inspect the config asset, sphere collision response, range, facing and line of sight in that order. If only damage memory fails, verify the owner received the event and the source passed the class filter.
+
+## UML and architecture
+
+<ArchitectureDiagram data={architectureDiagram} diagramId="uml-simple-perception-system" />
