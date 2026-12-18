@@ -34,3 +34,18 @@ In a networked project, save and load the quest manager that owns canonical prog
 ### Validate a real save migration
 
 Build a scratch profile with one quest in progress and one completed. Track the first, complete a task at a nonzero sequential position, and record the expected state, count and tracked quest. Load in a fresh session and compare each value independently. Next, exercise a renamed definition using a copy; either migrate its identifier in your project adapter or handle its omission intentionally. Do not rely on the baseline adapter for production sequential progress.
+
+## Configuration and Blueprint boundary
+
+There is no standalone settings panel or preset Save Behaviour. Set slot scope, behavior identity and trigger timing on your project's Saver. Quest definition names determine save keys; use a stable naming or migration plan. An absent tracked objective is represented by None. Generic task records capture achieved/not achieved; count tasks additionally capture their current integer count. A non-count task has no additional count to restore.
+
+Use Blueprint for quest setup and for inspecting exposed fields such as Saved Status, Saved Quests or Saved Achieve Count. Do not expect dedicated **Save Quest Log** or **Load Quest Log** nodes from this bridge. The derived adapter headers add no BlueprintCallable methods; connect the Saver via a project-owned C++ behavior or a Blueprint integration explicitly provided by your own project.
+
+## C++ classes and call sequence
+
+- **UQuestLogSaveData** is the root save data. Construct it through your save integration and pass the initialized `UQuestManager` to **SaveObjectData** or **LoadObjectData**; wrong or invalid object types return false. Keep the saved quest map and tracked key in this root. Child errors are not an atomic rollback of the log; check specific restored values.
+- **UQuestSaveData** is created by the log adapter for each quest. **SaveObjectData** accepts a quest instance, extracts status and makes child task records. **LoadObjectData** accepts an existing quest, resolves each saved task by its definition name and restores it. It does not create quest definitions or restore the saved sequential index. In the baseline, the save path also reports failure for non-sequential quest types after collecting common fields; the parent adapter does not treat the child return as confirmation that a whole quest round-tripped.
+- **UTaskSaveData** is owned conceptually by the quest record. Its save/load methods accept a valid `UTaskBase`; use a count task to exercise the extra count field. Load can invoke task completion handling for an achieved task. Make project rewards and notifications idempotent and test that replaying a save does not grant another reward.
+- **FQuestSaveBridgeModule** is opened by Unreal. It provides no gameplay configuration or call sequence.
+
+A practical partial-success test is to remove a single task definition in a scratch build, load a copied slot, and compare the expected missing task with the restored quest status. This catches integrations that only verify the return from loading the log.
