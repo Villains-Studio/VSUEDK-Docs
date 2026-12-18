@@ -27,3 +27,5 @@ If tuning a capped pool, choose how to handle a failed acquisition deliberately,
 - Release a marker, reacquire it, and verify that custom state, collision, and active effects behave as intended. Clear timers on release so stale callbacks cannot affect the next lease.
 - If lookup returns null, check the exact GameMode class in World Settings, the pool tag or queried actor class, and the order of world initialization.
 - If multiple PIE worlds are open, inspect which world or server your caller is running in. Do not carry a pooled actor reference across map loads.
+
+[See the visual Blueprint example and C++ snippet](../../guides/object-pool.md).

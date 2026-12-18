@@ -19,3 +19,5 @@ Use **Echo** on one client to confirm the input and output device, then leave th
 - **Positional join fails:** verify the token service targets the exact channel identifier produced for the positional channel, including its 3D properties. Diagnose by result/status and do not log bearer tokens or signing material.
 - **Joined but proximity is wrong:** confirm only the relevant local voice source contributes position, both actors share the same coordinate basis, and the selected audio route is the positional channel. Verify near/far/return behavior with two clients after every positional change. A pass in Echo does not validate attenuation or panning.
 - **Speech stops after leaving or travelling:** check session teardown behavior and whether your new level or possession reattaches the intended position source. Rejoin explicitly if your game does not use automatic join.
+
+[See the visual Blueprint example and two-client checklist](../../guides/positional-voice.md).
