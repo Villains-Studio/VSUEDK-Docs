@@ -34,3 +34,15 @@ Check success, timeout and deactivation, then repeat to detect leftover input or
 The subsystem is local-player scoped. Spawn after the relevant controller and input component are ready, and handle a null return rather than immediately accessing the QTE. Spawning a new event first deactivates the currently stored one; coordinate overlapping requests, particularly when replacing a running prompt would discard a player's attempt. With auto-activation off, bind UI or gameplay callbacks before calling `Activate`. The QTE object can notify a widget or payload that implements the QTE handler interface, in addition to exposing the start and finish delegates.
 
 Test input success, timeout and replacement by a second request. Once the first prompt ends, verify that pressing its key no longer resolves it and that its widget is removed. In split-screen, use the actual interacting local player's subsystem and verify that ownership and prompts do not cross. A local QTE result is an input outcome, not authority to change shared gameplay; validate and apply shared consequences through your project's networking.
+
+## Class map and authored inputs
+
+- **`UQTEData`** is the authored definition; choose the corresponding QTE object/widget settings and test timing in the project where the actual input mappings are present.
+- **`UQTESubsystem`** is scoped to the local player. It gets that player's controller/input component when asked to spawn an event; never use the wrong local player in split-screen.
+- **`UQTEObject`** owns runtime activation, tick, timer, bound input and finish state. Extend it for a new input rule, then select that class in the definition and validate initialization, success, timeout and cleanup. The manager stores the active instance rather than actors owning parallel QTE objects.
+- **`UQTEHandler` / `IQTEHandler`** define init/start/process/finish callbacks used by compatible widgets or payloads. Treat callbacks as result/presentation events rather than initiating another event unconditionally inside them. **`UQTERequestUser` / `IQTERequestUser`** provide the request-side extension contract; use it in project code that needs that integration, not as the object that owns input or the timeout.
+- **`UQTEFactory`** constructs configured instances and wiring and **`UQTEUtility`** is the helper-facing API. **`FQuickTimeEventSystemModule`** owns module startup. Author the concrete QTE data and game input mapping instead of looking for a single gameplay-wide settings panel.
+
+## Blueprint and native sequence
+
+Spawn one event for the pawn's actual local player with the QTE data and optional payload. To attach external bindings first, spawn with auto-activation off, validate the returned object, bind its started/finished events and explicitly activate. In C++ the subsystem entry is `SpawnQuickTimeEvent(QTEData, Payload, bAutoActivate)`, which can return null when player/creation setup is unavailable. Send the resulting outcome to your project code, then verify no lingering input bindings by starting a second event with a different required key.
