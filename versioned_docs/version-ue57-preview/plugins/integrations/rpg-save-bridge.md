@@ -34,3 +34,19 @@ Run persistence on the authority that owns the inventory and stats. Initialize t
 | Equipped gear | Its modifier returns and follows unequip/re-equip without duplicating. |
 | Independent core and special values | Each value restores to the corresponding stat container. |
 | Removed stat or rarity definition | The missing entry is detected; a project migration handles it rather than silently assuming the old data survived. |
+
+## Configuration and Blueprint boundary
+
+There is no RPG Save Bridge Project Settings panel. Select the inventory save-data class in the Inventory Save Behaviour, then use an independent behavior for stats if you need to save both. Load with the same item, rarity and stat definitions as the save. Persistent IDs come from your definitions and should not be inferred from localized names. The bridge does not define alternate defaults for missing definitions.
+
+Use the inherited Inventory Save Bridge Blueprint registration and lifecycle events for item extensions. These RPG subclasses do not introduce dedicated Blueprint callable nodes to save all stats or write a slot. The usual Saver triggers your project behavior; implement the stats adapter in C++ when it is not already wired by your project.
+
+## C++ adapter classes
+
+- **URPGInventorySaveData** extends the Tetris inventory adapter. Choose it on **Inventory Save Behaviour** to register the RPG item and gear subclasses as well as inherited grid handling. When extending it, retain parent registration to avoid losing the base mappings.
+- **URPGItemSaveData** is created per matching RPG item. The inherited save/load entry points receive an item object. This record layers rarity on top of the Tetris fields; supply a stable, valid rarity ID when the definition uses rarity. Test a nondefault rarity.
+- **URPGGearItemSaveData** extends that record with gear stat modifiers. Its save/load requires a valid gear item and its gear stats container. It resolves saved modifier IDs against item stat definitions. Missing IDs cannot be applied, so compare the effect of equip/unequip before and after a save.
+- **UStatsSaveData** is separate from the per-item records. Construct through your chosen Saver behavior and pass `UStatsBridgeBase` to **SaveObjectData** or **LoadObjectData**, not the actor. Ensure both core and special containers exist. Matching IDs are added through the respective containers; if a lookup fails the entry is skipped rather than creating a definition.
+- **FRPGSaveBridgeModule** is the engine-owned module entry point. User code selects adapters rather than instantiating or calling it.
+
+Example: persist base Stamina 100 and boots with +15. Reload and verify 100 before equipment contribution, 115 with boots, and 100 after unequip. Repeat with a copied save and a renamed modifier definition; check the resulting warning or missing bonus instead of assuming unchanged totals.
