@@ -8,3 +8,19 @@
 .deck { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .85rem; }
 .more { margin-top: .8rem; padding: .5rem .75rem; background: var(--v-surface); color: var(--ifm-font-color-base); border: 1px solid var(--v-border); cursor: pointer; font: inherit; }
 .more:focus-visible, .controls input:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px; }
+.controls select { min-width:0; width:100%; padding:.55rem .65rem; background:var(--v-surface); color:var(--ifm-font-color-base); border:1px solid var(--v-border); border-radius:2px; font:inherit; }
+.controls select:focus-visible { outline:2px solid var(--v-accent); outline-offset:3px; }
+.ownerGroup { margin:.72rem 0; border-top:1px solid var(--v-border); scroll-margin-top:5rem; }
+.ownerHeading { margin:0!important; }
+.ownerButton { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; width:100%; text-align:start; border:0; padding:.65rem .28rem; color:var(--ifm-font-color-base); background:transparent; font:inherit; cursor:pointer; }
+.ownerButton:hover { background:var(--v-surface); }
+.ownerButton:focus-visible { outline:2px solid var(--v-accent); outline-offset:2px; }
+.groupChevron { color:var(--v-accent); }
+.groupName { min-width:0; font:650 .91rem var(--ifm-font-family-monospace); overflow-wrap:anywhere; }
+.groupKind,.groupCount { font-weight:normal; font-size:.72rem; color:var(--v-secondary); }
+.groupCount { margin-inline-start:auto; }
+.groupRole { margin:0 .28rem .7rem; color:var(--v-secondary); font-size:.88rem; }
+.groupContent { padding:.28rem .28rem .68rem; }
+.kindSection { margin: .35rem 0 1.15rem; }
+.kindSection h4 { border-inline-start:2px solid var(--v-accent); padding-inline-start:.55rem; margin:.4rem 0 .65rem; }
+.kindSection h4 small { color:var(--v-secondary); font-weight:normal; margin-inline-start:.25rem; }

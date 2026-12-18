@@ -1,14 +1,17 @@
 .graph { margin:1.5rem 0 2rem; border:1px solid var(--v-border); }
 .graphHeader { display:grid; gap:.25rem; padding:.8rem 1rem; border-bottom:1px solid var(--v-border); }
 .graphHeader span { color:var(--v-accent); font:700 .7rem var(--ifm-font-family-monospace); letter-spacing:.12em; text-transform:uppercase; }
-.flow { display:flex; flex-wrap:wrap; align-items:flex-start; list-style:none; margin:0; padding:1rem; gap:.85rem; background-color:#181a1d; background-image:linear-gradient(#292c31 1px,transparent 1px),linear-gradient(90deg,#292c31 1px,transparent 1px); background-size:18px 18px; }
-.step { display:flex; align-items:flex-start; gap:.55rem; min-width:0; flex:1 1 14rem; }
-.edge { align-self:center; display:grid; flex:0 1 5.2rem; gap:.05rem; font-size:.71rem; color:#d5dde5; overflow-wrap:anywhere; }
-.edge > span { font-size:1.18rem; color:#a9d8ff; font-weight:700; }
+.canvas { overflow:auto; max-width:100%; background:#181a1d; }
+.canvas:focus-visible { outline:2px solid #a9d8ff; outline-offset:-2px; }
+.stage { position:relative; min-width:100%; width:max-content; background-color:#181a1d; background-image:linear-gradient(#292c31 1px,transparent 1px),linear-gradient(90deg,#292c31 1px,transparent 1px); background-size:18px 18px; }
+.flow { position:relative; z-index:1; display:flex; flex-wrap:nowrap; align-items:flex-start; list-style:none; margin:0; padding:2.55rem 2rem 2.4rem; gap:4.7rem; }
+.step { position:relative; flex:0 0 13.5rem; width:13.5rem; list-style:none; }
+.edge { position:absolute; inset:auto 0 100%; padding-bottom:.33rem; font-size:.68rem; color:#d5dde5; overflow-wrap:anywhere; }
+.wires { pointer-events:none; position:absolute; inset:0; width:100%; height:100%; z-index:2; overflow:visible; }
+.wires path { stroke:#c2b9e8; stroke-width:2.55; fill:none; }
+.wires path[data-kind='exec'] { stroke:#f5f7fb; stroke-width:3; }
+.wires path[data-kind='bool'] { stroke:#ec6575; } .wires path[data-kind='object'] { stroke:#60baff; }
+.wires path[data-kind='spatial'] { stroke:#ffd06d; } .wires path[data-kind='number'] { stroke:#86e76e; }
+.wires path[data-kind='text'] { stroke:#ed80d5; }
 .graph figcaption { color:var(--v-secondary); font-size:.8rem; padding:.7rem 1rem; border-top:1px solid var(--v-border); }
-@media (max-width:640px) {
-  .flow { display:grid; grid-template-columns:minmax(0,1fr); gap:.65rem; }
-  .step { flex-direction:column; gap:.35rem; }
-  .edge { display:flex; align-items:center; align-self:flex-start; flex-basis:auto; gap:.5rem; }
-  .edge > span { transform:rotate(90deg); }
-}
+.wireList { margin-top:.5rem; } .wireList summary { cursor:pointer; font-weight:650; }

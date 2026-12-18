@@ -15,11 +15,11 @@ Play a Level Sequence through a shared subsystem and configure how local players
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="sequences-manager-system" />
 
 ## Prerequisites
 
@@ -60,4 +60,4 @@ Provide a valid Level Sequence and explicit Movie Scene playback settings to the
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-sequences-manager-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-sequences-manager-system" />

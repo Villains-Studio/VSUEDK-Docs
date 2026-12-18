@@ -15,11 +15,11 @@ A locally controlled game-camera aid that finds eligible virtual gameplay target
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="aim-assist-system" />
 
 ## Set up
 
@@ -64,4 +64,4 @@ Add the `AimAssistSystem` runtime module as a dependency for native callers. Use
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-aim-assist-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-aim-assist-system" />

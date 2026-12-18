@@ -11,11 +11,11 @@ Use Multiplayer Sessions to create, discover, join and clean up online sessions.
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="multiplayer-sessions" />
 
 ## Prerequisites and setup
 
@@ -104,4 +104,4 @@ In the **Default Session Data** asset:
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-multiplayer-sessions" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-multiplayer-sessions" />

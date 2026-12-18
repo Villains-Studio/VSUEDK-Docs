@@ -15,11 +15,11 @@ Use an animated or transform-driven virtual door and respond to its state transi
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="gameplay-door-system" />
 
 ## Prerequisites
 
@@ -65,4 +65,4 @@ In C++, call the same `AGameplayDoorBase` API from your authority-controlled act
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-gameplay-door-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-gameplay-door-system" />

@@ -15,11 +15,11 @@ Model item data, runtime item instances, inventory storage, and equipment as sep
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="inventory-system" />
 
 ## Prerequisites
 
@@ -102,4 +102,4 @@ Include the runtime inventory and item headers from the `InventorySystem` module
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-inventory-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-inventory-system" />

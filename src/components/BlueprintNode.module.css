@@ -31,3 +31,4 @@
 .inspector dd { color:#c7cfda; margin:0; }
 .inspector dt { font-weight:650; }
 .node[data-compact] { min-width:8rem; }
+.node { scroll-margin-block:5rem; }

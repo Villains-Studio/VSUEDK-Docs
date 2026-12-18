@@ -15,11 +15,11 @@ Integrate the bundled Blueprint scanner effect and its material parameters in a 
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="environmental-scanner-system" />
 
 ## Prerequisites
 
@@ -64,4 +64,4 @@ Place two separate Blueprint actors with the component in a neutral test map. Tr
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-environmental-scanner-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-environmental-scanner-system" />

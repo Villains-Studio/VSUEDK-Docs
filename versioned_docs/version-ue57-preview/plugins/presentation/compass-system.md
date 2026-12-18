@@ -13,11 +13,11 @@ Display direction and world targets on a player's HUD. Use a Compass Component t
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="compass-system" />
 
 ## Configure a HUD compass
 
@@ -77,4 +77,4 @@ On the **target component**, Target Icon starts unassigned and both **Hide Icon 
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-compass-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-compass-system" />

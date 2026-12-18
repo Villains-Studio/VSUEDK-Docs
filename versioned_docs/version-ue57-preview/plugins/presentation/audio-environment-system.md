@@ -13,11 +13,11 @@ Use Audio Environment System to blend named audio parameters as a listener moves
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="audio-environment-system" />
 
 ## Set up an environment
 
@@ -121,4 +121,4 @@ The plugin contains sample content, but this recipe requires only the public sub
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-audio-environment-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-audio-environment-system" />

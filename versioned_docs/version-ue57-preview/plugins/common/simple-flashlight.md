@@ -15,11 +15,11 @@ The Flashlight Component is a spotlight that turns toward a scene-component targ
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="simple-flashlight" />
 
 ## Set up
 
@@ -78,4 +78,4 @@ Component behavior was read in source. The example Blueprint and observer test w
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-simple-flashlight" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-simple-flashlight" />

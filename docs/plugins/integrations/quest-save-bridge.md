@@ -17,11 +17,11 @@ Treat the runtime quest adapter as a preview. This baseline does not provide a r
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="quest-save-bridge" />
 
 ## Prerequisites and setup
 
@@ -67,4 +67,4 @@ A practical partial-success test is to remove a single task definition in a scra
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-quest-save-bridge" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-quest-save-bridge" />

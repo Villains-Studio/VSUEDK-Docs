@@ -13,11 +13,11 @@ Common Shaders is a content-only plugin. Its descriptor exposes no native classe
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="common-shaders" />
 
 ## Set up the plugin
 
@@ -56,4 +56,4 @@ There are no plugin-specific C++ modules to add to `Build.cs` and no native Blue
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-common-shaders" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-common-shaders" />

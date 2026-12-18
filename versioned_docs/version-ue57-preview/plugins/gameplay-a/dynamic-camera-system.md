@@ -15,11 +15,11 @@ Provides a player camera manager, tagged modifiers and an optional spring-arm im
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="dynamic-camera-system" />
 
 ## Set up
 
@@ -66,4 +66,4 @@ Copy the same architecture from native game code with a `DynamicCameraSystem` de
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-dynamic-camera-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-dynamic-camera-system" />

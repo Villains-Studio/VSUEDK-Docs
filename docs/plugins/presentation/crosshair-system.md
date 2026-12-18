@@ -13,11 +13,11 @@ Use Crosshair System for a default HUD reticle and contextual replacements. It m
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="crosshair-system" />
 
 ## Configure a default and a contextual reticle
 
@@ -64,4 +64,4 @@ The plugin contains example crosshair widgets. If you reuse one, inspect its ani
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-crosshair-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-crosshair-system" />

@@ -13,11 +13,11 @@ Configure the MoviePlayer presentation shown during map loads. A loading screen 
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="loading-screen-system" />
 
 ## Set up a default screen
 
@@ -75,4 +75,4 @@ The Game Instance Subsystem listens to Unreal's pre- and post-load-map delegates
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-loading-screen-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-loading-screen-system" />

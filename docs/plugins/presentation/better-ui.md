@@ -13,11 +13,11 @@ Better UI provides menu management and widget switching helpers. Use its menu ma
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="better-ui" />
 
 ## Manage top-level menus
 
@@ -80,4 +80,4 @@ With **Show Plugin Content** enabled in the Content Browser, you can inspect bun
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-better-ui" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-better-ui" />

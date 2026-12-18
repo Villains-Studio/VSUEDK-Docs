@@ -11,11 +11,11 @@ Send achievement progress from gameplay to the Steam Online Subsystem. The wrapp
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="steam-achievements-system" />
 
 ## Prerequisites and setup
 
@@ -69,4 +69,4 @@ When diagnosing partial progress, queue two different progress values on a dispo
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-steam-achievements-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-steam-achievements-system" />

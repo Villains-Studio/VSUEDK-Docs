@@ -10,3 +10,4 @@
 .box ul { list-style:none; padding:0; margin:.6rem 0 0; }
 .box li { border-top:1px solid var(--v-border); margin:0; padding:.45rem 0; overflow-wrap:anywhere; }
 .box li small { display:block; color:var(--v-secondary); }
+.nodeLink { display:block; font-size:.8rem; margin-top:.26rem; }

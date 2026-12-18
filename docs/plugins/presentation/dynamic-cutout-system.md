@@ -13,11 +13,11 @@ Animate a cutout value on an actor's materials without hard-coding material inst
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="dynamic-cutout-system" />
 
 ## Configure the material and actor
 
@@ -94,4 +94,4 @@ Test no mesh, wrong scalar association, manual and automatic bindings, mid-trans
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-dynamic-cutout-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-dynamic-cutout-system" />

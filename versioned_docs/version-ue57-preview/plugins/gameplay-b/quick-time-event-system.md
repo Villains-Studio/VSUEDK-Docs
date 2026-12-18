@@ -15,11 +15,11 @@ Run a short, per-local-player reaction challenge with a timeout, optional UI, an
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="quick-time-event-system" />
 
 ## Prerequisites
 
@@ -64,4 +64,4 @@ Spawn one event for the pawn's actual local player with the QTE data and optiona
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-quick-time-event-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-quick-time-event-system" />

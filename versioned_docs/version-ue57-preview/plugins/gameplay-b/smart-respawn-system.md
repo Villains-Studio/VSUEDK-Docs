@@ -15,11 +15,11 @@ Register per-player checkpoint snapshots and select an appropriate one when resp
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="smart-respawn-system" />
 
 ## Prerequisites
 
@@ -65,4 +65,4 @@ At a confirmed checkpoint, register an actual PlayerState, tag, snapshot and exp
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-smart-respawn-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-smart-respawn-system" />

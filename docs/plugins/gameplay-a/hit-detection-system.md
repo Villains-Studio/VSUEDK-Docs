@@ -15,11 +15,11 @@ Routes virtual game damage and hit details through configurable processors and l
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="hit-detection-system" />
 
 ## Set up
 
@@ -69,4 +69,4 @@ Use **Apply Damage** (target, amount, damage type, instigator and causer) for a 
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-hit-detection-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-hit-detection-system" />

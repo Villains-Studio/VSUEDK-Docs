@@ -15,11 +15,11 @@ Manages gameplay and UI Enhanced Input contexts through a local-player subsystem
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="inputs-handler-system" />
 
 ## Set up
 
@@ -103,4 +103,4 @@ Test this from the owning client's menu only. For Priority mode, deliberately sh
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-inputs-handler-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-inputs-handler-system" />

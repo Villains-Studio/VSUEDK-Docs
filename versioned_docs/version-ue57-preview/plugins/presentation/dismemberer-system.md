@@ -13,11 +13,11 @@ Use this component for skeletal actors whose configured limbs can be detached an
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="dismemberer-system" />
 
 ## Set up a skeletal actor
 
@@ -104,4 +104,4 @@ Use your own bone name and reset triggers. Test without the optional assets firs
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-dismemberer-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-dismemberer-system" />

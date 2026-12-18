@@ -15,11 +15,11 @@ A Blueprint-driven Unreal combat trace tool. Despite the name, its bundled asset
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="simple-tracer-handler" />
 
 ## Set up an isolated virtual practice target
 
@@ -45,4 +45,4 @@ In an illustrative virtual test room, play the same mock attack animation on thr
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-simple-tracer-handler" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-simple-tracer-handler" />

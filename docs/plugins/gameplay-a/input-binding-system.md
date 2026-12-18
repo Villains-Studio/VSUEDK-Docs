@@ -15,11 +15,11 @@ Connects project Blueprint code to Enhanced Input user settings and registration
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="input-binding-system" />
 
 ## Set up
 
@@ -69,4 +69,4 @@ You can depend on `InputBindingSystem` to reference the component from C++, but 
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-input-binding-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-input-binding-system" />

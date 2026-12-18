@@ -15,11 +15,11 @@ Blueprint and content package for input prompts. It includes keyboard/mouse and 
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="inputs-glyphs-system" />
 
 ## Set up
 
@@ -66,4 +66,4 @@ No native plugin dependency is exposed. Host the UMG widgets in a game-owned Blu
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-inputs-glyphs-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-inputs-glyphs-system" />

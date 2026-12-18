@@ -13,11 +13,11 @@ Use State Machine System when an actor should have one active state at a time, o
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="state-machine-system" />
 
 ## Set up one state machine
 
@@ -86,4 +86,4 @@ In non-Shipping builds use `sms.Debug 1` (defaults off), `sms.DebugMode 1` for s
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-state-machine-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-state-machine-system" />

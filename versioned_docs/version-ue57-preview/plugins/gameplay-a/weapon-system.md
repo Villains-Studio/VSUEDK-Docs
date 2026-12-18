@@ -15,11 +15,11 @@ An Unreal gameplay-only kit for equipping virtual items and routing game animati
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="weapon-system" />
 
 ## Set up
 
@@ -107,4 +107,4 @@ Use the runtime `WeaponSystem` dependency and the same configured actor/componen
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-weapon-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-weapon-system" />

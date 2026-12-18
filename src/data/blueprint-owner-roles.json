@@ -1,0 +1,189 @@
+{
+  "aim-assist-system": {},
+  "audio-environment-system": {},
+  "battle-pass-system": {
+    "IBattlePassUnlockable": "Defines the lock-state interface for battle pass entries.",
+    "UBattlePassUtility": "Finds the initialized battle pass registered under a gameplay tag.",
+    "UUnlockableBase": "Stores unlock state and notifies listeners when it changes."
+  },
+  "better-drag-system": {
+    "UBetterDragDropReceiver": "Defines how a widget receives drag enter, leave and drop interactions."
+  },
+  "better-ui": {
+    "UBetterFocusableWidget": "Lets a widget supply child targets for focus and unfocus.",
+    "UBetterSelectableWidget": "Defines a widget\u2019s select and deselect operations.",
+    "UBetterSettingsCustomOption": "Lets a custom settings widget identify its option by gameplay tag.",
+    "UBetterSettingsPanel": "Defines the reset-to-defaults hook for a settings panel.",
+    "UBetterSwitcherObject": "Lets a widget switcher page respond when it becomes active.",
+    "UBetterUIUtility": "Reads the configured project name and version for UI."
+  },
+  "combat-allocation-system": {
+    "UCombatAllocatorObjectBase": "Provides allocator ownership and provider context to runtime extensions."
+  },
+  "combat-event-system": {},
+  "common-shaders": {},
+  "compass-system": {
+    "UCompassTarget": "Defines optional target position, icon and visibility queries for compass markers."
+  },
+  "crosshair-system": {},
+  "cursor-handler-system": {},
+  "custom-movement-system": {},
+  "custom-settings-system": {},
+  "dialogue-system": {},
+  "dismemberer-system": {},
+  "dynamic-camera-system": {},
+  "dynamic-cutout-system": {},
+  "encounter-system": {
+    "USpawnOperation": "Determines how an encounter creates its virtual actors.",
+    "UCompletionCondition": "Decides whether a custom wave-completion rule is satisfied.",
+    "UCustomExecutionMode": "Lets a project define how an encounter chooses and runs waves.",
+    "UCustomIncrement": "Defines how integer or floating-point values scale in a custom wave-generation rule.",
+    "UEncounterSystemUtility": "Forwards wave lifecycle, spawning and tracking requests to initialized managers.",
+    "UKillTargetComponent": "Registers and unregisters a specific virtual target for encounter completion.",
+    "UNextWaveCondition": "Checks whether a conditional execution strategy can advance to its next wave.",
+    "UWaveEventsHandler": "Provides overrides for wave and tracked-enemy lifecycle events."
+  },
+  "environmental-scanner-system": {},
+  "events-dispatcher-system": {},
+  "game-effects-cue-system": {},
+  "gameplay-door-system": {},
+  "gameplay-llm-suite": {
+    "AI Communication Subsystem": "Configures the local text provider and returns generated text to the game.",
+    "AI NPC Persona Component": "Loads an NPC persona and builds requests for persona-aware replies."
+  },
+  "grappling-hook-system": {
+    "UGrabTargetBehaviour": "Extends and retracts the hook to bring a compatible movable object back.",
+    "UGHMovementBehaviourBase": "Defines start, stop and timing queries for the alternate movement hierarchy.",
+    "UGHSelfTowardTarget": "Moves the owner toward a grab point in the alternate movement hierarchy.",
+    "UGHSphereTraceOnOwner": "Searches around the owning actor in the alternate target-search hierarchy.",
+    "UGHTargetTowardSelf": "Brings a compatible target toward the owner in the alternate movement hierarchy."
+  },
+  "hit-detection-system": {},
+  "input-binding-system": {},
+  "inputs-glyphs-system": {},
+  "inputs-handler-system": {},
+  "interaction-system": {},
+  "inventory-save-bridge": {
+    "Inventory Base Save Data": "Owns the inventory snapshot and maps items to their save records.",
+    "Item Base Save Data": "Stores an item\u2019s definition ID, quantity and equipment-slot index for restoration."
+  },
+  "inventory-system": {
+    "UISFactory": "Creates runtime items from definitions for established inventory paths.",
+    "AEquipableActor": "Provides the actor base for objects held or equipped in the game.",
+    "AWorldItem": "Represents a pickup or dropped item in the world.",
+    "UInventoryTargetingSubsystem": "Tracks the main and target inventories for the current local player.",
+    "UItemWidget": "Displays a runtime inventory item and participates in the drag/drop UI.",
+    "IEquipableActorProvider": "Exposes an actor\u2019s companion equipable-item component.",
+    "UClassicItem": "Represents an item with classic inventory slot requirements.",
+    "UDropItemOperation": "Defines how a runtime item is dropped into the world.",
+    "UEquipPrecondition": "Checks whether a project-defined equipment requirement is met.",
+    "UEquipableItemComponent": "Links an equipped actor to its runtime item and equipment-slot handler.",
+    "UISInventoriesUtility": "Looks up registered item definitions and invokes the configured drop operation.",
+    "UISNetUtility": "Resolves a replicated equipment-item record to a runtime item object.",
+    "UTetrisInventoriesUtility": "Routes grid-inventory drag, rotation, equip and transfer requests.",
+    "UTetrisInventoryEventsHandlerSubsystem": "Dispatches grid-inventory UI requests to subscribed handlers.",
+    "UTetrisItem": "Tracks the grid item\u2019s footprint, placement and rotation."
+  },
+  "loading-screen-system": {},
+  "multiplayer-sessions": {
+    "Multiplayer Join Target Provider": "Searches for join candidates and reports the selected session target.",
+    "Multiplayer Session Flow Subsystem": "Coordinates host or join strategies and tracks the active flow.",
+    "Multiplayer Session Post Create Handler": "Handles the result of session creation and can initiate host travel.",
+    "Multiplayer Session Post Join Handler": "Handles the resolved session address and can initiate client travel.",
+    "Multiplayer Session Settings Provider": "Supplies host settings and reports when the settings request is complete.",
+    "Multiplayer Session Subsystem": "Runs low-level create, find, join, end and destroy requests against the online provider.",
+    "Multiplayer Session Utility": "Forwards Blueprint session operations to the initialized session subsystem."
+  },
+  "multiplayer-voice-chat": {
+    "Voice Chat Utility": "Sends login, channel and transmission requests to the initialized voice subsystem."
+  },
+  "object-pool": {
+    "PooledActor": "Defines how a poolable actor receives its pool and responds to acquire or release."
+  },
+  "pop-up-system": {
+    "UPopUp": "Defines initialization and removal hooks for a pop-up widget."
+  },
+  "quest-save-bridge": {},
+  "quest-system": {
+    "UTaskAchiever": "Emits a task achievement when the project confirms the gameplay event.",
+    "UCountTask": "Tracks progress toward a task that requires repeated achievements.",
+    "UQSUtility": "Forwards task and quest operations to the associated quest manager."
+  },
+  "quick-time-event-system": {
+    "IQTERequestUser": "Defines how a caller requests a quick-time event and receives its result.",
+    "UQTEUtility": "Provides the Blueprint helper for spawning a configured quick-time event."
+  },
+  "resource-attributes-system": {},
+  "rpg-save-bridge": {},
+  "rpg-system": {
+    "URPGItem": "Holds mutable runtime state for a generated RPG item.",
+    "UStatsContainer": "Provides the shared runtime storage base for core and special stats.",
+    "UStatOperation": "Defines an extension point for evaluating or modifying a stat.",
+    "UStatsUtility": "Looks up pawn or controller stats for a player index.",
+    "UBridgeStatOperation": "Uses a stats bridge to calculate values from core and special stat definitions.",
+    "UCoreStatsContainer": "Stores the runtime core-stat values.",
+    "URPGFactory": "Creates RPG items and stat operations from authored definitions.",
+    "URPGInventoriesUtility": "Provides inventory-facing helpers for RPG equipment comparison.",
+    "URPGInventoryCompareHandlerSubsystem": "Tracks the comparison item, equipment and slot for a local player.",
+    "URPGWidgetsUtility": "Draws stat comparison polygons and labels in widgets.",
+    "USpecialStatsContainer": "Stores the runtime special-stat values."
+  },
+  "save-system": {
+    "USSSlotsUtility": "Lists available save slots and selects the active slot.",
+    "USSSerializationUtility": "Reads and writes keyed data or objects in the selected normal or shared save.",
+    "Saveable": "Defines preparation, save, load and payload creation hooks for a save participant.",
+    "UActorStateSaveBehaviour": "Persists configured actor transform or root-body state and can record destruction."
+  },
+  "sequences-manager-system": {},
+  "simple-flashlight": {},
+  "simple-flying-system": {},
+  "simple-perception-system": {
+    "USimplePerceiverObjectBase": "Provides owner, sight location and perceiver context to sensors and validators."
+  },
+  "simple-tracer-handler": {},
+  "smart-respawn-system": {
+    "USmartRespawnObjectBase": "Supplies respawn context to objects initialized by the subsystem.",
+    "USmartRespawnUtility": "Forwards registry and respawn requests to the initialized subsystem."
+  },
+  "squad-system": {
+    "UMemberEvaluator": "Evaluates a member for the squad\u2019s resolution logic.",
+    "USquadFactory": "Creates the runtime squad handler used by the subsystem.",
+    "USquadUtility": "Creates, locates, removes or inspects squads through helper nodes."
+  },
+  "state-machine-system": {},
+  "steam-achievements-system": {
+    "Steam Achievements Utility": "Forwards unlock requests and configures the meta-achievement name."
+  },
+  "vgoap": {
+    "UGOAPFactory": "Creates sensors, beliefs, actions, goals and blackboards for an agent.",
+    "UDynamicValueOperation": "Calculates a dynamic action cost or priority, or a goal priority.",
+    "UGOAPObjectBase": "Provides the owning agent and blackboard context to behavior objects.",
+    "UGOAPTagObjectBase": "Adds the Gameplay Tag assigned by the owning agent to a behavior object.",
+    "UVGOAPUtility": "Finds a configured global blackboard by Gameplay Tag."
+  },
+  "vivox-core": {},
+  "vsuedk-core": {},
+  "weapon-system": {
+    "UShootBarrel": "Groups scene points used by one virtual shooter behavior.",
+    "UShooterPhysicProjectileBehaviour": "Spawns a pooled virtual projectile for its configured shooter behavior.",
+    "UShootModeBase": "Defines when a virtual activation request is accepted and when its sequence ends.",
+    "USpreadHandler": "Tracks changes and recovery in virtual shot spread.",
+    "UMeleeHitbox": "Defines a virtual impact area and exposes its trace results.",
+    "UMeleeHitboxDamageProcessor": "Transforms virtual damage for an individual hitbox.",
+    "UWeaponMontagesManagerBase": "Resolves an animation instance on a mesh tagged AnimInstanceMesh by default.",
+    "UFirearmMontagesManager": "Selects success, failure and reload animations by index.",
+    "UMeleeMontagesManager": "Manages sequence, buffering, block and interruption animation state.",
+    "AProjectileBase": "Is a pooled actor initialized with virtual owner attribution, game damage and movement state.",
+    "UThrower": "Starts the pooled virtual throwable path from its scene transform.",
+    "AProjectileExplosive": "Emits a configured area effect for a pooled virtual projectile.",
+    "AThrowableBase": "Provides the pooled lifetime and motion hooks for a virtual throwable.",
+    "AThrowableGrenade": "Produces the configured area effect for a virtual throwable.",
+    "UFirearmCrosshairWidget": "Displays virtual aim, spread and reload signals in the HUD.",
+    "UMagazine": "Holds virtual ammo, capacity and refill events.",
+    "UShootPoint": "Supplies a virtual shot origin and direction from its scene transform.",
+    "UShooterTraceBehaviour": "Reports instant simulated collision traces for a virtual shot.",
+    "UWeaponCrosshairComponent": "Connects virtual equipment to its crosshair UI lifecycle.",
+    "UWeaponCrosshairWidget": "Presents virtual attack success or failure in the HUD."
+  },
+  "world-trigger-system": {}
+}

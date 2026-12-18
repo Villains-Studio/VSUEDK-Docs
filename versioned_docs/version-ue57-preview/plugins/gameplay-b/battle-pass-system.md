@@ -15,11 +15,11 @@ Define seasonal progression, tiers, and reward metadata independently of the scr
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="battle-pass-system" />
 
 ## Prerequisites
 
@@ -99,4 +99,4 @@ Author a curve with level 1 costing 100 and level 2 costing 150. Put a level-1 f
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-battle-pass-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-battle-pass-system" />

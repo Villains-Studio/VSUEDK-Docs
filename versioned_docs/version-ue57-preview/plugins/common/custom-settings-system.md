@@ -13,11 +13,11 @@ Use Custom Settings System to store tagged numeric player preferences and apply 
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="custom-settings-system" />
 
 ## Set it up
 
@@ -96,4 +96,4 @@ if (UCustomGameUserSettings* Settings = UCustomSettingsUtility::GetCustomUserSet
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-custom-settings-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-custom-settings-system" />

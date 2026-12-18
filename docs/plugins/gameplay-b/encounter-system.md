@@ -15,11 +15,11 @@ Configure virtual encounters in waves, with independently chosen spawn, executio
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="encounter-system" />
 
 ## Prerequisites
 
@@ -80,4 +80,4 @@ In Blueprint, use **Start Wave** with a valid wave asset and initial index, then
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-encounter-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-encounter-system" />

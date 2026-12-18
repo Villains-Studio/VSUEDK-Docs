@@ -15,11 +15,11 @@ Allocates spots around virtual game actors. It does not pathfind or guarantee th
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="combat-allocation-system" />
 
 ## Set up
 
@@ -85,4 +85,4 @@ The native API has the same inputs and outputs. In a networked game keep a singl
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-combat-allocation-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-combat-allocation-system" />

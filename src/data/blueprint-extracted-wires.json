@@ -1,0 +1,722 @@
+{
+  "simple-flying-system": [
+    {
+      "title": "GetRepulseDir",
+      "caption": "Verified Blueprint function on BP_SimpleFlyingRepulseVolume. The Box component provides the forward vector returned by the interface.",
+      "nodes": [
+        {
+          "name": "Get Repulse Dir",
+          "kind": "event",
+          "inputs": [],
+          "outputs": [
+            [
+              "then",
+              "Exec",
+              "exec"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Get Box",
+          "kind": "pure",
+          "inputs": [],
+          "outputs": [
+            [
+              "Box",
+              "Box Component",
+              "object"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Get Forward Vector",
+          "kind": "pure",
+          "inputs": [
+            [
+              "self",
+              "Scene Component",
+              "object"
+            ]
+          ],
+          "outputs": [
+            [
+              "ReturnValue",
+              "Vector",
+              "value"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Return",
+          "kind": "standard",
+          "inputs": [
+            [
+              "execute",
+              "Exec",
+              "exec"
+            ],
+            [
+              "ReturnValue",
+              "Vector",
+              "value"
+            ]
+          ],
+          "outputs": [],
+          "note": ""
+        }
+      ],
+      "connections": [
+        [
+          0,
+          "then",
+          3,
+          "execute"
+        ],
+        [
+          1,
+          "Box",
+          2,
+          "self"
+        ],
+        [
+          2,
+          "ReturnValue",
+          3,
+          "ReturnValue"
+        ]
+      ]
+    }
+  ],
+  "inputs-glyphs-system": [
+    {
+      "title": "GetInputKeyName",
+      "caption": "Verified Blueprint function on BFL_InputGlyphUtility. The data path converts a key display name into the returned name.",
+      "nodes": [
+        {
+          "name": "Get Input Key Name",
+          "kind": "event",
+          "inputs": [],
+          "outputs": [
+            [
+              "then",
+              "Exec",
+              "exec"
+            ],
+            [
+              "Key",
+              "Key",
+              "value"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Get Key Display Name",
+          "kind": "pure",
+          "inputs": [
+            [
+              "Key",
+              "Key",
+              "value"
+            ]
+          ],
+          "outputs": [
+            [
+              "ReturnValue",
+              "Text",
+              "value"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Text to String",
+          "kind": "pure",
+          "inputs": [
+            [
+              "InText",
+              "Text",
+              "value"
+            ]
+          ],
+          "outputs": [
+            [
+              "ReturnValue",
+              "String",
+              "value"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Replace",
+          "kind": "pure",
+          "inputs": [
+            [
+              "SourceString",
+              "String",
+              "value"
+            ]
+          ],
+          "outputs": [
+            [
+              "ReturnValue",
+              "String",
+              "value"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "String to Name",
+          "kind": "pure",
+          "inputs": [
+            [
+              "InString",
+              "String",
+              "value"
+            ]
+          ],
+          "outputs": [
+            [
+              "ReturnValue",
+              "Name",
+              "value"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Return",
+          "kind": "standard",
+          "inputs": [
+            [
+              "execute",
+              "Exec",
+              "exec"
+            ],
+            [
+              "ReturnValue",
+              "Name",
+              "value"
+            ]
+          ],
+          "outputs": [],
+          "note": ""
+        }
+      ],
+      "connections": [
+        [
+          0,
+          "then",
+          5,
+          "execute"
+        ],
+        [
+          0,
+          "Key",
+          1,
+          "Key"
+        ],
+        [
+          1,
+          "ReturnValue",
+          2,
+          "InText"
+        ],
+        [
+          2,
+          "ReturnValue",
+          3,
+          "SourceString"
+        ],
+        [
+          3,
+          "ReturnValue",
+          4,
+          "InString"
+        ],
+        [
+          4,
+          "ReturnValue",
+          5,
+          "ReturnValue"
+        ]
+      ]
+    }
+  ],
+  "dialogue-system": [
+    {
+      "title": "SkipSentence",
+      "caption": "Verified Blueprint function on BFL_DialogueFunctions. Two reroute knots between DialogueManager and Trigger Skip are omitted; that wire represents the verified routed connection.",
+      "nodes": [
+        {
+          "name": "Skip Sentence",
+          "kind": "event",
+          "inputs": [],
+          "outputs": [
+            [
+              "then",
+              "Exec",
+              "exec"
+            ],
+            [
+              "DialogueManager",
+              "Dialogue Manager",
+              "object"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Is Valid",
+          "kind": "standard",
+          "inputs": [
+            [
+              "exec",
+              "Exec",
+              "exec"
+            ],
+            [
+              "InputObject",
+              "Object",
+              "object"
+            ]
+          ],
+          "outputs": [
+            [
+              "Is Valid",
+              "Exec",
+              "exec"
+            ],
+            [
+              "Is Not Valid",
+              "Exec",
+              "exec"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Trigger Skip",
+          "kind": "call",
+          "inputs": [
+            [
+              "execute",
+              "Exec",
+              "exec"
+            ],
+            [
+              "self",
+              "Dialogue Manager",
+              "object"
+            ]
+          ],
+          "outputs": [],
+          "note": ""
+        }
+      ],
+      "connections": [
+        [
+          0,
+          "then",
+          1,
+          "exec"
+        ],
+        [
+          0,
+          "DialogueManager",
+          1,
+          "InputObject"
+        ],
+        [
+          1,
+          "Is Valid",
+          2,
+          "execute"
+        ],
+        [
+          0,
+          "DialogueManager",
+          2,
+          "self"
+        ]
+      ]
+    }
+  ],
+  "environmental-scanner-system": [
+    {
+      "title": "StopScan",
+      "caption": "Verified Blueprint function on BP_EnvironmentalScannerComponent. It resets the visible radius and stops component ticking and the scan timer.",
+      "nodes": [
+        {
+          "name": "Stop Scan",
+          "kind": "event",
+          "inputs": [],
+          "outputs": [
+            [
+              "then",
+              "Exec",
+              "exec"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Set Scalar Parameter Value",
+          "kind": "call",
+          "inputs": [
+            [
+              "execute",
+              "Exec",
+              "exec"
+            ],
+            [
+              "ParameterName",
+              "Name",
+              "value"
+            ],
+            [
+              "ParameterValue",
+              "Float",
+              "value"
+            ]
+          ],
+          "outputs": [
+            [
+              "then",
+              "Exec",
+              "exec"
+            ]
+          ],
+          "note": "Radius = 0.0"
+        },
+        {
+          "name": "Set Component Tick Enabled",
+          "kind": "call",
+          "inputs": [
+            [
+              "execute",
+              "Exec",
+              "exec"
+            ],
+            [
+              "bEnabled",
+              "Bool",
+              "bool"
+            ]
+          ],
+          "outputs": [
+            [
+              "then",
+              "Exec",
+              "exec"
+            ]
+          ],
+          "note": "bEnabled = false"
+        },
+        {
+          "name": "Get Scan Env Timer",
+          "kind": "pure",
+          "inputs": [],
+          "outputs": [
+            [
+              "ScanEnvTimer",
+              "Timer Handle",
+              "value"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Clear and Invalidate Timer by Handle",
+          "kind": "call",
+          "inputs": [
+            [
+              "execute",
+              "Exec",
+              "exec"
+            ],
+            [
+              "Handle",
+              "Timer Handle",
+              "value"
+            ]
+          ],
+          "outputs": [],
+          "note": ""
+        }
+      ],
+      "connections": [
+        [
+          0,
+          "then",
+          1,
+          "execute"
+        ],
+        [
+          1,
+          "then",
+          2,
+          "execute"
+        ],
+        [
+          2,
+          "then",
+          4,
+          "execute"
+        ],
+        [
+          3,
+          "ScanEnvTimer",
+          4,
+          "Handle"
+        ]
+      ]
+    }
+  ],
+  "simple-tracer-handler": [
+    {
+      "title": "EndTrace",
+      "caption": "Verified Blueprint function on AC_CombatTracerHandler. Two sets of local getters provide the same data to the broadcast and callback.",
+      "nodes": [
+        {
+          "name": "End Trace",
+          "kind": "event",
+          "inputs": [],
+          "outputs": [
+            [
+              "then",
+              "Exec",
+              "exec"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Broadcast On Trace Ended",
+          "kind": "call",
+          "inputs": [
+            [
+              "execute",
+              "Exec",
+              "exec"
+            ],
+            [
+              "bHasHit",
+              "Bool",
+              "bool"
+            ],
+            [
+              "bMontageEnd",
+              "Bool",
+              "bool"
+            ],
+            [
+              "HitActors",
+              "Actor Array",
+              "object"
+            ]
+          ],
+          "outputs": [
+            [
+              "then",
+              "Exec",
+              "exec"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "On End Trace",
+          "kind": "call",
+          "inputs": [
+            [
+              "execute",
+              "Exec",
+              "exec"
+            ],
+            [
+              "bHasHit",
+              "Bool",
+              "bool"
+            ],
+            [
+              "bMontageEnd",
+              "Bool",
+              "bool"
+            ],
+            [
+              "HitActors",
+              "Actor Array",
+              "object"
+            ]
+          ],
+          "outputs": [
+            [
+              "then",
+              "Exec",
+              "exec"
+            ]
+          ],
+          "note": ""
+        },
+        {
+          "name": "Set Is Processing",
+          "kind": "standard",
+          "inputs": [
+            [
+              "execute",
+              "Exec",
+              "exec"
+            ],
+            [
+              "bIsProcessing",
+              "Bool",
+              "bool"
+            ]
+          ],
+          "outputs": [],
+          "note": "bIsProcessing = false"
+        },
+        {
+          "name": "Get Has Hit",
+          "kind": "pure",
+          "inputs": [],
+          "outputs": [
+            [
+              "bHasHit",
+              "Bool",
+              "bool"
+            ]
+          ],
+          "note": "Broadcast input"
+        },
+        {
+          "name": "Get Montage End",
+          "kind": "pure",
+          "inputs": [],
+          "outputs": [
+            [
+              "bMontageEnd",
+              "Bool",
+              "bool"
+            ]
+          ],
+          "note": "Broadcast input"
+        },
+        {
+          "name": "Get Hit Actors",
+          "kind": "pure",
+          "inputs": [],
+          "outputs": [
+            [
+              "HitActors",
+              "Actor Array",
+              "object"
+            ]
+          ],
+          "note": "Broadcast input"
+        },
+        {
+          "name": "Get Has Hit",
+          "kind": "pure",
+          "inputs": [],
+          "outputs": [
+            [
+              "bHasHit",
+              "Bool",
+              "bool"
+            ]
+          ],
+          "note": "Callback input"
+        },
+        {
+          "name": "Get Montage End",
+          "kind": "pure",
+          "inputs": [],
+          "outputs": [
+            [
+              "bMontageEnd",
+              "Bool",
+              "bool"
+            ]
+          ],
+          "note": "Callback input"
+        },
+        {
+          "name": "Get Hit Actors",
+          "kind": "pure",
+          "inputs": [],
+          "outputs": [
+            [
+              "HitActors",
+              "Actor Array",
+              "object"
+            ]
+          ],
+          "note": "Callback input"
+        }
+      ],
+      "connections": [
+        [
+          0,
+          "then",
+          1,
+          "execute"
+        ],
+        [
+          1,
+          "then",
+          2,
+          "execute"
+        ],
+        [
+          2,
+          "then",
+          3,
+          "execute"
+        ],
+        [
+          4,
+          "bHasHit",
+          1,
+          "bHasHit"
+        ],
+        [
+          5,
+          "bMontageEnd",
+          1,
+          "bMontageEnd"
+        ],
+        [
+          6,
+          "HitActors",
+          1,
+          "HitActors"
+        ],
+        [
+          7,
+          "bHasHit",
+          2,
+          "bHasHit"
+        ],
+        [
+          8,
+          "bMontageEnd",
+          2,
+          "bMontageEnd"
+        ],
+        [
+          9,
+          "HitActors",
+          2,
+          "HitActors"
+        ]
+      ]
+    }
+  ]
+}

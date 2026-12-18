@@ -15,11 +15,11 @@ Author conversation content with Blueprint assets and UI rather than a C++ conve
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="dialogue-system" />
 
 ## Prerequisites
 
@@ -85,4 +85,4 @@ The asset property names above are corroborated by the editor importer. Native s
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-dialogue-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-dialogue-system" />

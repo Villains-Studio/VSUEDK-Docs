@@ -17,11 +17,11 @@ Object Pool reuses actor instances. Use it for short-lived markers, effects, and
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="object-pool" />
 
 ## Configure a pool
 
@@ -118,10 +118,11 @@ The pool disables components, visibility, collision and tick, then calls the poo
 
 <BlueprintGraph
   title="Acquire a marker from a valid Object Pool"
+  connections={[[0, "Exec", 1, "Execute"], [1, "Then", 2, "Execute"], [1, "Return Value", 2, "Input Object"]]}
   nodes={[
     {name: "Show Marker", kind: "event", outputs: [["Exec", "Custom Event, created by you", "exec"]]},
-    {name: "Acquire Actor at Location", link: "Exec", inputs: [["Target", "Existing Actor Pool", "object"], ["Location", "World position"]], outputs: [["Return Value", "Actor reference", "object"]]},
-    {name: "Is Valid", link: "Return Value + Exec", inputs: [["Input Object", "Acquired actor", "object"]], outputs: [["Is Valid", "Use the marker", "exec"], ["Is Not Valid", "Skip or log", "exec"]]},
+    {name: "Acquire Actor at Location", link: "Exec", inputs: [["Execute", "Execution", "exec"], ["Target", "Existing Actor Pool", "object"], ["Location", "World position"]], outputs: [["Then", "Execution", "exec"], ["Return Value", "Actor reference", "object"]]},
+    {name: "Is Valid", kind: "standard", link: "Check the actor before using it", inputs: [["Execute", "Execution", "exec"], ["Input Object", "Acquired actor", "object"]], outputs: [["Is Valid", "Use the marker", "exec"], ["Is Not Valid", "Skip or log", "exec"]]},
   ]}
   caption="From your separate despawn event, call Release Actor on the same pool with the saved actor reference as In Actor."
 />
@@ -182,4 +183,4 @@ Return the actor to the same pool when its job is done. Returning an actor ends 
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-object-pool" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-object-pool" />

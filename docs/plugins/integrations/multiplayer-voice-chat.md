@@ -13,11 +13,11 @@ Multiplayer Voice Chat uses Vivox for session-scoped voice. Its Blueprint helper
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="multiplayer-voice-chat" />
 
 ## Prerequisites and setup
 
@@ -107,9 +107,10 @@ Open **Project Settings → Villains Studio - Online → Voice Chat System**. Th
 
 <BlueprintGraph
   title="Request a positional channel and check audio readiness"
+  connections={[[0, "Exec", 1, "Execute"]]}
   nodes={[
     {name: "Join Proximity", kind: "event", outputs: [["Exec", "Custom Event, after Vivox login", "exec"]]},
-    {name: "Request Join Channel", link: "Exec", inputs: [["Channel Name", "Use the same name on both clients"], ["Type", "Positional"], ["Connect Audio", "True", "bool"], ["Switch Transmission", "True", "bool"]]},
+    {name: "Request Join Channel", link: "After Vivox login", inputs: [["Execute", "Execution", "exec"], ["Channel Name", "Use the same name on both clients"], ["Type", "Positional"], ["Connect Audio", "True", "bool"], ["Switch Transmission", "True", "bool"]]},
     {name: "Is Connected to Audio", kind: "pure", link: "Check later", inputs: [["Channel Name", "Same channel name"], ["Type", "Positional"]], outputs: [["Return Value", "Use as a Branch condition", "bool"]], note: "The join is asynchronous; calling this immediately is not a completion signal."},
   ]}
   caption="Enable VivoxVOIP updates only on the intended local source. The baseline does not filter remote actor copies. The two-client proximity test still measures whether voice actually attenuates."
@@ -166,4 +167,4 @@ Start with both players near each other; speak in both directions. Move one play
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-multiplayer-voice-chat" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-multiplayer-voice-chat" />

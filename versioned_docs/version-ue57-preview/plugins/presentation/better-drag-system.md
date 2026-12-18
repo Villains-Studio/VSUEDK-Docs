@@ -13,11 +13,11 @@ Better Drag System supplies its own drag operation and drop receivers for UMG. U
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="better-drag-system" />
 
 ## Set up a drag source and receiver
 
@@ -72,4 +72,4 @@ The same factory and utility calls are available in C++ via the BetterDragSystem
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-better-drag-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-better-drag-system" />

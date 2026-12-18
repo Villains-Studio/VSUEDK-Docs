@@ -13,11 +13,11 @@ import blueprintNodes from "@site/src/data/blueprints/vsuedk-core.json";
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="vsuedk-core" />
 
 ## Set it up
 
@@ -86,4 +86,4 @@ The external build rules add the SDK headers and stage a delay-loaded native DLL
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-vsuedk-core" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-vsuedk-core" />

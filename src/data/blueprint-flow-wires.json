@@ -1,0 +1,122 @@
+{
+  "audio-environment-system": [
+    [
+      0,
+      "Then",
+      1,
+      "Execute"
+    ],
+    [
+      0,
+      "Return Value",
+      2,
+      "In Listener ID"
+    ]
+  ],
+  "combat-allocation-system": [
+    [
+      0,
+      "Out Slot Index",
+      1,
+      "Slot Index"
+    ]
+  ],
+  "custom-settings-system": [
+    [
+      0,
+      "Then",
+      1,
+      "Exec"
+    ],
+    [
+      0,
+      "Return Value",
+      1,
+      "Target"
+    ],
+    [
+      0,
+      "Return Value",
+      2,
+      "Target"
+    ],
+    [
+      1,
+      "Then",
+      2,
+      "Exec"
+    ]
+  ],
+  "dynamic-cutout-system": [
+    [
+      0,
+      "Return Value",
+      1,
+      "From Cutout Amount"
+    ]
+  ],
+  "game-effects-cue-system": [
+    [
+      0,
+      "Return Value",
+      1,
+      "Target"
+    ]
+  ],
+  "grappling-hook-system": [
+    [
+      0,
+      "Then",
+      1,
+      "Exec"
+    ]
+  ],
+  "inventory-save-bridge": [
+    [
+      0,
+      "Exec",
+      1,
+      "Exec"
+    ]
+  ],
+  "resource-attributes-system": [
+    [
+      0,
+      "Return Value",
+      1,
+      "Target"
+    ]
+  ],
+  "simple-flashlight": [
+    [
+      0,
+      "Then",
+      1,
+      "Exec"
+    ]
+  ],
+  "simple-perception-system": [
+    [
+      0,
+      "Actor",
+      1,
+      "Actor"
+    ]
+  ],
+  "state-machine-system": [
+    [
+      0,
+      "Then",
+      1,
+      "Exec"
+    ]
+  ],
+  "weapon-system": [
+    [
+      0,
+      "Then",
+      1,
+      "Exec"
+    ]
+  ]
+}

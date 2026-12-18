@@ -15,11 +15,11 @@ Extends character movement for wall running, rail grinding and coyote jumping. A
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="custom-movement-system" />
 
 ## Set up
 
@@ -102,4 +102,4 @@ The example is a call adapter, not an RPC. Call it in the appropriate authoritat
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-custom-movement-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-custom-movement-system" />

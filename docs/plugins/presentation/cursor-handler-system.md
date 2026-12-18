@@ -13,11 +13,11 @@ Provide separate cursor visuals for mouse and gamepad and drive the cursor with 
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="cursor-handler-system" />
 
 ## Configure cursor input
 
@@ -83,4 +83,4 @@ Enable the plugin to load its subsystem and expose the settings panel. This clas
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-cursor-handler-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-cursor-handler-system" />

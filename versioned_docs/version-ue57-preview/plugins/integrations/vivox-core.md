@@ -11,11 +11,11 @@ Vivox Core is the bundled third-party Unreal SDK dependency for Multiplayer Voic
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="vivox-core" />
 
 ## Prerequisites and setup
 
@@ -87,4 +87,4 @@ For a native smoke test, log only stage and success status: login, channel joine
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-vivox-core" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-vivox-core" />

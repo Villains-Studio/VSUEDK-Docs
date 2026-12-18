@@ -15,11 +15,11 @@ Send in-world notifications using gameplay tags without making every listener de
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="events-dispatcher-system" />
 
 ## Prerequisites
 
@@ -62,4 +62,4 @@ Native equivalents on the subsystem are `BindEventTo(Tag, Delegate)` for a plain
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-events-dispatcher-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-events-dispatcher-system" />

@@ -15,11 +15,11 @@ Configure reusable overlap-driven entry and exit behavior without hardwiring lev
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="world-trigger-system" />
 
 ## Prerequisites
 
@@ -63,4 +63,4 @@ Create a Blueprint condition for a project-owned access flag and an action that 
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-world-trigger-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-world-trigger-system" />

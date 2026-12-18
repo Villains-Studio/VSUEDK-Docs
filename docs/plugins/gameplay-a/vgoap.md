@@ -15,11 +15,11 @@ Plans virtual gameplay actions from tagged beliefs, preconditions, effects and g
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="vgoap" />
 
 ## Set up
 
@@ -113,4 +113,4 @@ If **Run Behaviour** leaves the agent stopped, check owner authority and the ass
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-vgoap" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-vgoap" />

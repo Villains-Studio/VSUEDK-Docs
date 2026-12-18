@@ -13,11 +13,11 @@ Register reusable widgets by Gameplay Tag and request them without passing the w
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="pop-up-system" />
 
 ## Create and register a pop-up
 
@@ -76,4 +76,4 @@ Native logic can include **Utility/PopUpSystemUtility.h** for the same tag-based
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-pop-up-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-pop-up-system" />

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useRef} from 'react';
 import styles from './BlueprintNode.module.css';
 
 const kinds = {call: 'Function', pure: 'Pure function', event: 'Event', standard: 'Unreal node'};
@@ -11,12 +11,12 @@ const pinStyle = (type, hint = '') => {
   return 'value';
 };
 
-function PinSide({values = [], side}) {
+function PinSide({values = [], side, wireIndex}) {
   if (!values.length) return <div/>;
   const direction = side === 'in' ? 'Input' : 'Output';
   return <ul className={styles.pinSide} data-side={side} aria-label={direction+' pins'}>
     {values.map(([name, hint, type = 'value'], i) => <li key={i}>
-      <span className={styles.pin} data-type={pinStyle(type, hint)} aria-hidden="true"/>
+      <span className={styles.pin} data-type={pinStyle(type, hint)} data-bp-pin={wireIndex == null ? undefined : JSON.stringify([wireIndex,side,name])} aria-hidden="true"/>
       <span title={hint || pinNames[type]}>{name}</span>
     </li>)}
   </ul>;
@@ -30,9 +30,11 @@ function PinDetails({values = [], title}) {
   </dl></section>;
 }
 
-export default function BlueprintNode({node, compact = false}) {
+export default function BlueprintNode({node, compact = false, nodeId, reveal = false, wireIndex}) {
   const {name, owner, kind = 'call', inputs, outputs, note} = node;
-  return <details className={styles.node} data-kind={kind} data-compact={compact || undefined}>
+  const ref = useRef(null);
+  useEffect(() => { if (reveal && ref.current) ref.current.open = true; }, [reveal]);
+  return <details id={nodeId} ref={ref} className={styles.node} data-kind={kind} data-compact={compact || undefined}>
     <summary className={styles.summary} aria-label={name + ', usage details'}>
       <div className={styles.title}>
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -43,7 +45,7 @@ export default function BlueprintNode({node, compact = false}) {
         <span>{name}</span><i className={styles.chevron} aria-hidden="true"/>
       </div>
       {(owner || kinds[kind]) && <div className={styles.owner}>{owner || kinds[kind]}</div>}
-      <div className={styles.pins}><PinSide values={inputs} side="in"/><PinSide values={outputs} side="out"/></div>
+      <div className={styles.pins}><PinSide values={inputs} side="in" wireIndex={wireIndex}/><PinSide values={outputs} side="out" wireIndex={wireIndex}/></div>
     </summary>
     <div className={styles.inspector}>
       <span className={styles.inspectorLabel}>How to use · {kinds[kind] || 'Blueprint node'}</span>

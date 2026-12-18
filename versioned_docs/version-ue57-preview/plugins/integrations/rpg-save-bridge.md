@@ -11,11 +11,11 @@ RPG Save Bridge adds RPG-aware persistence to Inventory Save Bridge and supplies
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="rpg-save-bridge" />
 
 ## Prerequisites and setup
 
@@ -68,4 +68,4 @@ Example: persist base Stamina 100 and boots with +15. Reload and verify 100 befo
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-rpg-save-bridge" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-rpg-save-bridge" />

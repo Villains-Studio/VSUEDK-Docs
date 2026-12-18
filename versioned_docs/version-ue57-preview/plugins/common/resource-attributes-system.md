@@ -15,11 +15,11 @@ Use a **Resource Attributes Manager** component to host named, bounded resources
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="resource-attributes-system" />
 
 ## Configure a resource
 
@@ -95,4 +95,4 @@ The numerical behavior and API were checked in source. Neither the example Bluep
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-resource-attributes-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-resource-attributes-system" />

@@ -11,11 +11,11 @@ Connect an `UInventoryBase` to Save System without making the inventory itself r
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="inventory-save-bridge" />
 
 ## Prerequisites and setup
 
@@ -70,4 +70,4 @@ As a custom-item check, give a flashlight a runtime charge value different from 
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-inventory-save-bridge" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-inventory-save-bridge" />

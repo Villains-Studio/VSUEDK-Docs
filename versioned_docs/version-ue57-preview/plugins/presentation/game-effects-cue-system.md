@@ -13,11 +13,11 @@ Bundle reusable presentation effects, such as a sound and an animation, into a c
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="game-effects-cue-system" />
 
 ## Build and invoke a cue
 
@@ -109,4 +109,4 @@ Assign Montage To Play, give the target mesh a compatible Anim Instance and mont
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-game-effects-cue-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-game-effects-cue-system" />

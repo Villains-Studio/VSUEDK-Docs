@@ -15,11 +15,11 @@ Pairs virtual grapple target discovery with a movement behaviour. The component 
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="grappling-hook-system" />
 
 ## Set up
 
@@ -78,4 +78,4 @@ Check the mode tag and instantiated behaviours first. If the candidate exists bu
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-grappling-hook-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-grappling-hook-system" />

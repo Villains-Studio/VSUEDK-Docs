@@ -11,11 +11,11 @@ Gameplay LLM Suite separates asynchronous text generation from in-world presenta
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="gameplay-llm-suite" />
 
 ## Prerequisites and setup
 
@@ -109,4 +109,4 @@ To test a C++ consumer independently, install a fake provider that returns “Th
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-gameplay-llm-suite" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-gameplay-llm-suite" />

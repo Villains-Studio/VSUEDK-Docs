@@ -15,11 +15,11 @@ Use this content-only plugin to prototype pawn-driven flight and repulse volumes
 
 <GuideJumpLinks designerTypes={architectureDiagram.designerTypes} />
 
-<DesignerTypes data={architectureDiagram} />
+<DesignerTypes data={architectureDiagram} blueprint={blueprintNodes} />
 
 ## Blueprint node reference
 
-<BlueprintNodeCatalog data={blueprintNodes} />
+<BlueprintNodeCatalog data={blueprintNodes} architecture={architectureDiagram} guideSlug="simple-flying-system" />
 
 ## Set up a minimal flying pawn
 
@@ -66,4 +66,4 @@ If the pawn does not move, check possession and native pawn movement first. If m
 
 ## UML and architecture
 
-<ArchitectureDiagram data={architectureDiagram} diagramId="uml-simple-flying-system" />
+<ArchitectureDiagram data={architectureDiagram} blueprint={blueprintNodes} diagramId="uml-simple-flying-system" />
