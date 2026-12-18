@@ -24,6 +24,7 @@ module.exports = {
     colorMode: { defaultMode: 'dark', disableSwitch: false, respectPrefersColorScheme: false },
     navbar: {
       title: 'VSUEDK',
+      logo: { alt: '', src: 'img/wolf-on-light.svg', srcDark: 'img/wolf-on-dark.svg', width: 28, height: 28 },
       items: [
         { type: 'docSidebar', sidebarId: 'guide', label: 'Documentation', position: 'left' },
         { type: 'docsVersionDropdown', position: 'left' },
