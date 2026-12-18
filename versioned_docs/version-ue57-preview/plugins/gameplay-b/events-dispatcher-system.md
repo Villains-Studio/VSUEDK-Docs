@@ -28,3 +28,9 @@ Use distinct tags for different facts, such as a door opening and a player enter
 ## Verify and troubleshoot
 
 If a listener doesn't fire, compare actual gameplay tag, world, and binding family. Check that the event is called after binding and that teardown removes the binding. Test the originating world in multi-PIE; use explicit multiplayer state/RPCs when the event must cross the network.
+
+## Payload contract and subscriber lifecycle
+
+The dispatcher stores entries keyed by gameplay tags and offers distinct plain and payload delegate registrations. Always agree on the actual tag, whether a payload is sent, and dispatch strictness. Start with one exact tag and pin behavior with a plain and a payload listener before relying on mixed listeners. If you send an object, the receiver should check the type and validity rather than assuming a matching tag guarantees data shape.
+
+An event called before listeners bind is not a durable game record. Make startup dependencies explicit, unbind the same delegate at teardown, and use the exact same tag in the matching unbind operation. Reserve broad unbind operations for ownership boundaries you control. Do not use this dispatcher as network transport; route cross-machine state through the game's replicated or RPC mechanisms, then call a local event as needed.

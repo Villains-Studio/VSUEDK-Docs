@@ -28,3 +28,9 @@ Begin with an obvious high-contrast effect and keep the sample material instance
 ## Verify and troubleshoot
 
 If nothing appears, isolate input, graph execution, material parameter updates, and rendering in that order. Test two scanner instances for interference if they share `MPC_Scanner`; material parameter collections are shared within a world. Exact Blueprint pins were not verified in the editor for this guide.
+
+## Validate the look without touching shared assets
+
+Work on a copy or child asset and first confirm the original component, material instance and parameter collection are accessible. Use a simple map with two readable surfaces at different depths and compare a steady camera to a moving camera. Then isolate the audio cue from the visual trigger so you can distinguish missing geometry feedback from a sound setup issue. A material parameter collection is shared by materials using it within the world; test two scanner instances before assuming they can show different simultaneous scans without project changes.
+
+The native module does not expose a documented gameplay scanner API in this baseline. The effect is bundled as Blueprint and material content, so inspect the actual graph for exact pins and do not assume actor discovery, server replication, or interaction targeting from the presence of the effect.

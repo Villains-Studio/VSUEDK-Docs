@@ -18,3 +18,36 @@ Trigger a short chime when a player enters a practice checkpoint. Add a mild cam
 ## Verify and troubleshoot
 
 If the first effect plays but the next never starts, try each effect alone and investigate how the first signals completion. Check the effect list and start index if a step gets skipped. If the full cue plays twice, look for a gameplay call and an animation notify that both trigger it.
+
+## Sequence, delays, and effect requirements
+
+The cue starts at its configured effect index; each effect must advance the sequence. A custom effect can call **Finish Execute** to signal completion. Check the effect's input and output delays when placing a cue on an animation timeline. Built-in sound and montage effects normally signal after initiating playback, not after the underlying sound or montage finishes. To align a later cue step to playback completion, explicitly arrange a delay or use a custom effect whose completion follows the underlying callback.
+
+| Effect | Before testing |
+| --- | --- |
+| Sound | Assign a sound. Choose 2D for a local interface cue, or check attachment/world playback and attenuation for a scene cue. |
+| Play Montage | Pass the target Skeletal Mesh Component as the cue payload, and give it a running Anim Instance with the correct montage and slot. Without a usable mesh or Anim Instance, this step may not advance. |
+| Camera Shake | Check the shake class and confirm the intended player sees the result, rather than assuming a dedicated server call reaches every camera. |
+| Hit Stop | This changes **world** time dilation, not one character's animation speed. Test restoration, avoid overlapping effects that try to own that setting, and do not treat it as a purely local HUD animation. |
+
+## Blueprint sequence check
+
+For a two-step cue, bind **On Cue Finished** before **Start Cue** and add a distinct debug marker to each step during development. Verify start, normal completion and cancellation separately; stopping a cue can also trigger its finished notification. An animation notify can run wherever that animation evaluates, so choose where the presentation should play and avoid double-triggering it across a notify and replicated gameplay event. This plugin does not turn a cue call into a multicast.
+
+## C++: create a cue with a montage context
+
+Illustrative fragment. Here Checkpoint, CueAsset and CharacterMesh come from the calling gameplay code. The mesh payload goes to all effects in this cue, so any custom effect must agree on how to interpret it.
+
+~~~cpp
+#include "Factories/GameEffectsCueFactory.h"
+#include "GameEffectsCue.h"
+
+if (UGameEffectsCue* Cue = UGameEffectsCueFactory::CreateGameEffectsCue(
+        Checkpoint, CueAsset, CharacterMesh))
+{
+    // Attach any completion listeners before starting.
+    Cue->StartCue(/*bSkipIfPlaying=*/true);
+}
+~~~
+
+This flag is about the specific cue instance, not a global duplicate-trigger filter. Repeated factory calls create separate instances; guard an event at its source if it must play only once.

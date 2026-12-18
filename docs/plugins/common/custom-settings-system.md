@@ -28,3 +28,7 @@ Register `Settings.Input.AimSensitivity`, set a default of `1.0` and a range suc
 - If the getter returns no settings object, check the configured class and restart the process. A standard Unreal settings instance cannot be cast to the plugin's type.
 - If reading an option fails, check the exact registered tag and the map entry. If the UI changes but gameplay does not, check the option class binding and verify the apply callback in a running world.
 - Test partial settings updates separately from display mode changes. The plugin also exposes presets and display defaults, but a project must decide how its menu handles Apply, Cancel, and Reset.
+
+## Apply order and preview
+
+The world subsystem creates option objects at World Begin Play, initializes each successfully loaded class with that world, and applies the current values immediately. Keep world-dependent setup in the option object; the menu is not needed to apply previously stored settings. An entry without an assigned, loadable **Custom Option Class** can store a number but won't have option-object callbacks. Use **On Custom Option Changed** for a reversible preview and **On Custom Settings Applied** for the committed effect. Use the built-in reset functions according to intent: defaults and the values loaded from disk are not interchangeable. Try opening a new standalone map to check that the setting is reapplied without reopening the menu.

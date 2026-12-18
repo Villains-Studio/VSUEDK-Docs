@@ -27,3 +27,5 @@ To explore the camera helpers without altering framework content, open `BFL_Came
 - If plugin assets are missing, confirm the plugin is enabled and **Show Plugin Content** is on. Verify that the asset is from the version you're documenting or shipping.
 - If the editor builds but a packaged Win64 build cannot load the plugin, verify that the native `VSDK.dll` is staged with the packaged build. Launch a clean package, not just an Editor session.
 - Do not infer platform support from an Editor build. Validate native-library availability and packaging for each target you plan to ship.
+
+The runtime module does not register a framework-wide gameplay subsystem at startup. Enable the separate plugin for the feature you need instead of assuming VSUEDKCore enables all features. Its descriptor enables **Python Script Plugin**, but that is not a requirement to execute Python from your packaged gameplay code. Blueprint pins and the packaged smoke test above were not verified in the Editor for this review.

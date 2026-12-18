@@ -28,3 +28,9 @@ Use the immediate open/close operations when you want to initialize a test fixtu
 ## Verify and troubleshoot
 
 Look at state and geometry independently: a changing state with a static mesh suggests missing animation or transforms. Test closed/open collision using your project's collision channels; optional blocking box collision is a separate setting. In multiplayer compare host and client state and presentation, not just the switch on the invoking client.
+
+## Animation and authoritative state
+
+The base replicates its state and locked flag and exposes start/finish and state-change notifications. Drive an authoritative change from the server, not from an arbitrary client-side interactable; use your game interaction layer to check access. Treat Opening/Closing as in-progress states when feeding audio, collision, or prompts. For setup/recovery, immediate calls place the door directly in its target state rather than playing a normal transition.
+
+For an animated door, check both assets and intended rates: duration is derived from animation length and the absolute play rate. Do not leave a zero rate when you expect motion. For an interpolated door, set the closed and open transforms on the intended mesh, configure the second mesh only if needed, and test the final relative transform in both directions. The normal transition waits for the longer of the active panels. Validate joins during motion and joins after completion separately with a remote client; replicated state and perfect visual synchronization are different checks.

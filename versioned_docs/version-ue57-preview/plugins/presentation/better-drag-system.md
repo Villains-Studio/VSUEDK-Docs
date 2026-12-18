@@ -19,3 +19,13 @@ Pass a loadout item object as the payload and display its icon in the drag visua
 ## Verify and troubleshoot
 
 Test a valid target, an invalid target and cancelling outside a receiver. If the drag starts but no target registers, check target hit testing and **Can Receive Drop**. If the source disappears unexpectedly, check its configured drag visibility and Remove on Drag before changing drop logic.
+
+## What the UI operation owns
+
+The factory starts a single tracked operation for this UI workflow; do not place a native drag-drop operation on the same input path. It keeps a reference to the source widget, places the drag visual in the viewport, follows the viewport pointer and makes the visual hit-test invisible. Receivers therefore still need a hit-testable surface underneath the visual. The supplied receiver recognizes entry on mouse movement, so stationary-pointer or gamepad-only menu flows may need to wire **Enter Receiver** and **Leave Receiver** explicitly.
+
+On finish, an accepted recipient receives the current operation, source, visual and payload. Cancelling leaves the model unchanged. The drag visual is temporary: do not use it as the item database or as the surviving widget after a move. With Remove on Drag enabled, design explicitly for restoring or rebuilding the source widget; restoring its visibility is not the same as reparenting it.
+
+### Networked inventory boundary
+
+For an inventory backed by the server, have **On Better Drop** request a move using item and slot IDs. The server validates ownership and slot compatibility and replicates the updated inventory; a local hover result is only UI feedback. Check delayed rejection and refresh both slots from the real inventory when the response arrives. This implementation addresses the first controller's viewport; verify split-screen and independent pointers separately instead of assuming built-in support.

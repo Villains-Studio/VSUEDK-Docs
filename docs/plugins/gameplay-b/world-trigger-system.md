@@ -28,3 +28,9 @@ Use `UBlueprintTriggerCondition` to implement `BlueprintEvaluate` as a side-effe
 ## Verify and troubleshoot
 
 Test enter, exit, rapid re-entry, a non-player actor and two simultaneous players. If nothing runs, check box collision, container enabled state and condition results. Enable the trigger's debug logging during diagnosis. Compare server execution and client-visible state independently.
+
+## Conditions and scheduling
+
+Author enter and exit as independently testable flows. The runtime first evaluates that side's configured conditions and logic mode, then schedules or executes its actions. Delayed actions keep a weak reference to the context actor, so design actions defensively when that actor may have been destroyed before execution. Use short test delays and verify repeated entry and exit during an existing delay; retrigger settings belong to each side, and should not be inferred from collision overlap frequency alone.
+
+Example: for an access zone, evaluate credentials on enter, delay the alert slightly, and use exit for an independent prompt reset. Test valid and invalid context actors, repeat entry before the timer fires, and remove the triggering actor while a delay is pending. For game-wide mutations in co-op, have authoritative project code invoke the trigger effects and replicate the resulting state rather than assuming each overlap callback should apply them.

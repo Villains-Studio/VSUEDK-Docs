@@ -1,3 +1,5 @@
+@import '@fontsource-variable/space-grotesk';
+
 /* High-contrast, monochrome-first reference design. */
 :root {
   color-scheme: light;
@@ -81,7 +83,8 @@
 }
 html, body { background: var(--v-paper); color: var(--v-ink); }
 .navbar { border-bottom: 1px solid var(--v-border); box-shadow: none; }
-.navbar__brand { font-weight: 750; letter-spacing: .035em; }
+.navbar__brand { gap: .45rem; }
+.navbar__title { font-family: 'Space Grotesk Variable', var(--ifm-font-family-base); font-weight: 650; letter-spacing: .045em; }
 .navbar__link, .dropdown__link { color: var(--v-ink); }
 .dropdown__menu, .navbar-sidebar, .navbar-sidebar__brand { background: var(--v-paper); }
 .footer.footer--dark { background: var(--v-paper); color: var(--v-secondary); border-top: 1px solid var(--v-border); }

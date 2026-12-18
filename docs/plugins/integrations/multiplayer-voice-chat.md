@@ -15,6 +15,21 @@ Multiplayer Voice Chat uses Vivox for session-scoped voice. Its Blueprint helper
 
 Use **Echo** on one client to confirm the input and output device, then leave that channel. Use the same **NonPositional** channel on two clients with a valid session to confirm the transport. For **Positional**, attach **VivoxVOIP** to your local voice source, enable its position updates and run the two-client positional checklist below. Keep your own speech listener vs. speaker offsets if needed; start at their defaults during the first test.
 
+## Connection lifecycle
+
+1. **Identity and authentication:** the subsystem requests a linked-account authentication ticket from the configured online subsystem. Auto Login requests a Vivox login after that ticket arrives. When using manual login, wait for the game's online identity and authentication to be ready first.
+2. **Session and channel:** the baseline appends the requested channel name to the ID of Unreal's named game session. Start with two clients in the same game session; matching only the display name is not enough across different sessions. Auto Join reacts to successful create/join events and uses the configured default channel.
+3. **Audio and transmission:** a channel operation is asynchronous. Check audio connection separately from channel connection, and choose whether joining should also switch the microphone target. A received stream and an active microphone are separate parts of the setup.
+4. **Leave and travel:** Auto Leave reacts to successful session destruction. If you bypass that session flow, explicitly leave the voice channel and rejoin after the next session is ready. Test both a host and a joining client.
+
+| Situation | Start with | What it establishes |
+| --- | --- | --- |
+| Local hardware check | Echo | Input/output path on one client only. |
+| Two-client baseline | NonPositional | Both clients can join and transmit without distance attenuation. |
+| Proximity check | Positional | Connection plus local speaker/listener transforms and distance behavior. |
+
+Do not publish signing credentials or log token payloads. Treat the position component and the join authorization as separate checks; changing transforms can't repair a token that was minted for another channel.
+
 ## Blueprint
 
 <BlueprintGraph

@@ -24,6 +24,10 @@ A guard notices a practice marker. Bind OnPerceivedNewActor to show its name, On
 
 When feeding an agent decision, check whether you need current evidence or merely a remembered position.
 
+## Diagnose the perception pipeline
+
+Senses are set up when the component begins play; activation controls processing, and deactivation clears perception. Separate the raw sensor result from validators and the final perceived actor state. In an illustrative sight test, add distance validation first, then facing, then line of sight. Keep a test actor stationary and change one variable at a time. For damage awareness, use the damage sensor/sense path and verify that the actor actually receives and attributes the expected Unreal damage event. In multiplayer, process gameplay-driving perception on the authoritative copy and replicate the resulting gameplay state if clients need it. Treat perception callbacks as notifications in the instance that ran the sense, not RPCs.
+
 ## Verify in a test map
 
 Introduce one blocker that responds to the selected trace channel and observe the sequence of new, lost and forgotten events. Compare forgetting time with the asset's configured duration.

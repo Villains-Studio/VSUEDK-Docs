@@ -28,3 +28,9 @@ A widget or payload that implements `IQTEHandler` can receive `OnQTEInit`, `OnQT
 ## Verify and troubleshoot
 
 Check success, timeout and deactivation, then repeat to detect leftover input or widgets. For missing input, verify player/controller selection, input component readiness, and your QTE's binding. Test local player ownership explicitly with multiple PIE clients.
+
+## Input and object lifecycle
+
+The subsystem is local-player scoped. Spawn after the relevant controller and input component are ready, and handle a null return rather than immediately accessing the QTE. Spawning a new event first deactivates the currently stored one; coordinate overlapping requests, particularly when replacing a running prompt would discard a player's attempt. With auto-activation off, bind UI or gameplay callbacks before calling `Activate`. The QTE object can notify a widget or payload that implements the QTE handler interface, in addition to exposing the start and finish delegates.
+
+Test input success, timeout and replacement by a second request. Once the first prompt ends, verify that pressing its key no longer resolves it and that its widget is removed. In split-screen, use the actual interacting local player's subsystem and verify that ownership and prompts do not cross. A local QTE result is an input outcome, not authority to change shared gameplay; validate and apply shared consequences through your project's networking.

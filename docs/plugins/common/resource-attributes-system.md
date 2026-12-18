@@ -27,3 +27,23 @@ Avoid building the UI around one specific starting value. Change the data asset 
 - Configure regeneration independently and observe the value after the initial delay and at its cap. If nothing changes, check both the enable flag and the relevant trigger or explicit **Start Regen** call.
 - In a two-client test, change the resource on authority and confirm the owning actor and attribute value reach the relevant clients. A valid local UI reference does not prove that authority applied the action.
 - If the attribute cannot be found, confirm the data asset is in **Starting Attributes**, the manager initialized, and the caller uses its exact tag.
+
+## Configure timed changes and UI
+
+`bAutoInit` initializes the starting attributes at BeginPlay, but initialization, adding and removing attributes require authority. Listen for attribute-added notifications as well as trying an initial tag lookup: the UI may exist before the client receives the replicated attribute objects. When refreshing the HUD, subscribe to value changes plus changes to the bounds if they affect the bar. Rebind if the attribute is removed and replaced.
+
+Despite the **Rate** label, regeneration and decrease use the configured number as a time interval between steps. **Value** is the amount per step. For an illustrative oxygen resource, use a decrease interval of `0.5` and a decrease value of `2` to drain in steps of two, typically about twice per second. A regeneration interval of `0.5` and value of `4` refill in larger steps when regeneration is active. Set the regeneration limit to the intended ceiling, independently of the maximum value. Use positive intervals; check competing regen/decrease settings before enabling both. Test the observed sequence, not exact wall-clock timing under a low frame rate.
+
+`GetValueAsPercent(false)` normalizes against the current bounds, while `true` uses the original data asset bounds. It returns a fraction rather than a 0–100 number. Keep the two bounds distinct and clamp the fraction for a progress bar when using a reference range different from the current range.
+
+For an authoritative C++ use (assuming your actor already has a configured manager and a registered `OxygenTag`):
+
+```cpp
+if (HasAuthority() && ResourceManager)
+{
+    const bool bFound = ResourceManager->TryModifyAttributeValueByTag(OxygenTag, -10.0f);
+    // If false, check that the tag is registered and the attribute exists.
+}
+```
+
+A successful tag lookup does not imply a changed value: a clamped edit can land on the existing minimum or maximum. In a two-client test, check server state and the owning client's HUD separately.

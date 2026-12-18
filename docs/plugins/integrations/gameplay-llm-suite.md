@@ -35,3 +35,34 @@ Persona loading and **Request Persona Reply** are authority-only. In multiplayer
 - **No persona loaded:** check **Has Loaded Persona**, the selected source, required fields and schema version. Saved JSON IDs are safe filename stems; do not include a path or extension. Files above the baseline size limit are rejected. **Reload Persona** reports failure rather than reusing a stale persona or changing sources.
 - **No provider or empty response:** confirm the process is running on the calling machine, verify the configured port and model alias, and handle the error without blocking gameplay.
 - **No reply on a client:** verify that your request reached the authority and that your project handles returning the text to that client. Test request rejection, cancellation at shutdown and unavailable-provider behavior before using generated text in a critical sequence.
+
+## Request lifecycle and limits
+
+The default provider is configured when the game-instance subsystem initializes. Reconfigure it deliberately if your runtime uses different settings. The local process is a separate dependency on the **same machine as the caller**: for authoritative NPCs on a dedicated server, a player's local model process is not enough. For a listen server, the host is the authority.
+
+| Boundary | UE 5.7 preview behavior |
+| --- | --- |
+| Messages | 1–24 messages, final role must be User; only System, User and Assistant are accepted. |
+| Text budget | No whitespace-only message; at most 4,000 characters per message or 12,000 combined. |
+| Concurrency | Up to four pending requests in a game instance. Additional requests report busy; the plugin does not queue them. |
+| Reply | A non-empty text reply, limited to 1,500 characters, or an error. The local HTTP provider has a 15-second timeout. |
+| Shutdown | Outstanding callbacks are discarded on game-instance teardown; callers should dispose pending UI with their own lifetime. |
+
+Bind a completion handler before making a request. Validate widget/actor lifetime before updating the display; callback timing is not a gameplay clock. Keep each NPC interaction to one outstanding request or attach a project-side request ID. For example, on conversation close, invalidate the UI's request ID so a late reply cannot appear in the next conversation. This does not cancel the underlying request.
+
+## Assemble context without giving the model gameplay authority
+
+For a single status response, send factual scene context such as "The workshop is closed; the spare fuses are at the desk." Keep this short and derive it from your game state. If you want continuity, keep a small bounded history per conversation in the consuming system and use the transport API with your own message array. The persona convenience API builds only a system message and the current user message; it does not append previous turns.
+
+The component loads its selected persona at authoritative Begin Play. The JSON file must be at most 16 KiB, use schema version 1, and provide nonblank display name and personality strings. Optional background and response style must also be strings when present. The ID is 1–64 letters, digits, underscores or hyphens; reserved filename names are not accepted. The player input limit is 1,200 characters and scene context limit is 700 characters. A failed reload clears the previously loaded persona so your UI can show a deliberate fallback rather than silently using outdated data.
+
+In multiplayer, the server should validate the caller and intended NPC, cap request rate, and send the reply only to the requesting player unless the design intentionally makes dialogue public. Treat the response as presentation text. A fabricated sentence such as "I unlocked the door" should not unlock anything; door state remains owned by gameplay logic.
+
+## Isolate failures before a playtest
+
+1. On the machine running the authority, test a plain request with a short message and known model.
+2. Request a persona response with a valid asset, then reproduce using the sample JSON and observe the same loaded state.
+3. Switch the model alias to a nonexistent value or stop the local process. Confirm your UI ends the pending state and shows a fallback; a successful provider configuration only validates settings.
+4. Trigger a fifth overlapping request, test a malformed JSON persona, then leave the map or close the game while a request is pending. Ensure neither errors nor late responses can leave interaction permanently disabled.
+
+This preview documents the transport and persona adapters in the versioned baseline. Provider replacement via C++ is an extension point, not a built-in cloud mode or automatic cloud-to-local fallback. This baseline does not provide an editor model-download catalog.

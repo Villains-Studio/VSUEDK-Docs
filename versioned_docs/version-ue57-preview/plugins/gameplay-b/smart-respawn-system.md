@@ -28,3 +28,9 @@ Prefer the most-recent selector for a linear checkpoint flow. Use the priority s
 ## Verify and troubleshoot
 
 Test no checkpoint, duplicate tags, blocked transforms and, if relevant, a streamed-out area. If the wrong checkpoint is selected, compare tag, priority and selector. If data disappears after restart, test save/load and player identity independently of teleportation.
+
+## Selection, persistence, and login
+
+The subsystem stores snapshots by player and current level and stamps newly registered snapshots with a timestamp. **Override Existing** matters when repeatedly registering the same tag. The default most-recent selector and explicit tagged request solve different problems: use selection for ordinary checkpoints, and a tagged request when game rules pick a particular checkpoint. A successful request means the respawn flow was accepted, not that streaming and translation finished: wait for `OnRespawnFinished` and read its success result. Distinguish the requested, started and finished events when enabling project effects.
+
+Review settings for selector and behavior class, register saver, autosave of new/deleted entries, post-login restoration, and eligible post-login build contexts. The default translation behavior should not be mistaken for project-specific inventory, health, or checkpoint logic. The subsystem listens to game-mode post-login; test with an actual possessed pawn rather than assuming a PIE-only test covers packaged initial spawn. Test Editor and Development separately when modifying the context mask. Register a checkpoint, reload the correct level, restore, then request the tagged respawn; test a missing tag and another player's entry too.

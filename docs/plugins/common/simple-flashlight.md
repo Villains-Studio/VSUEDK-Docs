@@ -25,3 +25,7 @@ In C++, the component lives in `FlashlightComponent.h`, in the `SimpleFlashlight
 - If the beam does not follow anything, check both **Init** parameters and ensure the target is distinct from the spotlight origin.
 - If the beam rotates around an unexpected axis, choose a reference aligned to the intended local forward direction, then test with narrow symmetric limits.
 - In a two-client test, toggle and rotate the light on the owning player's Pawn. Check the owning view and the other player's view separately. If only one sees it, verify actor replication and which machine owns the RPC sender.
+
+## Multiplayer verification
+
+Call **Init** on the instance that calculates aim: the locally controlled pawn instance, or the authority when attached to a non-pawn. Remote pawns do not calculate aim from their own target; they interpolate toward the replicated rotation. The target and reference passed to Init are component references, not synchronized aim points, so set them up explicitly on the correct instance after possession or when replacing either component. To verify the pitch/yaw limits, place the aim target beyond both angles; expected behavior is a clamped angle relative to the reference, not a clamp in world axes. Use a distinct aim target positioned ahead of the light, since a coincident target has no valid aim direction.

@@ -19,3 +19,13 @@ Place a stack of three test items in a bag and equip one item. Save to a disposa
 - **One item is missing after load:** confirm its ID still resolves in the item registry and can be created by the target inventory. Verify that the destination still has the expected capacity, placement rules and equipment slots. Do not assume obsolete entries are migrated automatically.
 - **Existing items disappear on load:** load repopulates inventory/equipment rather than merging with the current contents. Run migrations against copied slots and do not load into the live inventory until its dependencies are ready.
 - For custom items, round-trip a non-default custom value. Repeat with a fresh process to catch reliance on a cached object rather than serialized data.
+
+## Save/load order and multiplayer
+
+The behavior resolves its target when initialized; confirm it is ready before the first save or load. The baseline records the registered item definition ID, per-item state, equipment data and the inventory maximum weight. Loading clears current inventory and equipment, resolves saved definitions through the registry, recreates item instances and restores per-item values. Post-load hooks run after reconstruction so grid placement can be reapplied. Refresh UI after the Saver completes, not while the inventory is transiently empty.
+
+Use the authoritative inventory for networked items and replicate through your ordinary inventory components. The bridge does not move a local save file between machines or grant clients authority to modify inventory. Avoid loading the same inventory independently on all clients.
+
+### Test a grid change
+
+In a disposable slot, record a rotated multi-cell item near the edge. Restart with the same grid and compare its rotation and exact coordinates. Then shrink the grid and repeat against a copy. The Tetris adapter requests the saved placement via `TryMoveItem`; it cannot guarantee recovery if cells no longer fit or overlap. Treat missing definitions and impossible placements as migration cases, not as evidence that the slot has been merged successfully.

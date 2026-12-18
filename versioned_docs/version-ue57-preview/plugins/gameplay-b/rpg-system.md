@@ -28,3 +28,9 @@ Use fixed stats for reproducible rewards and test cases. The generation-set path
 ## Verify and troubleshoot
 
 Start with fixed stats before testing rarity or randomized generation. If a modifier is absent, confirm it was generated on the item, the item is equipped in a supported slot, and your character stat setup recognizes that stat data. Verify UI reflects the actual value, and test persistence with your save integration.
+
+## Registry boundaries and integration
+
+In **RPG System Settings** configure the **Stats** registry, **Rarity Levels**, and a **Default Rarity Level**. The RPG registry resolves stat and rarity definitions by their GUIDs, separate from the Inventory System item registration. It also initializes the item generator. A definition present in the Content Browser is not by itself proof it was registered, especially after renaming, duplicating, or changing project settings.
+
+Start with two items and one stat, inspect the generated item data first, then inspect the equipment/character result. This separates failure to resolve rarity/stat data from an equipment effect that was never applied. If the result has randomized values, assert the configured range or permitted stat set rather than one point value. In a networked game, generate the item on the authority and synchronize the actual outcome; do not independently roll stats on every client. Keep game saves/versioning separate from the successful editor preview of a randomized item.

@@ -28,3 +28,9 @@ A static spawn area has dimensions; a static point has a specific location and r
 ## Verify and troubleshoot
 
 Use non-random ranges while debugging. If nothing spawns, check the group is valid and the spawn method can resolve a location. If the wave stalls after spawning, check the chosen mode and enemy tracking. Confirm cancellation does not leave delayed requests or stale UI after restart.
+
+## Spawning is not completion
+
+The spawn subsystem constructs the group's selected spawn method and signals when all spawn groups finish. The wave manager has distinct events for wave started, enemies spawned, enemy deaths, wave completed, wave canceled and all waves completed. Listen to the stage that actually advances your gameplay. A death-based wave depends on enemies being reported through the tracker path, so manually destroying an actor and seeing fewer pawns in the scene is not proof the encounter advanced.
+
+Validate a two-wave encounter with one spawn group per wave. Check that the first wave does not complete merely because spawning ends; then signal an enemy death, observe the tracker count, and verify exactly one transition. Repeat with cancellation during a delayed spawn and with unrelated tracked enemies still alive. Use current-wave and global live counts to isolate which pool a completion rule is observing. Run gameplay spawning on the authority in co-op and replicate the resulting actors/state as appropriate.

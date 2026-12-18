@@ -30,6 +30,10 @@ if (Allocator->ClaimSlot(ProviderTag, Requester, ClaimedIndex))
 ```
 Release an assigned slot when the request stops, including movement failure and target change.
 
+## Reservation and teardown in multiplayer
+
+Configured providers are initialized on Begin Play and updated by the active allocator. Claiming is different from querying, so handle the result of the claim even when a prior availability check passed. A moving target may change generated slot transforms; re-read a claimed index when the consumer needs the current slot rather than caching the location for the entire encounter. In a virtual training arena, have two NPCs try the last available slot and check that only a successful claimant commits to movement under your chosen provider/validator setup. Run claims and releases on the authoritative side; if a reservation must be shown on clients, replicate a project-owned state representing the result.
+
 ## Verify in a test map
 
 Spawn several simultaneous requesters, verify claimed indices are distinct with the relevant uniqueness rule, then remove one requester and confirm its position can be used again.

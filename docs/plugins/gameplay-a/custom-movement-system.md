@@ -22,6 +22,16 @@ Build a traversal room with a single wall, a short spline and a fall-safe floor.
 
 Update animation or sound from these signals, but keep the movement component as the source of truth for the active mode.
 
+## Diagnose entry and exit separately
+
+| Feature | Entry checks to test | Exit checks to test |
+| --- | --- | --- |
+| Wall run | Enable wall run, start falling, and approach a blocking, near-vertical wall above the minimum floor clearance. Keep enough horizontal speed both before and after projection along the wall. A very fast downward fall is rejected. | Pull away, leave the wall, slow down, exceed the duration, approach the floor, or jump. Verify the mode-ended event for animation and camera cleanup. |
+| Rail grind | Enable rail grind and pass the actual Spline Component. A Grindable Rail with Grind on Collision enabled binds overlaps on its generated spline meshes; provide a rail mesh and enable character overlap. | Let the character reach either spline end, or jump out and verify ordinary movement resumes. |
+| Coyote jump | Enable coyote jumping and walk off a ledge. Press jump while descending inside the configured grace period. | Repeat past the time limit. Do not test by starting an ordinary upward jump: the eligibility also checks vertical velocity. |
+
+Build a graybox lane with a tall wall, a short wall near the floor, a curved rail with visible endpoints and a simple ledge. Change one setting at a time. First inspect the actual movement mode and exit events; defer animation until those agree. If a custom mode works alone but jitters in multiplayer, compare authority and owning-client motion with simulated proxies, then repeat under simulated latency. Stock Character Movement replication does not by itself prove a project-specific custom-mode transition predicts correctly.
+
 ## Verify in a test map
 
 Approach the rail from both directions, check entry and exit, then compare a coyote jump within and outside the configured window. Test wall conditions with both valid and too-low entry speeds.

@@ -30,3 +30,7 @@ Keep project-specific material instances in your game's content so the plugin as
 - If the volume has no effect, check whether the active camera is inside a bounded volume, the blend weight is nonzero, and the material is valid for the post-process domain.
 - If an outline depends on custom-depth data, inspect the material graph and enable the required Custom Depth/Stencil pass for the test mesh. Do not turn on the pass globally without checking whether the selected graph needs it.
 - Verify with a packaged development build. Materials visible in the editor still need to be referenced by content that is cooked for your target.
+
+## Keep a reference scene
+
+Use one test mesh, one fixed camera and one test map to compare the original look against each effect. Try the outline and PSX post-process materials independently before combining them. Inspect instance parameters and the asset's graph in your installed Editor version rather than assuming an asset name implies a fixed parameter contract. This is a content-only plugin: no native module exposes a shader API, and the exact binary asset graph or editor pins were not verified in this source review.

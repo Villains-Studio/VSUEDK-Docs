@@ -19,3 +19,13 @@ Register a Controls pop-up with a short message and an optional hint parameter. 
 ## Verify and troubleshoot
 
 If nothing appears, first check the settings point to the correct register and the requested tag exactly matches its entry. Verify the widget implements the expected interface and actually displays the published title or message. Check active state separately from visibility; a hidden pop-up is not the same as a removed one.
+
+## Creation and removal lifecycle
+
+The subsystem loads the configured register during initialization, builds a tag lookup and then makes its utility available. Set the register before play and restart the session after changing it. The active map allows **one instance per tag**. **Add Pop Up** returns no new widget for an active tag; call **Show Pop Up** if it is only hidden. The implementation assigns new pop-ups to the world's first Player Controller and adds them to the viewport before invoking **Init Pop Up**.
+
+In **Remove Pop Up**, the subsystem invokes your widget's interface event and then forgets the entry. Implement that event to call **Remove From Parent** (or do it at the end of your closing animation). Conversely, do not remove only the widget from its parent without updating the subsystem; it can remain marked active and block reopening. Hide sets collapsed visibility and does not call removal.
+
+### Blueprint check
+
+In your widget, **Init Pop Up → Break Pop Up Data → set title and message**; **Remove Pop Up (interface event) → Remove From Parent**. In the pause menu, call the **utility** Remove Pop Up using the controls tag, not the interface event by itself. Verify duplicate adds, hide and show and a full remove/re-add cycle. For per-player split-screen screens, the built-in first-controller ownership is not enough on its own. For networked play, send each player the relevant event through your game and display the pop-up locally.

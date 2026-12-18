@@ -23,3 +23,11 @@ Use one known test client and verify login completion. Create or get your intend
 | Tests pass but no audible conversation | Real devices, transmission routing, two distinct users and a matching channel. |
 
 For the vendor's connection and channel contracts, see the [Vivox Unreal SDK guide](https://docs.unity.com/en-us/vivox-unreal).
+
+## Separate lifetimes, connection state and platform checks
+
+The SDK client owns login sessions, which in turn own channel sessions. Check the completion of login before attempting channel connection, and audio connection before sending position updates. A channel can have separate media/connection states; seeing a participant or an accepted login does not prove that the local audio route is ready. Remove callbacks and disconnect per your adapter's lifetime when leaving a lobby or signing out. Do not combine a project-created native session with the framework integration's own state unless you are intentionally building a separate adapter.
+
+For a new positional test, agree on the channel identity and its 3D settings on both clients. The bundled defaults are an audible distance of 2,700 units, a conversational distance of 90 units, and inverse-distance fading. Treat these as SDK values, not universal gameplay meters: verify them in your project's world scale and confirm the actual channel properties first. Start nearby, compare at an intermediate distance, then step beyond the audible range. If nearby audio is silent as well, investigate login, join/token identity, devices and transmission routing before tuning attenuation.
+
+Verify a distributable Win64 build, not only Unreal Editor. Run it on a machine without your development setup and check that the vendor native binary loads and that the project's audio input/output is available. Moderation is a separate vendor module, not a requirement for sending positional voice or a substitute for application-level permissions.

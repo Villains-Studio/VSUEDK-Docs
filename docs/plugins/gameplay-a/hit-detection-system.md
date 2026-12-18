@@ -23,6 +23,10 @@ UHitDetectionUtility::ApplyDamage(
 ```
 Bind `OnHitBoxAnyDamage` for a generic test or `OnHitBoxPointDamage` / `OnHitBoxRadialDamage` when exercising that specific route. Keep one observer responsible for applying any resulting health change.
 
+## Separate applying damage from interpreting it
+
+The helper applies Unreal's damage events. Receiver configuration determines how those events map to hit zones and gameplay outcomes; a trace alone does not grant damage. For point damage, keep the full Hit Result to carry bone and surface information; for radial effects, provide a valid damage-causing actor for world context and test inside, outside and behind the prevention collision channel. Validate the damaged actor before calling a helper. The framework server-only option skips client net mode and allows standalone/listen/dedicated authority; it is not an RPC. On a networked test target check that the authoritative health changes once and that client feedback is driven exactly once by the project's replication/presentation path.
+
 ## Verify in a test map
 
 Check that one authoritative event results in one state update. For point hits inspect the hit component and bone; for an area effect verify collision and the ignore list separately.
