@@ -98,7 +98,7 @@ html, body { background: var(--v-paper); color: var(--v-ink); }
 .portalHero { border-bottom: 1px solid var(--v-border); padding: clamp(3rem, 9vw, 7rem) 0 clamp(2.6rem, 7vw, 5.2rem); }
 .portalEyebrow { color: var(--v-accent); font-size: .73rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
 .portalNumber { color: var(--v-secondary); font-family: var(--ifm-font-family-monospace); font-size: .84rem; }
-.portalHero h1 { max-width: 16ch; font-size: clamp(2.75rem, 8.5vw, 6.4rem); letter-spacing: -.065em; line-height: 1.02; margin: .95rem 0 1.25rem; }
+.portalHero h1 { max-width: 100%; font-size: clamp(2rem, 7.7vw, 6rem); letter-spacing: -.065em; line-height: 1.02; margin: .95rem 0 1.25rem; }
 .portalHero p { max-width: 46ch; color: var(--v-secondary); font-size: clamp(1.05rem, 2vw, 1.25rem); }
 .portalLinks { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
 .portalLinks .button--primary:not(.button--outline) { color: var(--v-paper); background: var(--v-ink); border-color: var(--v-ink); }
@@ -125,3 +125,11 @@ html, body { background: var(--v-paper); color: var(--v-ink); }
   .portalRowArrow { grid-column: 3; grid-row: 1; }
 }
 @media (max-width: 420px) { .portalLinks > a { flex-basis: 100%; } }
+
+.portalHero h1 span { display: inline-block; white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.markdown > table { display: block; max-width: 100%; overflow-x: auto; }
+@media (max-width: 480px) {
+  .navbar__brand { min-width: 0; max-width: 100%; }
+  .navbar__title { font-size: .88rem; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .portalHero h1 { font-size: clamp(1.7rem, 8.7vw, 2.6rem); }
+}

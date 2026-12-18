@@ -6,96 +6,96 @@ sidebar_position: 1
 
 # Plugin directory
 
-This preview inventories 57 descriptors in the UE 5.7 baseline, including the bundled Vivox SDK. Entries labeled **Catalog only** have not yet received a verified integration guide.
+Every listed descriptor has a guide anchored to the UE 5.7 preview baseline. Each guide covers setup, a usage example and checks to run in your own project. Vivox Core is a bundled third-party SDK, not a separately maintained VSUEDK feature.
 
 ## Common
 
 | Plugin descriptor | Area | Documentation |
 | --- | --- | --- |
-| `CommonShaders` | — | Catalog only |
-| `CustomSettingsSystem` | — | Catalog only |
-| `ObjectPool` | — | [Object Pool guide](../guides/object-pool.md) |
-| `ResourceAttributesSystem` | — | Catalog only |
-| `SaveSystem` | — | Catalog only |
-| `SimpleFlashlight` | — | Catalog only |
-| `StateMachineSystem` | — | Catalog only |
+| [CommonShaders](./common/common-shaders.md) | — | Guide |
+| [CustomSettingsSystem](./common/custom-settings-system.md) | — | Guide |
+| [ObjectPool](./common/object-pool.md) | — | Guide |
+| [ResourceAttributesSystem](./common/resource-attributes-system.md) | — | Guide |
+| [SaveSystem](./common/save-system.md) | — | Guide |
+| [SimpleFlashlight](./common/simple-flashlight.md) | — | Guide |
+| [StateMachineSystem](./common/state-machine-system.md) | — | Guide |
 
 ## Gameplay
 
 | Plugin descriptor | Area | Documentation |
 | --- | --- | --- |
-| `SimpleFlyingSystem` | AI | Catalog only |
-| `SimplePerceptionSystem` | AI | Catalog only |
-| `VGOAP` | AI | Catalog only |
-| `AimAssistSystem` | Character | Catalog only |
-| `CustomMovementSystem` | Character | Catalog only |
-| `DynamicCameraSystem` | Character | Catalog only |
-| `GrapplingHookSystem` | Character | Catalog only |
-| `CombatAllocationSystem` | Combat | Catalog only |
-| `CombatEventSystem` | Combat | Catalog only |
-| `HitDetectionSystem` | Combat | Catalog only |
-| `SimpleTracerHandler` | Combat | Catalog only |
-| `WeaponSystem` | Combat | Catalog only |
-| `InputBindingSystem` | Input | Catalog only |
-| `InputsGlyphsSystem` | Input | Catalog only |
-| `InputsHandlerSystem` | Input | Catalog only |
-| `BattlePassSystem` | Progression | Catalog only |
-| `DialogueSystem` | Progression | Catalog only |
-| `InventorySystem` | Progression | Catalog only |
-| `QuestSystem` | Progression | Catalog only |
-| `RPGSystem` | Progression | Catalog only |
-| `EncounterSystem` | World | Catalog only |
-| `EnvironmentalScannerSystem` | World | Catalog only |
-| `EventsDispatcherSystem` | World | Catalog only |
-| `GameplayDoorSystem` | World | Catalog only |
-| `InteractionSystem` | World | Catalog only |
-| `QuickTimeEventSystem` | World | Catalog only |
-| `SequencesManagerSystem` | World | Catalog only |
-| `SmartRespawnSystem` | World | Catalog only |
-| `SquadSystem` | World | Catalog only |
-| `WorldTriggerSystem` | World | Catalog only |
+| [SimpleFlyingSystem](./gameplay-a/simple-flying-system.md) | AI | Guide |
+| [SimplePerceptionSystem](./gameplay-a/simple-perception-system.md) | AI | Guide |
+| [VGOAP](./gameplay-a/vgoap.md) | AI | Guide |
+| [AimAssistSystem](./gameplay-a/aim-assist-system.md) | Character | Guide |
+| [CustomMovementSystem](./gameplay-a/custom-movement-system.md) | Character | Guide |
+| [DynamicCameraSystem](./gameplay-a/dynamic-camera-system.md) | Character | Guide |
+| [GrapplingHookSystem](./gameplay-a/grappling-hook-system.md) | Character | Guide |
+| [CombatAllocationSystem](./gameplay-a/combat-allocation-system.md) | Combat | Guide |
+| [CombatEventSystem](./gameplay-a/combat-event-system.md) | Combat | Guide |
+| [HitDetectionSystem](./gameplay-a/hit-detection-system.md) | Combat | Guide |
+| [SimpleTracerHandler](./gameplay-a/simple-tracer-handler.md) | Combat | Guide |
+| [WeaponSystem](./gameplay-a/weapon-system.md) | Combat | Guide |
+| [InputBindingSystem](./gameplay-a/input-binding-system.md) | Input | Guide |
+| [InputsGlyphsSystem](./gameplay-a/inputs-glyphs-system.md) | Input | Guide |
+| [InputsHandlerSystem](./gameplay-a/inputs-handler-system.md) | Input | Guide |
+| [BattlePassSystem](./gameplay-b/battle-pass-system.md) | Progression | Guide |
+| [DialogueSystem](./gameplay-b/dialogue-system.md) | Progression | Guide |
+| [InventorySystem](./gameplay-b/inventory-system.md) | Progression | Guide |
+| [QuestSystem](./gameplay-b/quest-system.md) | Progression | Guide |
+| [RPGSystem](./gameplay-b/rpg-system.md) | Progression | Guide |
+| [EncounterSystem](./gameplay-b/encounter-system.md) | World | Guide |
+| [EnvironmentalScannerSystem](./gameplay-b/environmental-scanner-system.md) | World | Guide |
+| [EventsDispatcherSystem](./gameplay-b/events-dispatcher-system.md) | World | Guide |
+| [GameplayDoorSystem](./gameplay-b/gameplay-door-system.md) | World | Guide |
+| [InteractionSystem](./gameplay-b/interaction-system.md) | World | Guide |
+| [QuickTimeEventSystem](./gameplay-b/quick-time-event-system.md) | World | Guide |
+| [SequencesManagerSystem](./gameplay-b/sequences-manager-system.md) | World | Guide |
+| [SmartRespawnSystem](./gameplay-b/smart-respawn-system.md) | World | Guide |
+| [SquadSystem](./gameplay-b/squad-system.md) | World | Guide |
+| [WorldTriggerSystem](./gameplay-b/world-trigger-system.md) | World | Guide |
 
 ## Integrations
 
 | Plugin descriptor | Area | Documentation |
 | --- | --- | --- |
-| `GameplayLLMSuite` | — | Catalog only |
-| `InventorySaveBridge` | — | Catalog only |
-| `QuestSaveBridge` | — | Catalog only |
-| `RPGSaveBridge` | — | Catalog only |
+| [GameplayLLMSuite](./integrations/gameplay-llm-suite.md) | — | Guide |
+| [InventorySaveBridge](./integrations/inventory-save-bridge.md) | — | Guide |
+| [QuestSaveBridge](./integrations/quest-save-bridge.md) | — | Guide |
+| [RPGSaveBridge](./integrations/rpg-save-bridge.md) | — | Guide |
 
 ## Online
 
 | Plugin descriptor | Area | Documentation |
 | --- | --- | --- |
-| `MultiplayerSessions` | — | Catalog only |
-| `MultiplayerVoiceChat` | — | [Positional voice guide](../guides/positional-voice.md) |
-| `SteamAchievementsSystem` | — | Catalog only |
+| [MultiplayerSessions](./integrations/multiplayer-sessions.md) | — | Guide |
+| [MultiplayerVoiceChat](./integrations/multiplayer-voice-chat.md) | — | Guide |
+| [SteamAchievementsSystem](./integrations/steam-achievements-system.md) | — | Guide |
 
 ## Presentation
 
 | Plugin descriptor | Area | Documentation |
 | --- | --- | --- |
-| `AudioEnvironmentSystem` | Audio | Catalog only |
-| `DismembererSystem` | Effects | Catalog only |
-| `DynamicCutoutSystem` | Effects | Catalog only |
-| `GameEffectsCueSystem` | Effects | Catalog only |
-| `BetterDragSystem` | UI | Catalog only |
-| `BetterUI` | UI | Catalog only |
-| `CompassSystem` | UI | Catalog only |
-| `CrosshairSystem` | UI | Catalog only |
-| `CursorHandlerSystem` | UI | Catalog only |
-| `LoadingScreenSystem` | UI | Catalog only |
-| `PopUpSystem` | UI | Catalog only |
+| [AudioEnvironmentSystem](./presentation/audio-environment-system.md) | Audio | Guide |
+| [DismembererSystem](./presentation/dismemberer-system.md) | Effects | Guide |
+| [DynamicCutoutSystem](./presentation/dynamic-cutout-system.md) | Effects | Guide |
+| [GameEffectsCueSystem](./presentation/game-effects-cue-system.md) | Effects | Guide |
+| [BetterDragSystem](./presentation/better-drag-system.md) | UI | Guide |
+| [BetterUI](./presentation/better-ui.md) | UI | Guide |
+| [CompassSystem](./presentation/compass-system.md) | UI | Guide |
+| [CrosshairSystem](./presentation/crosshair-system.md) | UI | Guide |
+| [CursorHandlerSystem](./presentation/cursor-handler-system.md) | UI | Guide |
+| [LoadingScreenSystem](./presentation/loading-screen-system.md) | UI | Guide |
+| [PopUpSystem](./presentation/pop-up-system.md) | UI | Guide |
 
 ## Third-party
 
 | Plugin descriptor | Area | Documentation |
 | --- | --- | --- |
-| `VivoxCore` | — | Bundled third-party SDK |
+| [VivoxCore](./integrations/vivox-core.md) | — | Third-party SDK |
 
 ## Framework core
 
 | Plugin descriptor | Area | Documentation |
 | --- | --- | --- |
-| `VSUEDKCore` | — | Catalog only |
+| [VSUEDKCore](./common/vsuedk-core.md) | — | Guide |

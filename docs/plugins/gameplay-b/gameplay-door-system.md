@@ -1,0 +1,30 @@
+---
+title: Gameplay Door System
+---
+
+# Gameplay Door System
+
+Use an animated or transform-driven virtual door and respond to its state transitions.
+
+## Prerequisites
+
+Enable `GameplayDoorSystem`. Pick `AAnimatedDoor` if you have compatible skeletal animation assets, or `AInterpolatedDoor` if the intended motion is defined by a relative transform. The gameplay door base provides the state, lock, and transition events.
+
+## Set up and use
+
+1. Place an appropriate door actor and set the door mesh. For an animated door, assign distinct open/close animations and their play rates.
+2. For an interpolated door, set **Relative Open Transform** and **Relative Close Transform** relative to the door components, then tune the corresponding speeds. Use the double-door configuration only when pairing a secondary mesh and its transforms.
+3. Connect your project's interaction to `ToggleDoor`, or call `OpenDoor` and `CloseDoor` explicitly. Use `SetLocked` independently of the motion; choose whether reversing mid-transition is allowed.
+4. Bind opening/closing finish or door state change events to gameplay/UI feedback, not arbitrary delays. Decide separately how your interaction coordinates authoritative gameplay in multiplayer.
+
+## Example
+
+Place an interpolated museum gate with two relative poses and bind **Opening Finished** to switch on an indicator. Test locked mode, then deliberately trigger a reversal while closing with the setting enabled and disabled.
+
+## Motion and state are separate
+
+Use the immediate open/close operations when you want to initialize a test fixture or restore a known state without playing a transition. A door can be locked while already open; decide whether that is valid for your game. When swapping to an animated door, test compatible skeletons and play rates independently from the state machine.
+
+## Verify and troubleshoot
+
+Look at state and geometry independently: a changing state with a static mesh suggests missing animation or transforms. Test closed/open collision using your project's collision channels; optional blocking box collision is a separate setting. In multiplayer compare host and client state and presentation, not just the switch on the invoking client.

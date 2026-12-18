@@ -6,7 +6,7 @@ module.exports = {
   baseUrl: '/VSUEDK-Docs/',
   organizationName: 'Villains-Studio',
   projectName: 'VSUEDK-Docs',
-  favicon: 'img/villains-studio.png',
+  favicon: 'img/wolf-favicon.svg',
   trailingSlash: true,
   onBrokenLinks: 'throw',
   markdown: { hooks: { onBrokenMarkdownLinks: 'throw' } },
@@ -24,7 +24,7 @@ module.exports = {
     colorMode: { defaultMode: 'dark', disableSwitch: false, respectPrefersColorScheme: false },
     navbar: {
       title: 'Villains Studio VSUEDK',
-      logo: { alt: 'Villains Studio', src: 'img/villains-studio.png', width: 28, height: 28 },
+      logo: { alt: 'Villains Studio', src: 'img/wolf-on-light.svg', srcDark: 'img/wolf-on-dark.svg', width: 28, height: 28 },
       items: [
         { type: 'docSidebar', sidebarId: 'guide', label: 'Documentation', position: 'left' },
         { type: 'docsVersionDropdown', position: 'left' },
