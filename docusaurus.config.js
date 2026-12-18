@@ -20,7 +20,7 @@ module.exports = {
     theme: { customCss: './src/css/custom.css' },
   }]],
   themeConfig: {
-    colorMode: { defaultMode: 'dark', disableSwitch: true, respectPrefersColorScheme: false },
+    colorMode: { defaultMode: 'dark', disableSwitch: false, respectPrefersColorScheme: false },
     navbar: {
       title: 'VSUEDK',
       items: [

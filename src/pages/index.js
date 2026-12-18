@@ -21,10 +21,11 @@ export default function Home() {
             <Link className="button button--outline button--primary button--lg" to="/docs/plugins/">Browse plugins</Link>
           </div>
         </section>
-        <section className="portalGrid" aria-label="Explore the documentation">
+        <section className="portalIndex" aria-labelledby="portal-index-title">
+          <h2 className="portalIndexLabel" id="portal-index-title">Documentation index</h2>
           {sections.map(([n, title, text, to]) => (
-            <Link className="portalCard" key={n} to={to}>
-              <span className="portalNumber" aria-hidden="true">{n}</span><h2>{title}</h2><p>{text}</p><span className="portalCardArrow" aria-hidden="true">↗</span>
+            <Link className="portalRow" key={n} to={to}>
+              <span className="portalNumber" aria-hidden="true">{n}</span><h3>{title}</h3><p>{text}</p><span className="portalRowArrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </section>
