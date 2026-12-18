@@ -14,8 +14,8 @@ export default function Home() {
       <main className="portal">
         <section className="portalHero">
           <div className="portalEyebrow">Villains Studio · Developer documentation</div>
-          <h1>Build with <span>VSUEDK.</span></h1>
-          <p>Guides, plugin references, and integration examples for the Villains Studio Unreal Engine Development Kit.</p>
+          <h1>VSUEDK Documentation</h1>
+          <p>Set up the framework, find the right plugin, and follow practical examples for Unreal Engine.</p>
           <div className="portalLinks">
             <Link className="button button--primary button--lg" to="/docs/">Get started</Link>
             <Link className="button button--outline button--primary button--lg" to="/docs/plugins/">Browse plugins</Link>
@@ -24,7 +24,7 @@ export default function Home() {
         <section className="portalGrid" aria-label="Explore the documentation">
           {sections.map(([n, title, text, to]) => (
             <Link className="portalCard" key={n} to={to}>
-              <span className="portalNumber">{n}</span><h2>{title}</h2><p>{text}</p>
+              <span className="portalNumber" aria-hidden="true">{n}</span><h2>{title}</h2><p>{text}</p><span className="portalCardArrow" aria-hidden="true">↗</span>
             </Link>
           ))}
         </section>
