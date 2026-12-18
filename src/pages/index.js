@@ -10,7 +10,7 @@ const sections = [
 
 export default function Home() {
   return (
-    <Layout title="Unreal Engine Framework Documentation" description="Documentation, plugin directory, and integration examples for VSUEDK.">
+    <Layout description="Documentation, plugin directory, and integration examples for VSUEDK.">
       <main className="portal">
         <section className="portalHero">
           <div className="portalEyebrow">Villains Studio · Developer documentation</div>

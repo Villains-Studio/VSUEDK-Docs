@@ -1,11 +1,12 @@
 const { themes } = require('prism-react-renderer');
 module.exports = {
-  title: 'VSUEDK',
+  title: 'Villains Studio VSUEDK',
   tagline: 'Villains Studio Unreal Engine Development Kit',
   url: 'https://villains-studio.github.io',
   baseUrl: '/VSUEDK-Docs/',
   organizationName: 'Villains-Studio',
   projectName: 'VSUEDK-Docs',
+  favicon: 'img/villains-studio.png',
   trailingSlash: true,
   onBrokenLinks: 'throw',
   markdown: { hooks: { onBrokenMarkdownLinks: 'throw' } },
@@ -22,7 +23,8 @@ module.exports = {
   themeConfig: {
     colorMode: { defaultMode: 'dark', disableSwitch: false, respectPrefersColorScheme: false },
     navbar: {
-      title: 'VSUEDK',
+      title: 'Villains Studio VSUEDK',
+      logo: { alt: 'Villains Studio', src: 'img/villains-studio.png', width: 28, height: 28 },
       items: [
         { type: 'docSidebar', sidebarId: 'guide', label: 'Documentation', position: 'left' },
         { type: 'docsVersionDropdown', position: 'left' },
