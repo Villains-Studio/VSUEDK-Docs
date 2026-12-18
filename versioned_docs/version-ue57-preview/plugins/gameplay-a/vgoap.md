@@ -46,3 +46,52 @@ Watch plan creation, action start and finish; remove the parcel before a new run
 ## Troubleshooting
 
 A mismatched tag or boolean produces an unreachable plan. If an action never ends, inspect completion and timeout before adjusting cost. Start behavior only on the intended authoritative instance in multiplayer.
+
+## VGOAP class guide
+
+### Authoring data and runtime ownership
+
+- **`UGOAPAgent`** is the actor component controlling one agent. Assign **Behaviour Data** and **Blackboard Data** in its defaults. **Can Ever Replan**, **Auto Run Behaviour**, and **Async Plan Computation** default on; **Auto Run Delay** defaults to **0 seconds**. Disable auto-run when possession and test setup must complete before the first plan. Enable a nonzero delay only when a time delay is genuinely desired. Choose the **Blackboard Tag** to associate a shared board; it is not the name of a local key.
+- **`UGOAPAgentBehaviourData`** is the Primary Data Asset for four tag-keyed maps of sensor, belief, action and goal templates. Add belief definitions before linking action/goal conditions that name them. Use a single consistent tag per fact. Author `FGOAPActionCreationData` with its template, preconditions and effects; author `FGOAPGoalCreationData` with its template and desired effects. `FGOAPBeliefEntryData` pairs a tag and expected bool (true by default); `FGOAPBeliefCondition` is the runtime reference to the resolved belief, not a second blackboard.
+- **`UGOAPBlackboardData`** is a reusable typed property-bag schema with defaults. Define a Name key and type before accessing it at runtime, for example an Object key for a station and a Bool key for its readiness.
+- **`UGOAPBlackboard`** is the live property bag. Use matched typed read/write nodes for the same key; it supports bool, numeric values, name/text/string, vectors/rotators/transforms, and object/class/enum/struct data. Prefer the type-checked object and struct reads when the value is optional or must conform to a specific type. Reset restores the board's configured defaults. Reacquire references after a new run or board change.
+- **`UAgentContext`** is framework-owned runtime context carrying the owner actor, Pawn, AI controller, local board and selected global board. Do not construct it when authoring a sensor/action; the agent and factory initialize the object. If a cast or built-in belief evaluation fails at startup, verify authoritative Pawn possession and both the AI controller and local board.
+- **`UGOAPObjectBase`** supplies context getters and an **On Init** hook. **`UGOAPTagObjectBase`** extends it with a runtime Gameplay Tag assigned by the agent. Extend the concrete sensor, belief, action or goal base instead of creating either shared base directly; pass the intended map key when registering runtime objects.
+
+### Sensors, beliefs, actions and goals
+
+- **`UAgentSensor`** samples world state and writes evidence to the blackboard. Implement **On Update Sensor**, receiving frame delta, elapsed interval, Pawn, controller and blackboard. **Can Ever Update** defaults on; **Update Interval** &lt;= 0 uses every agent processing tick, while a positive interval updates at the elapsed cadence and primes an immediate first sample. Choose a slower interval for noncritical searches; update live actor references before using them in planning.
+- **`UAgentBelief`** evaluates a fact from context using **On Evaluate**, returning a bool. Its **Value** defaults to true; set the expected value in each condition separately. Evaluate without doing gameplay work: the planner may reevaluate. The built-in wrapper checks the Pawn, controller and board, so invalid possession or a missing schema can look like missing evidence rather than a planner error.
+- **`UAgentAction`** translates plan steps to gameplay. Implement **On Action Start** for initiation, **On Action Perform** for updates if needed, and **On Action Stop** for cleanup. Call **Finish Execute** with true on confirmed success or false on failure; completion is deferred to the next tick, so do not equate return from this call with an already-advanced plan. **Use Timeout** defaults off; when enabled the default is **10 seconds**. **Base Priority** and **Base Cost** default to **1**, each bounded by a configurable **0–1000** range by default. Configure **Allows Replanning** deliberately when interrupting movement or an interaction would be unsafe. Preconditions must remain meaningful while the action is live.
+- **`UAgentGoal`** represents desired effects, not a script of actions. Implement **Can Be Satisfied** for project-specific eligibility and **On Goal Achieve** for response. **Base Priority** defaults to **1** and **Priority Range** to **0–1000**. Start with one validated goal; introduce competing goals only once goal completion can be observed consistently.
+- **`UDynamicValueOperation`** customizes priority or cost without writing a new agent. Assign a concrete instance to the appropriate Action or Goal slot, implement **Calculate Value** (base value and context in, float out), and keep reads and computation cheap. Do not put movement or world mutations in a calculation event.
+
+### Factories, world settings, planner, and Editor support
+
+- **`UGOAPFactory`** exposes creation nodes for a sensor, belief, action, goal, or blackboard. Creating a runtime object and registering it are separate operations. Create it using the target Agent, then call that Agent's matching **Try Add** with a unique tag. Action creation takes preconditions and effects; goal creation takes desired effects. Register the referenced beliefs first and check the returned object and the boolean from **Try Add**.
+- **`UVGOAPSettings`** appears under **Project Settings → Villains Studio → VGOAP**. Its **Global Blackboards** map associates a Gameplay Tag with a soft reference to a Blackboard Data asset. It is empty until configured. A global board is not implicit; name the tag explicitly on the agent or when looking it up.
+- **`UGOAPBlackboardsSubsystem`** creates global boards per world from that settings map. **`UVGOAPUtility`** exposes **Get Global Blackboard** by tag; check for null. Native multi-world tests can query the subsystem of the intended world, instead of assuming a convenience lookup resolves the test instance. Shared board changes are not automatically replicated.
+- **`FPlanner`** is the agent-owned computation coordinator. With async enabled, it assembles action/belief/goal snapshots, dispatches computation, then applies the result to the owning agent. **`FPlannerWorker`**, **`FActionSnapshot`**, **`FBeliefSnapshot`**, **`FGoalSnapshot`**, **`FNode`** and the node/stack comparators are internal search data and helpers. **`FPlanComputationResult`** is the worker result; **`FPlan`** is the execution container. Observe the component's plan/action API instead of spawning a planner or editing its containers.
+- **`FVGOAPModule`** registers settings and **`VGOAP.Debug`** (off by default); the overlay is intended for non-shipping diagnostics. **`FVGOAPEditorModule`** registers Content Browser authoring integrations. **`FAssetTypeActions_GOAPBase`** and its Action, Behaviour, Belief, Blackboard, Goal and Sensor variants provide editor asset integration; the matching **`UGOAPActionFactory`**, **`UGOAPBehaviourFactory`**, **`UGOAPBeliefFactory`**, **`UGOAPBlackboardFactory`**, **`UGOAPGoalFactory`** and **`UGOAPSensorFactory`** create authoring assets via the editor. Do not depend on these Editor types for a packaged game.
+
+## Calling the agent
+
+**Blueprint:** Run starts a fresh authoritative run with the assigned data. Pause/Resume suspend and resume processing; Stop clears the active state and optionally clears assigned Behaviour and Blackboard data. **Change Behaviour** requires a valid asset and can run immediately (default) or defer start. **Is Running** reports current processing state. **Find** nodes return the tagged runtime definition or null; after a new run re-query rather than holding an object from the old context. **Clear Plan** removes the active plan; it is not equivalent to stopping the agent. Use **On Any Action Started/Finished**, belief state changes and goal achievement for observability rather than starting action callbacks yourself.
+
+**C++:** Depend on the runtime `VGOAP` module, use the same component interface, and call after attachment, Begin Play and AI possession. Example from a game-owned component, with an already configured agent:
+
+```cpp
+#include "Agent/GOAPAgent.h"
+
+void StartMaintenanceAgent(UGOAPAgent* Agent)
+{
+    if (!IsValid(Agent) || !IsValid(Agent->GetOwner())
+        || !Agent->GetOwner()->HasAuthority() || Agent->IsRunning())
+    {
+        return;
+    }
+    Agent->RunBehaviour();
+}
+```
+
+If **Run Behaviour** leaves the agent stopped, check owner authority and the assigned behaviour asset. If it runs but cannot produce a plan, check the board schema, valid possession, goal eligibility, and each required effect/tag. Compare synchronous and asynchronous mode on a minimal NPC before diagnosing timing in a crowd; an async request is not an immediate completed plan.
