@@ -54,3 +54,35 @@ When writing a custom search/menu integration, serialize operations that share t
 3. Exit and observe **On End Session Complete** or **On Destroy Session Complete**, as appropriate. Ending and destroying are separate provider operations; destroy and wait for confirmation when removing the named session before hosting again.
 4. Repeat with a keyed match. Verify an empty search does not show it, the wrong key matches nothing, and the correct key yields a joinable result. Then fill the session and test a stale or no-longer-joinable result.
 5. Intentionally omit the host map from a disposable build, or test a bad client travel route. Verify your project handles travel failures separately rather than trusting a successful flow callback.
+
+## Settings and defaults by location
+
+In **Project Settings → Villains Studio - Online → Multiplayer Sessions**, assign a **Default Session Data** asset and **Host Map**. Both are unassigned until configured. The four strategy selectors default to their base classes: Session Settings Provider, Post Create Handler, Join Target Provider and Post Join Handler. Select subclasses there rather than placing or spawning strategies in a map.
+
+In the **Default Session Data** asset:
+
+- **Hosting:** 4 public connections, 0 private, LAN off. Presence and lobbies on. Joining in progress, advertising and invites on; friends-only presence joining off. Keyword is empty. Lobby voice is a separate provider-dependent flag with no explicit initializer in this baseline; choose it deliberately. These flags advertise or request capabilities, not gameplay permissions.
+- **Finding:** maximum 2,000 provider results, LAN off, presence and lobbies on. Keyword empty. This limit is applied before local filtering; increase it cautiously if a crowded test environment hides the intended result.
+- **Generated key strategy class defaults:** 6 characters, up to 10 attempts and 2,000 results per collision search. The default alphabet is uppercase letters and digits excluding easily confused characters. Configure these on a subclass's defaults, not on the host menu.
+
+## Blueprint API by intent
+
+- **Host Session** uses project defaults; **Host Session With Settings** accepts a full settings struct instead. A bool tells whether the flow accepted the request. Bind **On Host Session Flow Complete** to receive the outcome, then confirm gameplay load independently.
+- **Join Default Session** calls the configured target strategy; **Join Session by Search Key** supplies optional UI text; **Join Session With Target** on the flow subsystem accepts an existing result. Bind **On Join Session Flow Complete** for success and join result. The Blueprint library's **Join Session** is also a target-based entry point. Keep raw create/find and flow orchestration distinct.
+- **Find Sessions** takes the find settings and completes with a success flag, result count and results. **Find Friend Session** takes a provider friend identity and returns the analogous event. **End Session**, **Destroy Session** and update nodes report through their corresponding subsystem delegates, not through an immediate result pin.
+- **Update Session Search Keyword** takes a new nonblank key to advertise; **Update Session Float/String/Bool** takes a typed map of advertised metadata. Update the active named session and observe the update callback. An empty keyword in the shared C++ update implementation does not remove a previously advertised keyword.
+- **Is Hosting Session**, **Is Joining Session** and **Is Session Flow Busy** are flow snapshots. **Get Last Session Search Keyword** reads the session's last configured keyword, not a credential and not a validator.
+
+## C++ classes and extension points
+
+- **UMultiplayerSessionsSettings** is the engine-owned config object; **UMultiplayerSessionData** is the chosen primary asset. Its **FMultiplayerSessionSettingsData** and **FMultiplayerFindSettings** are value inputs; use **FMultiplayerJoinTargetRequest** for per-attempt search input. **EMultiplayerJoinResult** distinguishes success, full, absent, missing address and unknown error.
+- **UMultiplayerSessionFlowSubsystem** owns the state machine and strategy instances. Retrieve from the game instance, bind its events and invoke a host/join entry point once. It clears busy state when the flow completes; it does not persist a game save or take over gameplay replication.
+- **UMultiplayerSessionSubsystem** owns provider interoperability for the named session. Retrieve from the same world/game instance and use low-level **CreateSession**, **FindSessions**, **FindFriendSession**, **JoinSession**, **EndSession**, **DestroySession** or **UpdateSession** when writing an alternative flow. Bind delegates first; invalid subsystem, identity or result can fail early. Join reports a resolved address on success; travel remains a separate step.
+- **UMultiplayerSessionUtility** is the static Blueprint/C++ facade initialized by its subsystem. Do not initialize it manually. When testing several PIE worlds, prefer explicit C++ lookups on the intended game instance for unambiguous routing.
+- **UMultiplayerSessionSettingsProvider** reads the default asset. Override **RequestSessionSettings** if host settings come from UI or another source. Call **CompleteSessionSettingsRequest** once with success and a settings struct, including failure when no settings are available.
+- **UUniqueSearchKeySessionSettingsProvider** overrides that request to generate and probe for keys; it unbinds lifecycle callbacks on finish or destruction. Set its class defaults and select it in Project Settings. A failed search is not proof of key availability.
+- **UMultiplayerJoinTargetProvider** can override **RequestJoinTarget** and **SelectJoinTarget**. Call **GetDefaultFindSettings**, **SearchForJoinTarget**, and complete with selection/result; handle no target instead of returning an invalid success.
+- **UMultiplayerSearchKeyJoinTargetProvider** specializes the request path for a supplied key; select it for code entry. It uses the project asset's find settings as its search baseline.
+- **UMultiplayerSessionPostCreateHandler** receives resolved host settings in **HandleSessionCreated**, usually requests listen travel and returns whether that action was accepted. Override for custom travel; return false if required configuration is missing.
+- **UMultiplayerSessionPostJoinHandler** receives the target and resolved address in **HandleSessionJoined** and normally issues client travel. A blank address or missing controller fails. Override if your UI needs a different documented handoff.
+- **FMultiplayerSessionsModule** is Unreal's module bootstrap, not a session service to instantiate yourself.
