@@ -4,24 +4,47 @@ title: Simple Flying System
 
 # Simple Flying System
 
-Blueprint assets for a flying actor prototype and repulse volume. This descriptor does not expose a native gameplay API.
+Use this content-only plugin to prototype pawn-driven flight and repulse volumes. The plugin does not include a pawn, controller, native runtime module, or demonstrated navigation/replication layer. The flight component assumes its host can consume movement input.
 
-## Set up
+## Set up a minimal flying pawn
 
-Enable the plugin, then show Plugin Content. Locate AC_SimpleFlyingComponent, BPI_FlyingRepulse and BP_SimpleFlyingRepulseVolume. Place a copy of the intended Blueprint actor in an empty map, add the flying component and inspect its graph and defaults before wiring movement input. Put the repulse volume in the map separately and check the collision settings and interface calls in its graph.
+1. Enable the plugin, then enable **Show Plugin Content** in the Content Browser. Open `AC_SimpleFlyingComponent` and inspect its Class Defaults and its Move To and Stop Movement graphs in your engine version.
+2. Create a test Pawn with a collision root and a movement component that supports movement input in three dimensions. Set it up for possession by the appropriate controller. Prove that ordinary movement input changes altitude before adding the flight component.
+3. Attach `AC_SimpleFlyingComponent`. Start in an empty level with a marker above the pawn. Use the exposed Blueprint operation confirmed in your editor and wire the corresponding outcome to a short on-screen message.
+4. Only after basic movement works, add blocking geometry to exercise avoidance. Put it on the response channel selected by the component. Add the repulse volume last so you can test it independently.
 
-## Example
+## Blueprint classes
 
-Prototype a hovering survey drone with no volume first. Then add one repulse volume and implement or route the interface on the instance that the volume expects. Keep a second copy with overlaps disabled for comparison.
+### AC_SimpleFlyingComponent
 
-## Validate the bundled Blueprint integration
+The Actor Component asset contains the Blueprint logic for movement and avoidance. The asset includes references to Pawn movement input, sphere tracing, and movement-component stop logic. Attach it to the pawn that should move; do not attach it to the target marker or to a controller.
 
-In a copy of the bundled pawn/controller pair, verify possession first. Run a single test that moves to an unobstructed target above the pawn, then repeat with an obstacle and with a target that changes elevation. Log the destination, velocity, and completion result independently so a missing update is not mistaken for pathfinding support. An airborne actor is not evidence that the asset implements arbitrary 3D navigation. Graph pins and replication behavior need an Editor/PIE check; the descriptor does not establish either.
+Start by inspecting `MoveTo`, `DirectMove` and `StopMovement` in the Blueprint editor. The asset also contains `SuccessMoveTo` and `FailMoveTo`; inspect whether the names appear as assignable signals or as internal dispatch before wiring your caller. Symbols alone do not establish which functions are externally callable, their pin signatures, or the exact conditions under which completion is delivered.
 
-## Verify in a test map
+### BPI_FlyingRepulse
 
-Observe the actor inside and outside the volume. Confirm that the Blueprint overlap reaches the intended target before tuning the movement.
+A Blueprint Interface for the repulse contract. The asset contains `AirRepulse` and `GetRepulseDir`. Inspect the interface definitions for the input/output types and the volume's graph for which actor receives the call. Creating an overlap event without implementing the expected interface on that actor is not sufficient. Test the receiver with a temporary log before combining it with movement and avoidance.
 
-## Troubleshooting
+### BP_SimpleFlyingRepulseVolume
 
-Check collision and the interface receiver separately. Avoid letting another component steer the same actor during this test. Asset names are verified; inspect graph pins in your revision before reusing this example.
+An Actor Blueprint placed in the level. It references the repulse interface and overlap generation. Use a single volume first, inspect its collision component's extent and responses, and verify that the test Pawn's collision root generates the expected overlap. If the overlap happens but movement is unchanged, inspect interface routing and the direction returned before changing the pawn's movement settings.
+
+## Settings and first-use checks
+
+The following names are present in the flight component asset. Open its Class Defaults and placed instance to see what your build actually exposes; serialized symbol inspection does not establish literal defaults, units or pin types.
+
+- **MoveToAcceptanceRadius**: inspect how close the pawn needs to be before a move is considered complete. For the first test use a reachable point, then test inside and outside the configured tolerance.
+- **AvoidanceTraceChannel**: match the obstacle's collision response to the selected trace channel.
+- **AvoidanceRadiusMultiplier**: change only after verifying the collision geometry and trace channel; compare a narrow corridor with an open route.
+- **AvoidanceAlpha** and **bNormalAvoidance**: inspect the avoidance graph before tuning. Test one variable at a time with the same pawn, obstacle and destination.
+- **DrawDebugType**: inspect the debug drawing option when diagnosing trace results, then turn off continuous visual debugging in the real level.
+
+## C++ integration
+
+There is no native plugin module to add to a C++ dependency list. If the Pawn itself is C++, give it a suitable movement component, then attach and configure the flight asset in a derived Blueprint. Use a game-owned interface or component wrapper if native callers need a stable contract; avoid binding a native API to names discovered only in asset metadata.
+
+## Illustrative example: survey-drone bay
+
+Start at one marker and fly to a second marker at a different height. Check that the component reaches the correct altitude and reports its outcome once. Put a wall between the markers to test avoidance on the configured trace channel; then repeat with the wall ignoring that channel. Finally add one repulse volume and compare its overlap and motion in two otherwise identical runs.
+
+If the pawn does not move, check possession and native pawn movement first. If movement works but no result appears, inspect active destination, actual distance and completion graph. If only repulse fails, log overlap and interface dispatch separately. The presence of avoidance logic does not establish full 3D pathfinding. Verify actual motion and ownership separately in multiplayer PIE before relying on it in a replicated game.
