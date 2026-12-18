@@ -34,3 +34,11 @@ If the sequence does not start, check asset/world availability and the boolean r
 The handler creates an Unreal sequence player/actor through `PlaySequence`. Check the boolean and returned actor before adding project logic that depends on successful playback. Skip uses timed key presses, with separate keyboard and gamepad keys and a configurable hold time (clamped to a positive minimum). Treat a tap and a full hold as separate inputs. UI can represent the hold without becoming the authority on whether playback actually ended.
 
 Test normal completion, a short hold released early, and a full hold. Verify any shared project transition occurs exactly once across completion and skip paths, and that your HUD and input are restored. In multiplayer, local playback/skip feedback alone does not establish a party voting or server skip rule; implement such coordination in the game layer.
+
+## Configuration and classes
+
+**`USequencesManagerSettings`** points the plugin at **`USequencesManagerData`**, the authored settings asset. Configure keyboard and gamepad skip keys, hold time and the prompt/widget there rather than individually modifying sequence assets for a global skip behavior. Hold time is clamped to at least 0.01 seconds. **`USequencesHandlerSubsystem`** is a game-instance subsystem and tickable object; it owns the current player reference and polls supported input while playback is active. **`USequencesHandlerUtility`** is the forwarding helper; **`FSequencesManagerSystemModule`** registers integration, not a sequence cue.
+
+## Blueprint and native playback
+
+Provide a valid Level Sequence and explicit Movie Scene playback settings to the plugin's sequence handler. Verify successful return before reading or storing the output Level Sequence Actor. In C++, `PlaySequence(Sequence, PlaybackSettings, OutSequenceActor)` returns a boolean. Keep any gameplay transition that consumes the sequence state idempotent and distinguish a successful hold-based **On Sequence Skipped** from a normal stop. Example: after a briefing sequence, restore movement the same way after normal finish or full skip, while releasing the skip key early leaves playback active. If the skip widget is missing, verify your configured data and controller context before altering key timing.
