@@ -31,3 +31,48 @@ This is a material effect, not an actor visibility, collision or replication fea
 ## Bundled material assets
 
 Plugin content includes cutout material functions, layers and a layer blend. They are starting points, not required assets for the simple global-parameter example. Inspect parameter association and layer placement in the Material Editor before adopting them; the component only writes a value and cannot infer how your material is assembled.
+
+## Class reference
+
+### UMaterialCutoutController
+
+Add this Actor Component to the actor whose **own mesh slots** should change. Use that actor's Blueprint defaults for material collection and parameter identity. At Begin Play the component copies Default Cutout Amount into runtime state and, if automatic collection is enabled, creates and installs a dynamic material instance for every eligible slot. It then writes the starting scalar to those instances. It does not recursively configure the materials of separate attached actors or notice every mesh/material replacement.
+
+In manual mode the component keeps its initial scalar but does not touch the mesh until you add material instances explicitly. Bind them after the meshes exist: create and install your dynamic material instances, then use **Set Materials** or **Add Material**. Match the controlling material parameter and verify the result independently on each slot.
+
+### FDynamicCutoutSystemModule
+
+Unreal owns the module lifecycle. Enable the plugin to expose the component and the bundled material assets. There is no subsystem or separate configuration object to instantiate. The shipped plugin config contains redirects for older automatic-material property names. If a migrated Blueprint appears to ignore auto-setup, check **Auto Set Dynamic Materials** in its defaults and verify the material instance list after loading the actor.
+
+## Component settings
+
+- **Auto Set Dynamic Materials:** on by default. Switch it off if several rendering features share an existing dynamic material instance, or if you only want a subset of slots controlled.
+- **Default Cutout Amount:** 0 by default. The usable range is 0–1, but which endpoint means fully visible is defined by your material graph.
+- **Cutout Parameter Info:** scalar name `CutoutAmount`, association **Layer Parameter**, index **1** by default. A global scalar uses **Global Parameter** instead. A layer blend or a different index needs the corresponding association/index in Details. There is no global Project Settings panel for this plugin.
+- **Bundled assets:** inspect the plugin material functions/layers in the Material Editor for their actual parameter identities. A custom unlit test material that maps a global scalar to opacity or emissive color is enough to confirm the component's behavior without relying on the bundled graphs.
+
+## Blueprint API
+
+### Material binding and amounts
+
+- **Set Materials(Array of Dynamic Material Instances)** replaces the list and applies the current amount to each valid entry. It does not install those instances on the mesh for you.
+- **Add Material(Dynamic Material Instance)** applies the current amount and adds the instance once. **Remove Material(Dynamic Material Instance)** writes amount 1 to that instance, then removes it. Pass a valid object to each node; the implementation directly uses the input.
+- **Clear Materials** writes 1 to the valid tracked instances and empties the list. If 1 means fully hidden in your graph, the old instances remain visually hidden after removal. Restore or replace a material separately if that is not the intended behavior.
+- **Set Cutout Amount(Value)** sets an absolute clamped amount; **Modify Cutout Amount(Delta)** adds a signed delta to current state and uses the same clamp. Neither returns a result. **Get Current Cutout Amount** returns the tracked scalar even when no material is bound; **Get Materials** returns the current list so you can distinguish that case.
+
+### Transition control and completion
+
+- **Start Transition(Duration Seconds, From, To)** starts/replaces the scheduled transition and emits **On Transition Started**. It does not synchronously write the start endpoint. For a known visible start on the same frame, set the amount explicitly before starting.
+- **Pause Transition** preserves remaining time and emits **Paused** only if a transition is active. **Resume Transition** requires positive remaining time and emits **Resumed**; it does not restart at the original amount.
+- **Stop Transition** clears the remaining interval and broadcasts **Stopped**, leaving the current material value. Natural completion also calls the stop path before emitting **Completed**. Use **Completed** for actions specific to a finished reveal, and don't count **Stopped** and **Completed** as two separate end-of-reveal events.
+- For an instant change use **Set Cutout Amount** instead of passing zero duration. The controller applies scheduled endpoint updates on component tick and device/game conditions can shift that visual update by a frame.
+
+## C++ scope and Blueprint example
+
+The event delegates and configurable properties are available to native callers via `MaterialCutoutController.h`. The amount, binding and transition methods are **protected C++ methods** even though they are Blueprint nodes. Call from a native subclass with a public project-specific wrapper if you need to trigger them in C++; do not call those methods directly from arbitrary external actors. For the common Blueprint path:
+
+1. Select the hologram actor's component. On activation read **Get Current Cutout Amount**, then pass it to **Start Transition** as From, To = 0, Duration = 0.6.
+2. On deactivation, start again with From = current amount and To = 1. This avoids jumping back to the original endpoint on direction changes.
+3. For a pooled preview actor, call **Stop Transition** during reset and set the intended baseline explicitly. Remove or clear tracked materials only if you mean to set them to 1 as described above.
+
+Test no mesh, wrong scalar association, manual and automatic bindings, mid-transition reversal, and a material swap after Begin Play. Replicate your authoritative event or state separately if multiple clients should see the same fade.
