@@ -66,3 +66,28 @@ In multiplayer, the server should validate the caller and intended NPC, cap requ
 4. Trigger a fifth overlapping request, test a malformed JSON persona, then leave the map or close the game while a request is pending. Ensure neither errors nor late responses can leave interaction permanently disabled.
 
 This preview documents the transport and persona adapters in the versioned baseline. Provider replacement via C++ is an extension point, not a built-in cloud mode or automatic cloud-to-local fallback. This baseline does not provide an editor model-download catalog.
+
+## Configuration reference
+
+There is no suite-specific Project Settings panel in this preview. Configure the transport through its game-instance subsystem. The model alias is a name chosen by your local host; set it explicitly to one your process serves. The default port is 8080 and the output budget defaults to 192 tokens. Accepted ranges are 1–65,535 and 16–512 respectively; the model alias must not be blank or exceed 128 characters. These limits validate configuration, not model availability. The packaging filter controls distributable documentation, not inference settings.
+
+On the actor component, **Persona Source** defaults to **Data Asset**. **Persona Asset** is empty until assigned, and **Persona ID** is empty until entered. Only the field for the selected source is consulted. Persona Data Asset fields start empty. The two mandatory fields are **Display Name** and **Personality**; **Background** and **Response Style** add optional context.
+
+## Blueprint API
+
+- **Configure Local Provider** on the game-instance subsystem accepts a configuration struct and returns whether the values were accepted. Call once during setup, or deliberately when swapping the local model; do not call it on each conversation.
+- **Request AI Text** requires an ordered array of messages and a bound completion event. Build the messages, finish on a User message and issue the request. Split the result into Text and Error; do not use Text on failure. An unbound event is ignored.
+- **Has Loaded Persona** reads the component's local state. On the authority, check after Begin Play or after **Reload Persona**. Reload outputs an error string and returns false when source validation or reading fails.
+- **Request Persona Reply** takes player text, optional scene context, and the same result event. Use it after the persona loads, on authority only. It does not notify a client or transport replicated messages.
+
+## C++ classes and extension points
+
+- **UAICommunicationSubsystem** is created by Unreal per game instance. Retrieve it through the current game instance; never construct another subsystem for each NPC. **GenerateText** accepts messages by value and a completion function taking the result. Work through it to apply request validation and the shared concurrency limit.
+- **IAITextProvider** is the C++ adapter interface. Implement **Generate** to accept the message array and complete once on the game thread, with either text or an error. Create your provider as a shared object, then call **SetProvider**. Future calls use the replacement; outstanding requests retain the provider they started with.
+- **FLocalAITextProvider** is the private local HTTP implementation. Consumers use **ConfigureLocalProvider**, or C++ callers can use **MakeLocalAITextProvider** with port, model name and token budget to obtain the adapter. Do not construct the private class or bypass subsystem validation accidentally. The built-in adapter is loopback-only.
+- **FPendingRequest** is the subsystem's private entry holding the original provider and callback until completion or teardown. It is not a request handle or a cancellation API.
+- **FAITextModelConfig**, **FAITextMessage** and **FAITextResult** are data structures. Construct messages from **EAITextRole** and text, pass a config to setup, and inspect **IsSuccess** or the fields after a response. Role defaults to User; text and errors are initially empty.
+- **UAINpcPersonaAsset** is authored as a Data Asset and stores **FAINpcPersonaData**, the four configured persona strings. Reuse an asset when NPCs intentionally share the same instructions.
+- **UAINpcPersonaComponent** is attached to the actor through Blueprint or created as a component in C++. It loads its persona at authoritative Begin Play, then translates each request into messages for the game-instance subsystem. It neither owns a model nor provides conversation memory.
+
+To test a C++ consumer independently, install a fake provider that returns “The fuse is in the left drawer.” Test display, one empty reply and one explicit provider error. Restore the normal provider after the test. The internal automation fixtures validate message and JSON acceptance; they are not integration APIs or model smoke tests.
