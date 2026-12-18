@@ -34,3 +34,16 @@ Look at state and geometry independently: a changing state with a static mesh su
 The base replicates its state and locked flag and exposes start/finish and state-change notifications. Drive an authoritative change from the server, not from an arbitrary client-side interactable; use your game interaction layer to check access. Treat Opening/Closing as in-progress states when feeding audio, collision, or prompts. For setup/recovery, immediate calls place the door directly in its target state rather than playing a normal transition.
 
 For an animated door, check both assets and intended rates: duration is derived from animation length and the absolute play rate. Do not leave a zero rate when you expect motion. For an interpolated door, set the closed and open transforms on the intended mesh, configure the second mesh only if needed, and test the final relative transform in both directions. The normal transition waits for the longer of the active panels. Validate joins during motion and joins after completion separately with a remote client; replicated state and perfect visual synchronization are different checks.
+
+## Classes and where to configure them
+
+- **`AGameplayDoorBase`** defines state, lock, open/close lifecycle and Blueprint hooks. Place a concrete actor subclass, not a base-only actor when you need motion. Set initial door and lock values on that actor and verify the state after Begin Play.
+- **`AAnimatedDoor`** provides opening/closing animation assets and play rates on the door actor. Assign the appropriate skeleton/mesh and both animations, then verify open/close timing and immediate poses.
+- **`AInterpolatedDoor`** moves meshes between authored relative transforms. Configure the primary panel first, then a secondary panel if used; read the actual final transforms after testing from both initial states. Interpolation depends on its configured speeds; zero cannot produce the regular animated travel.
+- **`FGameplayDoorSystemModule`** is module startup/shutdown, not a door configuration object. The controls are per actor; there is no dedicated designer settings panel in the runtime module.
+
+## Blueprint and C++ flow
+
+Use **Set Locked** through your authoritative access logic. Connect an authorized interaction to **Toggle Door** or use explicit **Open Door/Close Door** for scripted sequences. Query **Can Open/Can Close** first if you need input feedback; these are synchronous state predicates, and an action call itself returns no completion promise. Use the appropriate finish event or **On Door State Changed** for the authoritative follow-up rather than guessing duration. **Open Immediately/Close Immediately** is appropriate for initializing a restored world state, not for playing a cosmetic transition.
+
+In C++, call the same `AGameplayDoorBase` API from your authority-controlled actor. For example, after a security flag changes, call `SetLocked(false)`, then `OpenDoor()` only if `CanOpen()`. Keep a local animation or sound observer distinct from the authoritative change. Regression test that a locked second user cannot change state, a first authorized transition reaches the final expected pose, and a late joiner observes the correct state.
